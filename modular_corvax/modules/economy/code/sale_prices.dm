@@ -1,4 +1,7 @@
-/// Sale cost by item type. Overrides the cost an item's selling component was created with
+/**
+ * Every sale price lives here. The cost an item passes to AddComponent(/datum/component/selling)
+ * upstream is replaced by this table and is not used.
+ */
 GLOBAL_LIST_INIT(sale_price_overrides, build_sale_price_overrides())
 
 /**
@@ -14,6 +17,15 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		/obj/item/food/grown/cannabis = 200,
 		/obj/item/occult_artifact = 400,
 		/obj/item/statuebust = 500,
+		/obj/item/melee/vamp = 75,
+		/obj/item/clothing/glasses/vampire = 10,
+		/obj/item/clothing/shoes/vampire = 5,
+		/obj/item/clothing/gloves/vampire = 4,
+		/obj/item/clothing/head/vampire = 5,
+		/obj/item/clothing/mask/vampire = 15,
+		/obj/item/clothing/neck/vampire = 5,
+		/obj/item/clothing/suit/vampire = 10,
+		/obj/item/clothing/under/vampire = 10,
 		// About 400 for the first body at full demand; demand then drops it towards the floor
 		/obj/item/organ/appendix = 15,
 		/obj/item/organ/ears = 35,
@@ -130,8 +142,12 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		/obj/item/clothing/head/vampire/skull = 100,
 		/obj/item/vampirebook/noddist = 150,
 		/obj/item/vampirebook/lilith = 150,
-		// Lies in the jazz club next to the fancy crown, same reasoning
+		/obj/item/stack/sheet/mineral/diamond = 1000,
+		// The two named diamonds are one of a kind, like the fancy crown
 		/obj/item/stack/sheet/mineral/diamond/crown = 1500,
+		/obj/item/stack/sheet/mineral/diamond/heart = 1500,
+		/obj/item/stack/sheet/mineral/wood = 5,
+		/obj/item/melee/sabre/vamp/training = 3,
 		// Felled trees: not sold anywhere, a tree of 6 to 10 logs is worth about 80 to the pawnbroker
 		/obj/item/grown/log/tree = 15,
 	)
