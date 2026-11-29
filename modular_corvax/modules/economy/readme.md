@@ -34,7 +34,7 @@ Sale payout, city-wide demand, sale prices, new sellables, hunting, timber and p
 - The Book of Nod and the Revelations of the Dark Mother: pawnshop, `books`.
 - Wood logs: pawnshop, `timber`.
 
-**Hunting.** A dead deer (150), goose (40) or rabbit (30) dragged onto a black market counter sells whole, `game`; prices in `GLOB.carcass_prices`. `SSwildlife` remembers where the map placed these animals and every 3 minutes puts one of each kind back if fewer are alive, on a spot with no player within 9 tiles.
+**Hunting.** A dead deer (150), goose (40) or rabbit (30) dragged onto a black market counter sells whole, `game`; prices in `GLOB.carcass_prices`. An animal with a mind (a sentient one) does not sell. `SSwildlife` remembers where the map placed these animals and every 3 minutes puts one of each kind back if fewer are alive, on a spot with no player within 9 tiles.
 
 **Timber.** Felled trees leave no stump and do not grow back.
 

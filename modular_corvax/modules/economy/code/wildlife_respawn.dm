@@ -49,9 +49,12 @@ SUBSYSTEM_DEF(wildlife)
 		LAZYADD(tracked[animal_type], WEAKREF(animal))
 		return
 
+/// Checks players directly instead of scanning every atom in range: a forest tile range holds thousands of them
 /datum/controller/subsystem/wildlife/proc/player_nearby(turf/spot)
-	for(var/mob/living/watcher in range(WILDLIFE_HIDDEN_RANGE, spot))
-		if(watcher.client)
+	for(var/mob/living/watcher as anything in GLOB.player_list)
+		if(!isliving(watcher) || watcher.z != spot.z)
+			continue
+		if(get_dist(watcher, spot) <= WILDLIFE_HIDDEN_RANGE)
 			return TRUE
 	return FALSE
 

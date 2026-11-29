@@ -8,9 +8,10 @@ GLOBAL_LIST_INIT(carcass_prices, list(
 /// Sells a carcass dragged onto the counter. TRUE when `sold` is game, whether or not the sale went through
 /obj/lombard/proc/try_sell_carcass(atom/sold, mob/living/user)
 	var/cost = GLOB.carcass_prices[sold.type]
-	if(isnull(cost))
-		return FALSE
 	var/mob/living/carcass = sold
+	// An animal a ghost was put into is a player's body, not game
+	if(isnull(cost) || carcass.mind)
+		return FALSE
 	if(!black_market)
 		to_chat(user, span_warning("Туши здесь не берут."))
 		return TRUE
