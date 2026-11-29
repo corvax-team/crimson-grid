@@ -36,10 +36,9 @@ Pawnshop and black market economy: payout formula, city-wide demand per category
 - Skull helmet from blood pools: it already sold as headwear, now for 100. The Book of Nod and the Revelations of the Dark Mother: pawnshop, category `books`; reading them only makes the reader say a quote.
 - Paintings: pawnshop, category `art`, only canvases loaded from persistent paintings (`painting_metadata.loaded_from_json`). Blank canvases cost 10-30 in the art store.
 
-**Routine jobs**, tuned to about 3000 an hour of steady work:
+**Postal**, tuned to about 3000 an hour of steady work: the courier hands the letter to the addressee through the regular give action. When the addressee takes it, the courier gets a receipt (the upstream `/obj/item/mark`, "квитанция о доставке") made out to them. The letter machine pays `POSTAL_DELIVERY_REWARD` (300, upstream 30) for a receipt only to the courier named on it, at most once per `POSTAL_DELIVERY_COOLDOWN` (5 minutes) per person; a receipt handed in early is kept. A letter dropped and picked up gives no receipt. The bare mark an opened letter used to drop is deleted, so the addressee no longer holds the courier's pay. Letters are never addressed to the person who takes them from the machine, and one person gets a letter at most once per `POSTAL_LETTER_COOLDOWN` (3 minutes), so taking letters until one names someone nearby does not pay. When nobody else is alive in the round the machine hands out no letter and keeps the money: an upstream letter without an addressee could never be delivered.
 
-- Cargo: a box handed in pays `CARGO_BOX_REWARD` (8, upstream 5). Pick-up and hand-in are about 16 tiles apart; at the run delay of 0.2 s a tile that is 5-7 boxes a minute.
-- Postal: the courier hands the letter to the addressee through the regular give action. When the addressee takes it, the courier gets a receipt (the upstream `/obj/item/mark`, "квитанция о доставке") made out to them. The letter machine pays `POSTAL_DELIVERY_REWARD` (300, upstream 30) for a receipt only to the courier named on it, at most once per `POSTAL_DELIVERY_COOLDOWN` (5 minutes) per person; a receipt handed in early is kept. A letter dropped and picked up gives no receipt. The bare mark an opened letter used to drop is deleted, so the addressee no longer holds the courier's pay. Letters are never addressed to the person who takes them from the machine, and one person gets a letter at most once per `POSTAL_LETTER_COOLDOWN` (3 minutes), so taking letters until one names someone nearby does not pay.
+Cargo boxes keep the upstream pay of 5: piled up in a crate they would pay far more than running them one by one, and the job awaits a rework.
 
 **Hunting.** A dead deer (150), goose (40) or rabbit (30) dragged onto a black market counter sells whole, category `game` (0.05 per carcass, 15 minutes, floor 0.2). Prices are in `GLOB.carcass_prices`. `SSwildlife` remembers where the map placed these animals and every 3 minutes puts back one animal of each kind that is below its mapped count, on a spawn point with no player within 9 tiles. On San Fangsisco that is 17 deer, 8 rabbits and 8 geese, most of them in the Pacific Heights forest.
 
@@ -52,7 +51,6 @@ On a merge conflict in an upstream file listed below, keep the upstream side and
 - `modular_darkpack/modules/economy/code/selling/lombard.dm`: `/obj/lombard/proc/calculate_sale_price` returns `negotiate_sale_price()` on its first line; `mouse_drop_receive` hands carcasses to `try_sell_carcass()`; two refusal strings translated
 - `modular_vcg/modules/drug_dealing/code/drug_dealing.dm`: `/mob/living/carbon/human/npc/proc/handle_drug_sale` uses `sale_multiplier()`; `display_darkpack_examine_text` strings translated
 - `modular_darkpack/modules/postal/code/postal.dm`: `/obj/lettermachine/attack_hand` puts the letter in the buyer's hand; `/obj/lettermachine/item_interaction` pays through `pay_delivery(user, tool)`; `/obj/item/letter/Initialize` skips `usr` when picking the addressee
-- `modular_darkpack/modules/cargo/code/box_move.dm`: `/obj/structure/cargo_put/item_interaction` pays `CARGO_BOX_REWARD`
 - `modular_darkpack/modules/unit_tests/_darkpack_unit_tests.dm`: includes `sale_below_shop_price.dm`
 
 Earlier corvax price edits in these files were reverted to upstream values; the values now live in `sale_prices.dm`:
@@ -68,7 +66,7 @@ Earlier corvax price edits in these files were reverted to upstream values; the 
 
 ### Defines:
 
-- `code/__DEFINES/~~~corvax/economy.dm`: `SALE_MULT_BASE`, `SALE_MULT_PER_SUCCESS`, `SALE_MULT_MIN`, `SALE_MULT_MAX`, `SALE_DEMAND_LOW`, `SALE_DEMAND_REDUCED`, `POSTAL_DELIVERY_REWARD`, `POSTAL_DELIVERY_COOLDOWN`, `CARGO_BOX_REWARD`
+- `code/__DEFINES/~~~corvax/economy.dm`: `SALE_MULT_BASE`, `SALE_MULT_PER_SUCCESS`, `SALE_MULT_MIN`, `SALE_MULT_MAX`, `SALE_DEMAND_LOW`, `SALE_DEMAND_REDUCED`, `POSTAL_DELIVERY_REWARD`, `POSTAL_DELIVERY_COOLDOWN`, `POSTAL_LETTER_COOLDOWN`
 
 ### Included files that are not contained in this module:
 

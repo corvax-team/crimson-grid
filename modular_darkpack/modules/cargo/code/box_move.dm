@@ -45,6 +45,6 @@
 		qdel(tool)
 		playsound(src, 'sound/machines/machine_vend.ogg', 50, TRUE, extrarange = -3)
 		to_chat(user, span_notice("Вы сдаёте ящик."))
-		new /obj/item/stack/dollar(get_turf(user), CARGO_BOX_REWARD) // CORVAX EDIT CHANGE - ECONOMY. ORIGINAL: new /obj/item/stack/dollar/five(get_turf(user))
+		new /obj/item/stack/dollar/five(get_turf(user))
 		return ITEM_INTERACT_SUCCESS
 	return NONE

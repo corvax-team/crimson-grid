@@ -8,10 +8,20 @@ GLOBAL_LIST_EMPTY(postal_letter_cooldowns)
 	. = ..()
 	if(. || money < 10)
 		return
+	if(!has_addressee(user))
+		say("Писем пока нет.")
+		return TRUE
 	if(GLOB.postal_letter_cooldowns[user.ckey] > world.time)
 		say("Следующее письмо можно будет взять чуть позже.")
 		return TRUE
 	GLOB.postal_letter_cooldowns[user.ckey] = world.time + POSTAL_LETTER_COOLDOWN
+
+/// Whether a letter taken by `user` would have anyone to go to: letters are never addressed to the one who takes them
+/obj/lettermachine/proc/has_addressee(mob/living/user)
+	for(var/mob/living/carbon/human/addressee in GLOB.player_list)
+		if(addressee.stat != DEAD && addressee != user)
+			return TRUE
+	return FALSE
 
 /obj/lettermachine/Initialize(mapload)
 	. = ..()

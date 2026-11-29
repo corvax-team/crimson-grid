@@ -13,12 +13,10 @@
 /// Demand below this makes the appraisal say the item sells worse than usual
 #define SALE_DEMAND_REDUCED 0.9
 
-// Routine jobs are tuned to about 3000 an hour of steady work
+// Postal is tuned to about 3000 an hour of steady work
 /// Cash a letter machine pays for a delivered letter
 #define POSTAL_DELIVERY_REWARD 300
 /// How often one person may cash in a delivery; caps letters at the target hourly pay
 #define POSTAL_DELIVERY_COOLDOWN (5 MINUTES)
 /// How often one person may take a letter, so picking through letters for a near addressee does not pay
 #define POSTAL_LETTER_COOLDOWN (3 MINUTES)
-/// Cash paid for one cargo box handed in
-#define CARGO_BOX_REWARD 4
