@@ -4,65 +4,60 @@ Module ID: ECONOMY
 
 ### Description:
 
-Pawnshop and black market economy: payout formula, city-wide demand per category, sale prices, and which items can be sold.
+Sale payout, city-wide demand, sale prices, new sellables, hunting, timber and postal pay.
 
-**Payout.** One sale pays `cost * clamp(0.4 + 0.15 * successes, 0.25, 1) * demand` per unit (a stack sells per sheet). Successes come from the Charisma + Finance roll, difficulty 6, as before. The old formula paid `cost * successes`, so anything bought in a shop for less than `cost * 4` could be resold at a profit; the cap at `1 * cost` removes that for any stats. Street sales to NPCs (`drug_dealing.dm`) use the same multiplier, times the NPC's `drug_price`, without demand: NPCs already limit purchases per person.
+**Payout.** A sale pays `cost * clamp(0.4 + 0.15 * successes, 0.25, 1) * demand` per unit; a stack counts each sheet. Successes come from the Charisma + Finance roll, difficulty 6. Nothing sells above its `cost`. Street sales to NPCs (`drug_dealing.dm`) use the same multiplier times the NPC's `drug_price`, without demand.
 
-**Demand.** `/datum/sale_demand`, one per `object_category`, shared by the whole city. Each unit sold lowers it by `drop_per_unit`, it climbs back to 1 over `recovery_time`, and never goes below `floor`. It is updated lazily on read, no subsystem. Parameters per category are in `GLOB.sale_demand_params`; defaults are 0.05 per unit, 15 minutes, floor 0.2. The city takes about `1 / (recovery_time in minutes * drop_per_unit)` units per minute at full price; sell faster and the price falls to the floor. When a sale takes demand below 0.5, the pawnbroker (if present) says so once.
+**Demand.** `/datum/sale_demand`, one per `object_category`, shared by the city and updated when read. Each unit sold lowers it by `drop_per_unit`; it recovers to 1 over `recovery_time` and never drops below `floor`. Parameters are in `GLOB.sale_demand_params`. When a sale takes demand below 0.5, the pawnbroker says so.
 
 | Category | Drop per unit | Recovery | Floor |
 |---|---|---|---|
-| fish | 0.01 | 15 min | 0.2 |
+| fish, timber | 0.01 | 15 min | 0.2 |
+| game | 0.05 | 15 min | 0.2 |
 | organ, gun | 0.1 | 15 min | 0.2 |
 | art | 0.05 | 20 min | 0.3 |
 | documents, trophy, regalia | 0.05 | 15 min | 0.3 |
 | meth, cocaine, weed | 0.03 | 15 min | 0.2 |
-| clothing categories | 0.02 | 15 min | 0.2 |
+| clothing | 0.02 | 15 min | 0.2 |
 | anything else | 0.05 | 15 min | 0.2 |
 
-**Appraisal.** With Finance 3+, examining a sellable item shows its base price (as before) and, when demand is below 0.9 or 0.5, a line saying it sells worse than usual or barely at all.
+**Appraisal.** With Finance 3+, examining a sellable item shows its base price and, when demand is low, that it sells worse than usual.
 
-**Prices.** All sale prices this module sets live in `sale_prices.dm`: `build_sale_price_overrides()` maps item types to `cost` and is applied in `RegisterWithParent()` of `/datum/component/selling`, so it overrides whatever cost the upstream `AddComponent` passed. Rules:
-
-- Goods sold in any shop: `cost` is at most half of their lowest shop price. The unit test `sale_below_shop_price` checks every product of every `/obj/structure/retail`, contents included.
-- Loot and catch: about twice the pre-patch upstream cost, since the payout no longer multiplies by successes.
+**Prices.** All sale prices are in `sale_prices.dm` (`build_sale_price_overrides()`) and replace whatever cost the item's `AddComponent` passed. A shop item's `cost` is at most half of its lowest shop price; the unit test `sale_below_shop_price` checks every product of every `/obj/structure/retail`.
 
 **New sellables** (`build_added_sellables()`):
 
-- Firearms sold in the gun, police and black market shops: black market only (`illegal`), category `gun`. Guns taken from NPCs sell too: their prices are pinned to the cheapest shop (an NPC deagle is the best at about 230), and the shared gun demand caps a killing spree.
-- Busts and the golden violin: pawnshop, category `art`.
-- Coins from fishing (gold 80, silver 40, iron 10) and doubloons (half the antique shop price): pawnshop, category `coin`.
-- Musical instruments (half the music store price), cameras, binoculars, laptops, broadcast cameras: pawnshop, categories `instrument` and `electronics`.
-- Skull helmet from blood pools: it already sold as headwear, now for 100. The Book of Nod and the Revelations of the Dark Mother: pawnshop, category `books`; reading them only makes the reader say a quote.
-- Paintings: pawnshop, category `art`, only canvases loaded from persistent paintings (`painting_metadata.loaded_from_json`). Blank canvases cost 10-30 in the art store.
+- Firearms, including those taken from NPCs: black market, `gun`.
+- Busts, the golden violin and paintings from persistent frames: pawnshop, `art`. Blank canvases do not sell.
+- Coins and doubloons: pawnshop, `coin`.
+- Musical instruments, cameras, binoculars, laptops, broadcast cameras: pawnshop, `instrument` and `electronics`.
+- The Book of Nod and the Revelations of the Dark Mother: pawnshop, `books`.
+- Wood logs: pawnshop, `timber`.
 
-**Postal**, tuned to about 3000 an hour of steady work: the courier hands the letter to the addressee through the regular give action. When the addressee takes it, the courier gets a receipt (the upstream `/obj/item/mark`, "квитанция о доставке") made out to them. The letter machine pays `POSTAL_DELIVERY_REWARD` (300, upstream 30) for a receipt only to the courier named on it, at most once per `POSTAL_DELIVERY_COOLDOWN` (5 minutes) per person; a receipt handed in early is kept. A letter dropped and picked up gives no receipt. The bare mark an opened letter used to drop is deleted, so the addressee no longer holds the courier's pay. Letters are never addressed to the person who takes them from the machine, and one person gets a letter at most once per `POSTAL_LETTER_COOLDOWN` (3 minutes), so taking letters until one names someone nearby does not pay. When nobody else is alive in the round the machine hands out no letter and keeps the money: an upstream letter without an addressee could never be delivered.
+**Hunting.** A dead deer (150), goose (40) or rabbit (30) dragged onto a black market counter sells whole, `game`; prices in `GLOB.carcass_prices`. `SSwildlife` remembers where the map placed these animals and every 3 minutes puts one of each kind back if fewer are alive, on a spot with no player within 9 tiles.
 
-Cargo boxes keep the upstream pay of 5: piled up in a crate they would pay far more than running them one by one, and the job awaits a rework.
+**Timber.** Felled trees leave no stump and do not grow back.
 
-**Hunting.** A dead deer (150), goose (40) or rabbit (30) dragged onto a black market counter sells whole, category `game` (0.05 per carcass, 15 minutes, floor 0.2). Prices are in `GLOB.carcass_prices`. `SSwildlife` remembers where the map placed these animals and every 3 minutes puts back one animal of each kind that is below its mapped count, on a spawn point with no player within 9 tiles. On San Fangsisco that is 17 deer, 8 rabbits and 8 geese, most of them in the Pacific Heights forest.
+**Postal**, about 3000 an hour. The courier hands the letter to the addressee with the give action; when the addressee takes it, the courier gets a receipt in their name. The letter machine pays `POSTAL_DELIVERY_REWARD` (300) for a receipt only to that courier, at most once per `POSTAL_DELIVERY_COOLDOWN` (5 minutes). One person takes a letter at most once per `POSTAL_LETTER_COOLDOWN` (3 minutes). A letter never goes to the one who took it, and with nobody else alive the machine gives none.
 
-**Timber.** Wood logs from felled trees sell at the pawnshop for 15, category `timber` (0.01 per log, 15 minutes, floor 0.2); a pile on the floor sells in one drag like any category. Logs are not sold anywhere, so they cannot be bought and resold; cut into planks they fetch about the same, with more work. Felled trees leave no stump and do not grow back: the forest can be cut down for good. Stumps placed by the map stay.
-
-On a merge conflict in an upstream file listed below, keep the upstream side and re-apply the one marked line. Price changes never go into upstream files: put them in `sale_prices.dm`.
+On a merge conflict in an upstream file below, take the upstream side and re-apply the marked lines. Prices go into `sale_prices.dm`, not into upstream files.
 
 ### TG Proc/File Changes:
 
-- `modular_darkpack/modules/economy/code/selling/lombard.dm`: `/obj/lombard/proc/calculate_sale_price` returns `negotiate_sale_price()` on its first line; `mouse_drop_receive` hands carcasses to `try_sell_carcass()`; two refusal strings translated
-- `modular_vcg/modules/drug_dealing/code/drug_dealing.dm`: `/mob/living/carbon/human/npc/proc/handle_drug_sale` uses `sale_multiplier()`; `display_darkpack_examine_text` strings translated
-- `modular_darkpack/modules/postal/code/postal.dm`: `/obj/lettermachine/attack_hand` puts the letter in the buyer's hand; `/obj/lettermachine/item_interaction` pays through `pay_delivery(user, tool)`; `/obj/item/letter/Initialize` skips `usr` when picking the addressee
+- `modular_darkpack/modules/economy/code/selling/lombard.dm`: `/obj/lombard/proc/calculate_sale_price` returns `negotiate_sale_price()`; `mouse_drop_receive` hands carcasses to `try_sell_carcass()`; two strings translated
+- `modular_vcg/modules/drug_dealing/code/drug_dealing.dm`: `handle_drug_sale` uses `sale_multiplier()`; `display_darkpack_examine_text` strings translated
+- `modular_darkpack/modules/postal/code/postal.dm`: `/obj/lettermachine/attack_hand` puts the letter in hand; `item_interaction` pays through `pay_delivery()`; `/obj/item/letter/Initialize` skips the taker
 - `modular_darkpack/modules/unit_tests/_darkpack_unit_tests.dm`: includes `sale_below_shop_price.dm`
-
-Earlier corvax price edits in these files were reverted to upstream values; the values now live in `sale_prices.dm`:
-`code/game/objects/items/secret_documents.dm`, `code/modules/clothing/head/crown.dm`, `code/modules/reagents/reagent_containers/cups/drinks.dm`, `code/game/objects/items/stacks/sheets/sheet_types.dm`, `modular_darkpack/modules/city_time/code/wrist_watch.dm`, `modular_darkpack/modules/masquerade/code/masquerade_contract.dm`, `modular_darkpack/modules/fishing/code/fishing.dm`, `modular_darkpack/modules/weapons/code/melee.dm`, `modular_darkpack/modules/drugs/code/meth/baggie.dm`, `modular_darkpack/master_files/code/modules/surgery/bodyparts/organs/internal/*.dm`.
 
 ### Modular Overrides:
 
 - `sale_appraisal.dm`: `/datum/component/selling/RegisterWithParent`, `UnregisterFromParent`
-- `delivery_pay.dm`: `/obj/lettermachine/Initialize`, `/obj/item/mark/Initialize`, `/obj/item/mark/examine`, `/obj/item/letter/on_offer_taken`, `/obj/item/letter/equipped`
-- `sale_prices.dm`: `/obj/item/Initialize` adds a selling component to the types listed in `build_added_sellables()`; new type `/datum/component/selling/painting`
+- `sale_prices.dm`: `/obj/item/Initialize`; new type `/datum/component/selling/painting`
+- `sale_payout.dm`: new procs `/obj/lombard/proc/negotiate_sale_price`, `negotiate_price`
+- `carcass_sale.dm`: new proc `/obj/lombard/proc/try_sell_carcass`
+- `delivery_pay.dm`: `/obj/lettermachine/attack_hand`, `/obj/lettermachine/Initialize`, `/obj/item/mark/Initialize`, `/obj/item/mark/examine`, `/obj/item/letter/on_offer_taken`, `/obj/item/letter/equipped`
 - `timber.dm`: `/obj/structure/flora/tree/stump/Initialize`
-- `wildlife_respawn.dm`: `/mob/living/basic/Initialize` registers mapped game animals; new subsystem `SSwildlife`
+- `wildlife_respawn.dm`: `/mob/living/basic/Initialize`; new subsystem `SSwildlife`
 
 ### Defines:
 
