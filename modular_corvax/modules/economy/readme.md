@@ -36,8 +36,6 @@ Sale payout, city-wide demand, sale prices, new sellables, hunting, timber and p
 
 **Hunting.** A dead deer (150), goose (40) or rabbit (30) dragged onto a black market counter sells whole, `game`; prices in `GLOB.carcass_prices`. An animal with a mind (a sentient one) does not sell. `SSwildlife` remembers where the map placed these animals and every 3 minutes puts one of each kind back if fewer are alive, on a spot with no player within 9 tiles.
 
-**Timber.** Felled trees leave no stump and do not grow back.
-
 **Postal**, about 3000 an hour. The courier hands the letter to the addressee with the give action; when the addressee takes it, the courier gets a receipt in their name. The letter machine pays `POSTAL_DELIVERY_REWARD` (300) for a receipt only to that courier, at most once per `POSTAL_DELIVERY_COOLDOWN` (5 minutes). One person takes a letter at most once per `POSTAL_LETTER_COOLDOWN` (3 minutes). A letter never goes to the one who took it, and with nobody else alive the machine gives none.
 
 On a merge conflict in an upstream file below, take the upstream side and re-apply the marked lines. Prices go into `sale_prices.dm`, not into upstream files.
@@ -56,7 +54,6 @@ On a merge conflict in an upstream file below, take the upstream side and re-app
 - `sale_payout.dm`: new procs `/obj/lombard/proc/negotiate_sale_price`, `negotiate_price`
 - `carcass_sale.dm`: new proc `/obj/lombard/proc/try_sell_carcass`
 - `delivery_pay.dm`: `/obj/lettermachine/attack_hand`, `/obj/lettermachine/Initialize`, `/obj/item/mark/Initialize`, `/obj/item/mark/examine`, `/obj/item/letter/on_offer_taken`, `/obj/item/letter/equipped`
-- `timber.dm`: `/obj/structure/flora/tree/stump/Initialize`
 - `wildlife_respawn.dm`: `/mob/living/basic/Initialize`; new subsystem `SSwildlife`
 
 ### Defines:
