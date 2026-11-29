@@ -18,6 +18,11 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		/obj/item/occult_artifact = 400,
 		/obj/item/statuebust = 500,
 		/obj/item/melee/vamp = 75,
+		// 50 planks come in a 200 crate
+		/obj/item/stack/sheet/mineral/wood = 3,
+		/obj/item/stack/sheet/mineral/gold = 100,
+		// The named diamonds below override this
+		/obj/item/stack/sheet/mineral/diamond = 1000,
 		/obj/item/clothing/glasses/vampire = 10,
 		/obj/item/clothing/shoes/vampire = 5,
 		/obj/item/clothing/gloves/vampire = 4,
@@ -83,7 +88,6 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		// Two lie in the tower and the jazz club: worth stealing, not worth a roundstart rush
 		/obj/item/clothing/head/costume/crown/fancy = 1250,
 		/obj/item/reagent_containers/cup/glass/trophy/gold_cup = 600,
-		/obj/item/stack/sheet/mineral/gold = 100,
 		/obj/item/reagent_containers/cup/glass/baggie/meth = 200,
 		/obj/item/reagent_containers/cup/glass/baggie/meth/cocaine = 200,
 		/obj/item/coin/iron/obolus = 1400,
@@ -133,7 +137,8 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		/obj/item/instrument/trombone = 100,
 		/obj/item/instrument/trumpet = 100,
 		/obj/item/instrument/violin = 100,
-		/obj/item/camera = 150,
+		// The art supply crate (90) has one
+		/obj/item/camera = 40,
 		// The police store sells these cheap
 		/obj/item/camera/detective = 5,
 		/obj/item/binoculars = 10,
@@ -142,11 +147,9 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		/obj/item/clothing/head/vampire/skull = 100,
 		/obj/item/vampirebook/noddist = 150,
 		/obj/item/vampirebook/lilith = 150,
-		/obj/item/stack/sheet/mineral/diamond = 1000,
 		// The two named diamonds are one of a kind, like the fancy crown
 		/obj/item/stack/sheet/mineral/diamond/crown = 1500,
 		/obj/item/stack/sheet/mineral/diamond/heart = 1500,
-		/obj/item/stack/sheet/mineral/wood = 5,
 		/obj/item/melee/sabre/vamp/training = 3,
 		// Felled trees: not sold anywhere, a tree of 6 to 10 logs is worth about 80 to the pawnbroker
 		/obj/item/grown/log/tree = 15,

@@ -23,7 +23,7 @@ Sale payout, city-wide demand, sale prices, new sellables, hunting, timber and p
 
 **Appraisal.** With Finance 3+, examining a sellable item shows its base price and, when demand is low, that it sells worse than usual.
 
-**Prices.** All sale prices are in `sale_prices.dm` (`build_sale_price_overrides()`) and replace whatever cost the item's `AddComponent` passed. A shop item's `cost` is at most half of its lowest shop price; the unit test `sale_below_shop_price` checks every product of every `/obj/structure/retail`.
+**Prices.** All sale prices are in `sale_prices.dm` (`build_sale_price_overrides()`) and replace whatever cost the item's `AddComponent` passed. Nothing may sell for more than it costs to buy: the unit test `sale_below_shop_price` checks every product of every `/obj/structure/retail`, and `sale_below_cargo_price` every cargo crate with fixed contents. Crates with random contents (`test_ignored`, such as the aquarium fish case) are checked by hand: two random fish average about 90 at the best price against a crate price of 100.
 
 **New sellables** (`build_added_sellables()`):
 
@@ -45,7 +45,7 @@ On a merge conflict in an upstream file below, take the upstream side and re-app
 - `modular_darkpack/modules/economy/code/selling/lombard.dm`: `/obj/lombard/proc/calculate_sale_price` returns `negotiate_sale_price()`; `mouse_drop_receive` hands carcasses to `try_sell_carcass()`; two strings translated
 - `modular_vcg/modules/drug_dealing/code/drug_dealing.dm`: `handle_drug_sale` uses `sale_multiplier()`; `display_darkpack_examine_text` strings translated
 - `modular_darkpack/modules/postal/code/postal.dm`: `/obj/lettermachine/attack_hand` puts the letter in hand; `item_interaction` pays through `pay_delivery()`; `/obj/item/letter/Initialize` skips the taker
-- `modular_darkpack/modules/unit_tests/_darkpack_unit_tests.dm`: includes `sale_below_shop_price.dm`
+- `modular_darkpack/modules/unit_tests/_darkpack_unit_tests.dm`: includes `sale_below_cargo_price.dm` and `sale_below_shop_price.dm`
 
 ### Modular Overrides:
 
@@ -63,6 +63,7 @@ On a merge conflict in an upstream file below, take the upstream side and re-app
 ### Included files that are not contained in this module:
 
 - `code/__DEFINES/~~~corvax/economy.dm`
+- `modular_darkpack/modules/unit_tests/sale_below_cargo_price.dm`
 - `modular_darkpack/modules/unit_tests/sale_below_shop_price.dm`
 
 ### Credits:
