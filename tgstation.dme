@@ -7348,7 +7348,7 @@
 #include "modular_corvax\modules\doors\code\helpers\door_access.dm"
 #include "modular_corvax\modules\economy\code\carcass_sale.dm"
 #include "modular_corvax\modules\economy\code\delivery_pay.dm"
-#include "modular_corvax\modules\economy\code\sale_appraisal.dm
+#include "modular_corvax\modules\economy\code\sale_appraisal.dm"
 #include "modular_corvax\modules\economy\code\sale_demand.dm"
 #include "modular_corvax\modules\economy\code\sale_payout.dm"
 #include "modular_corvax\modules\economy\code\sale_prices.dm"
