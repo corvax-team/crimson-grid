@@ -38,6 +38,8 @@ Sale payout, city-wide demand, sale prices, new sellables, hunting, timber and p
 
 **Postal**, about 3000 an hour. The courier hands the letter to the addressee with the give action; when the addressee takes it, the courier gets a receipt in their name. The letter machine pays `POSTAL_DELIVERY_REWARD` (300) for a receipt only to that courier, at most once per `POSTAL_DELIVERY_COOLDOWN` (5 minutes). One person takes a letter at most once per `POSTAL_LETTER_COOLDOWN` (3 minutes). A letter never goes to the one who took it, and with nobody else alive the machine gives none.
 
+**Slot machines.** Every upstream prize (small, big, jackpot and free spins) is cut to `SLOT_PRIZE_MULT` (0.4), so a $5 spin returns about $4.3 on average. At full prizes it returned about $10.7, and once a machine ran out of cash its winnings went to the balance, which pays out in full, so the machines printed money without limit.
+
 On a merge conflict in an upstream file below, take the upstream side and re-apply the marked lines. Prices go into `sale_prices.dm`, not into upstream files.
 
 ### TG Proc/File Changes:
@@ -55,10 +57,11 @@ On a merge conflict in an upstream file below, take the upstream side and re-app
 - `carcass_sale.dm`: new proc `/obj/lombard/proc/try_sell_carcass`
 - `delivery_pay.dm`: `/obj/lettermachine/attack_hand`, `/obj/lettermachine/Initialize`, `/obj/item/mark/Initialize`, `/obj/item/mark/examine`, `/obj/item/letter/on_offer_taken`, `/obj/item/letter/equipped`
 - `wildlife_respawn.dm`: `/mob/living/basic/Initialize`; new subsystem `SSwildlife`
+- `slot_machine.dm`: `/obj/machinery/computer/slot_machine/give_money`, `give_prizes`
 
 ### Defines:
 
-- `code/__DEFINES/~~~corvax/economy.dm`: `SALE_MULT_BASE`, `SALE_MULT_PER_SUCCESS`, `SALE_MULT_MIN`, `SALE_MULT_MAX`, `SALE_DEMAND_LOW`, `SALE_DEMAND_REDUCED`, `POSTAL_DELIVERY_REWARD`, `POSTAL_DELIVERY_COOLDOWN`, `POSTAL_LETTER_COOLDOWN`
+- `code/__DEFINES/~~~corvax/economy.dm`: `SALE_MULT_BASE`, `SALE_MULT_PER_SUCCESS`, `SALE_MULT_MIN`, `SALE_MULT_MAX`, `SALE_DEMAND_LOW`, `SALE_DEMAND_REDUCED`, `POSTAL_DELIVERY_REWARD`, `POSTAL_DELIVERY_COOLDOWN`, `POSTAL_LETTER_COOLDOWN`, `SLOT_PRIZE_MULT`
 
 ### Included files that are not contained in this module:
 

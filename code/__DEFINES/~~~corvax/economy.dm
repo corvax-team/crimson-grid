@@ -20,3 +20,6 @@
 #define POSTAL_DELIVERY_COOLDOWN (5 MINUTES)
 /// How often one person may take a letter, so picking through letters for a near addressee does not pay
 #define POSTAL_LETTER_COOLDOWN (3 MINUTES)
+
+/// Share of every slot machine prize paid out: at full prizes a spin returned about twice its price, at 0.4 the house keeps about 15%
+#define SLOT_PRIZE_MULT 0.4

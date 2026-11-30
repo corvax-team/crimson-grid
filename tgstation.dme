@@ -7351,6 +7351,7 @@
 #include "modular_corvax\modules\economy\code\sale_demand.dm"
 #include "modular_corvax\modules\economy\code\sale_payout.dm"
 #include "modular_corvax\modules\economy\code\sale_prices.dm"
+#include "modular_corvax\modules\economy\code\slot_machine.dm"
 #include "modular_corvax\modules\economy\code\wildlife_respawn.dm"
 #include "modular_corvax\modules\harddel_fixes\code\bloodhunt.dm"
 #include "modular_corvax\modules\harddel_fixes\code\cars.dm"

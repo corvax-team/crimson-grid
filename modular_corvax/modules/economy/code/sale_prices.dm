@@ -31,16 +31,17 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		/obj/item/clothing/neck/vampire = 5,
 		/obj/item/clothing/suit/vampire = 10,
 		/obj/item/clothing/under/vampire = 10,
-		// About 400 for the first body at full demand; demand then drops it towards the floor
-		/obj/item/organ/appendix = 15,
-		/obj/item/organ/ears = 35,
-		/obj/item/organ/eyes = 35,
-		/obj/item/organ/heart = 350,
-		/obj/item/organ/liver = 55,
-		/obj/item/organ/lungs = 35,
-		/obj/item/organ/stomach = 35,
-		/obj/item/organ/tongue = 15,
-		/obj/item/organ/vocal_cords = 55,
+		// One price for every organ, so selling only hearts drains demand like selling whole bodies.
+		// About 400 for the first body of 9 organs at full demand; demand then drops it towards the floor
+		/obj/item/organ/appendix = 75,
+		/obj/item/organ/ears = 75,
+		/obj/item/organ/eyes = 75,
+		/obj/item/organ/heart = 75,
+		/obj/item/organ/liver = 75,
+		/obj/item/organ/lungs = 75,
+		/obj/item/organ/stomach = 75,
+		/obj/item/organ/tongue = 75,
+		/obj/item/organ/vocal_cords = 75,
 	)
 	// Exact types only, applied after the subtrees
 	var/list/exact = list(
@@ -136,7 +137,8 @@ GLOBAL_LIST_INIT(added_sellables, build_added_sellables())
 		/obj/item/instrument/saxophone = 100,
 		/obj/item/instrument/trombone = 100,
 		/obj/item/instrument/trumpet = 100,
-		/obj/item/instrument/violin = 100,
+		// Crafted from planks, and planks come free from felled trees
+		/obj/item/instrument/violin = 15,
 		// The art supply crate (90) has one
 		/obj/item/camera = 40,
 		// The police store sells these cheap
