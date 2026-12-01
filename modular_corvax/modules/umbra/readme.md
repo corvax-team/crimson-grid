@@ -4,15 +4,12 @@ Module ID: UMBRA
 
 ### Description:
 
-`/turf/open/umbra` (the void around the Umbra towers) lets movables fall to the level below. A fall counts as 100 levels.
+`/turf/open/umbra` drops movables to the level below; a fall counts as 100 levels. After landing, every living mob that fell (including buckled mobs and car riders) gets:
 
-The fall damage goes into the legs and is capped by limb damage, so on its own it only broke legs. After landing, every living mob that went down is handled like this: the mob itself, whatever it was buckled to, and anyone riding inside (car passengers).
+- mortals: death, or a gib with `fall_obliteration_chance` (25%);
+- Kindred: torpor, or `death()` with the same chance (elders over 200 years turn to ash).
 
-- A mortal (anyone who is not Kindred) dies. With `fall_obliteration_chance` (25%) the mortal is gibbed instead.
-- A Kindred falls into torpor (`DAMAGE_TRAIT`). With the same 25% chance it meets Final Death through `death()`, so the usual age rules apply: elders over 200 years turn to ash, younger ones leave a decayed or normal corpse.
-- Mobs already dead or in torpor are skipped, so stacked umbra levels do not roll twice.
-
-Cars (`/obj/darkpack_car`) are anchored, so they never passed `can_z_move()` and drove over the void. They now fall with `force = TRUE`, and their riders get the outcome above.
+Mobs already dead or in torpor are skipped. Cars are anchored, so they fall with `force = TRUE`.
 
 ### TG Proc/File Changes:
 
