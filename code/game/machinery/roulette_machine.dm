@@ -150,7 +150,7 @@
 			return ITEM_INTERACT_BLOCKING
 		// CORVAX EDIT ADD END
 		var/msg = tgui_input_text(user, "Как назвать вашу рулетку?", "Настройка рулетки", "Roulette Machine", max_length = MAX_NAME_LEN)
-		if(!msg)
+		if(!msg || my_card) // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: if(!msg)
 			return ITEM_INTERACT_BLOCKING
 		name = msg
 		desc = "Выигрыши выплачиваются со счёта владельца." // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: desc = "Владелец: [player_card.registered_account.account_holder]. Выигрыши выплачиваются прямо с этого счёта."

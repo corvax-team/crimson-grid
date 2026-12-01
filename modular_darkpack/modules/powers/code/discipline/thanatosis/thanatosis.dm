@@ -110,7 +110,7 @@
 
 /datum/discipline_power/thanatosis/putrefaction/activate(mob/living/target)
 	. = ..()
-	target.adjust_brute_loss(successes * 25)
+	target.adjust_brute_loss(successes * 12.5) // CORVAX EDIT CHANGE - halved now that the full pool is rolled. ORIGINAL: target.adjust_brute_loss(successes * 25)
 	target.apply_status_effect(STATUS_EFFECT_PUTREFACTION, owner)
 
 //ASHES TO ASHES

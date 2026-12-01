@@ -15,7 +15,7 @@ Assorted fixes to upstream behaviour.
 - **ZULO_NONLETHALS.** Zulo form has `TRAIT_TASER_PEPPER_IMMUNE`: taser electrodes do not catch, the hand taser does nothing, pepper spray counts as blocked.
 - One-line fixes:
   - Conjured flames had `heat` 0 and could not light anything.
-  - Putrefaction rolled 1 die because its roll subtype path was wrong.
+  - Putrefaction rolled 1 die because its roll subtype path was wrong. It rolls the full pool now, and its damage per success is halved to 12.5.
   - Headshots were hidden for non-donators; the gate is removed.
   - Ghoul vitae message runtimed on mindless mobs.
 
@@ -33,7 +33,7 @@ Assorted fixes to upstream behaviour.
 - `modular_darkpack/modules/vampire_the_masquerade/code/kindred/give_vitae.dm`: `Activate`, `teach_discipline` (VITAE_FEEDING_LOCK)
 - `modular_darkpack/modules/vitae/code/ghouling.dm`: `send_ghoul_vitae_consumption_message` (VITAE_FEEDING_LOCK)
 - `modular_darkpack/modules/powers/code/discipline/vicissitude/zulo.dm`: `inherent_traits` (ZULO_NONLETHALS)
-- `modular_darkpack/modules/powers/code/discipline/thanatosis/thanatosis.dm`: `/datum/storyteller_roll/putrefaction`
+- `modular_darkpack/modules/powers/code/discipline/thanatosis/thanatosis.dm`: `/datum/storyteller_roll/putrefaction`, `putrefaction/activate`
 - `modular_vcg/modules/donator/code/prefs_and_client.dm`: removed the headshot donator gate
 - `tgui/packages/tgui/darkpack_interfaces/Atm/types.ts`, `tgui/packages/tgui/interfaces/VaultDoor.jsx`: removed fields the server no longer sends
 
