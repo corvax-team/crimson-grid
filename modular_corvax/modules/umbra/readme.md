@@ -4,10 +4,10 @@ Module ID: UMBRA
 
 ### Description:
 
-`/turf/open/umbra` drops movables to the level below; a fall counts as 100 levels. After landing, every living mob that fell (including buckled mobs and car riders) gets:
+`/turf/open/umbra` drops movables to the level below; a fall counts as 100 levels. After landing, every living mob that fell (including buckled mobs and car riders) rolls one die at difficulty 3 (`/datum/storyteller_roll/umbra_fall`, shown to the roller):
 
-- mortals: death, or a gib with `fall_obliteration_chance` (25%);
-- Kindred: torpor, or `death()` with the same chance (elders over 200 years turn to ash).
+- mortals: death on a success, a gib on a failure or botch (20%);
+- Kindred: torpor on a success, `death()` on a failure or botch (elders over 200 years turn to ash).
 
 Mobs already dead or in torpor are skipped. Cars are anchored, so they fall with `force = TRUE`.
 

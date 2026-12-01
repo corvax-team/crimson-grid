@@ -27,9 +27,18 @@
 		return
 	zFall(movable)
 
+/// A single die against an easy difficulty: failure or botch on a fall leaves no body
+/datum/storyteller_roll/umbra_fall
+	bumper_text = "падение"
+	difficulty = 3
+	roll_output_type = ROLL_FLAG_ROLLER
+
+/datum/storyteller_roll/umbra_fall/using_dice(mob/living/roller, atom/target)
+	return 1
+
 /turf/open/umbra
-	/// Chance that a fall leaves no body: mortals are gibbed, Kindred meet Final Death
-	var/fall_obliteration_chance = 25
+	/// Roll made for each mob that falls; anything below a success means no body is left
+	var/static/datum/storyteller_roll/umbra_fall/fall_roll = new
 
 /turf/open/umbra/zFall(atom/movable/falling, levels = 1, force = FALSE, falling_from_move = FALSE)
 	if(falling.has_gravity() <= NEGATIVE_GRAVITY)
@@ -62,7 +71,7 @@
 /turf/open/umbra/proc/apply_fall_outcome(mob/living/victim)
 	if(QDELETED(victim) || victim.stat == DEAD || HAS_TRAIT(victim, TRAIT_TORPOR))
 		return
-	var/obliterated = prob(fall_obliteration_chance)
+	var/obliterated = fall_roll.st_roll(victim, victim) != ROLL_SUCCESS
 	if(get_kindred_splat(victim))
 		if(obliterated)
 			victim.death()
