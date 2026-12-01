@@ -186,7 +186,7 @@
 	var/obj/item/card/credit/id_card = inserted.GetCreditCard() // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: var/obj/item/card/id/id_card = inserted.GetID()
 	if(id_card) // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: if(isidcard(id_card))
 		if(house_bank_account)
-			say("Уже соеденено с [house_bank_account.account_holder]!")
+			say("Автомат уже привязан к счёту.") // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: say("Уже соеденено с [house_bank_account.account_holder]!")
 			playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 			return ITEM_INTERACT_BLOCKING
 
@@ -211,7 +211,7 @@
 			name = msg
 
 		playsound(src, 'sound/machines/terminal/terminal_success.ogg', 50, TRUE)
-		desc = "Владелец: [id_bank_account.account_holder]. Выигрыши выплачиваются прямо с этого счёта." // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: desc = "Зарегестрировано [id_bank_account.account_holder], начислено от [user.p_their()]."
+		desc = "Выигрыши выплачиваются со счёта владельца." // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: desc = "Зарегестрировано [id_bank_account.account_holder], начислено от [user.p_their()]."
 		house_bank_account = id_bank_account
 		to_chat(user, span_notice("Вы привязываете автомат к своему счёту.")) // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: to_chat(user, span_notice("Вы зарегестрировались как [id_bank_account.account_holder]."))
 		return ITEM_INTERACT_SUCCESS
@@ -318,7 +318,7 @@
 	if(house_bank_account.has_money(payout))
 		return TRUE
 
-	say("На аккаунте [house_bank_account.account_holder] недостаточно средств для выплаты потенциального приза, свяжитесь с ними, чтобы пополнить их счет или снизить ставку!")
+	say("На счёте владельца не хватит денег на возможный выигрыш.") // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: say("На аккаунте [house_bank_account.account_holder] недостаточно средств ...")
 	playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 	return FALSE
 

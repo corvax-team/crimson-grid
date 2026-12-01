@@ -9,7 +9,7 @@ Assorted fixes to upstream behaviour.
 - **ATM_PIN.** Any player can open devtools in tgui (`.winset "browser-options=+devtools"`), so ui_data is public and ui_act takes any input.
   - ATM: balance and holder are sent only after login; PIN and account id are never sent. `withdraw`, `change_pin` and `deposit` require login. A new PIN must be 4 digits. 3 wrong PINs eject the card.
   - Vault door: the code is not sent. 3 wrong codes lock the keypad for 30 seconds.
-- **ROULETTE_CARDS.** Roulette and slot machines take darkpack debit cards (`GetCreditCard()`); binding an owner asks for the PIN. Roulette bets go through `check_pin`, winnings drop as dollars, and only the owner card can unbolt it.
+- **ROULETTE_CARDS.** Roulette and slot machines take darkpack debit cards (`GetCreditCard()`); binding an owner asks for the PIN. Roulette bets go through `check_pin`, winnings drop as dollars, and only the owner card can unbolt it. Owner names are not shown.
 - **SAFE_IMAGE_URLS.** Clients load other players' image links, so a link to an attacker's host leaks the viewer's IP. `is_safe_image_url()` accepts only `https://<host from GLOB.safe_image_hosts>/<path>.<jpg|jpeg|png|webp>`. It is checked when a headshot or phone wallpaper is set and when a headshot is sent to the examine panel or admin editor. `set_background` accepts only `BG_<n>` keys.
 - **VITAE_FEEDING_LOCK.** A mob being fed vitae gets `/datum/status_effect/receiving_vitae`; other Kindred cannot start feeding it until the first one finishes. The effect expires one second after the feeding window.
 - **ZULO_NONLETHALS.** Zulo form has `TRAIT_TASER_PEPPER_IMMUNE`: taser electrodes do not catch, the hand taser does nothing, pepper spray counts as blocked.
@@ -22,7 +22,7 @@ Assorted fixes to upstream behaviour.
 ### TG Proc/File Changes:
 
 - `code/game/machinery/roulette_machine.dm`: `var/my_card`, `ui_data`, `ui_act`, `item_interaction`, `dispense_prize` (ROULETTE_CARDS)
-- `code/game/machinery/slotmachine.dm`: `item_interaction` (ROULETTE_CARDS)
+- `code/game/machinery/slotmachine.dm`: `item_interaction`, `has_funds_to_pay` (ROULETTE_CARDS)
 - `code/__DEFINES/~~~corvax/traits/declarations.dm`, `code/_globalvars/traits/_traits.dm`, `code/_globalvars/traits/admin_tooling.dm`: `TRAIT_TASER_PEPPER_IMMUNE` (ZULO_NONLETHALS)
 - `modular_darkpack/modules/economy/code/atm.dm`: vars, `item_interaction`, `ui_data`, `ui_act` (ATM_PIN)
 - `modular_darkpack/modules/vaults/code/vaultdoors.dm`: vars, `ui_data`, `ui_act` (ATM_PIN)

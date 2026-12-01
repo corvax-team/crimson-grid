@@ -39,6 +39,11 @@
 /turf/open/umbra
 	/// Roll made for each mob that falls; anything below a success means no body is left
 	var/static/datum/storyteller_roll/umbra_fall/fall_roll = new
+	/// Brute dealt to the chest on landing; above the defibrillator limit, so a corpse needs treatment first
+	var/fall_body_damage = 200
+
+/// Health a mob that can enter torpor is kept above, so the landing itself never causes Final Death
+#define UMBRA_FALL_TORPOR_MARGIN 25
 
 /turf/open/umbra/zFall(atom/movable/falling, levels = 1, force = FALSE, falling_from_move = FALSE)
 	if(falling.has_gravity() <= NEGATIVE_GRAVITY)
@@ -71,6 +76,13 @@
 /turf/open/umbra/proc/apply_fall_outcome(mob/living/victim)
 	if(QDELETED(victim) || victim.stat == DEAD || HAS_TRAIT(victim, TRAIT_TORPOR))
 		return
+	var/body_damage = fall_body_damage
+	if(HAS_TRAIT(victim, TRAIT_CAN_ENTER_TORPOR))
+		body_damage = min(body_damage, victim.health - (HEALTH_THRESHOLD_TORPOR_DEAD + UMBRA_FALL_TORPOR_MARGIN))
+	if(body_damage > 0)
+		victim.apply_damage(body_damage, BRUTE, BODY_ZONE_CHEST, forced = TRUE)
+	if(QDELETED(victim))
+		return
 	var/obliterated = fall_roll.st_roll(victim, victim) != ROLL_SUCCESS
 	if(get_kindred_splat(victim))
 		if(obliterated)
@@ -82,3 +94,5 @@
 		victim.gib(DROP_ALL_REMAINS)
 	else
 		victim.death()
+
+#undef UMBRA_FALL_TORPOR_MARGIN

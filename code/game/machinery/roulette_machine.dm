@@ -153,7 +153,7 @@
 		if(!msg)
 			return ITEM_INTERACT_BLOCKING
 		name = msg
-		desc = "Владелец: [player_card.registered_account.account_holder]. Выигрыши выплачиваются прямо с этого счёта."
+		desc = "Выигрыши выплачиваются со счёта владельца." // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: desc = "Владелец: [player_card.registered_account.account_holder]. Выигрыши выплачиваются прямо с этого счёта."
 		my_card = player_card
 		RegisterSignal(my_card, COMSIG_QDELETING, PROC_REF(on_my_card_deleted))
 		to_chat(user, span_notice("Вы привязываете рулетку к своему счёту."))
@@ -395,7 +395,7 @@
 /obj/machinery/roulette/proc/check_owner_funds(payout)
 	if(my_card.registered_account.account_balance >= payout)
 		return TRUE //We got the betting amount
-	say("На счёте владельца ([my_card.registered_account.account_holder]) не хватит денег на возможный выигрыш. Попросите его пополнить счёт или уменьшите ставку!")
+	say("На счёте владельца не хватит денег на возможный выигрыш. Уменьшите ставку.") // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: say("На счёте владельца ([my_card.registered_account.account_holder]) не хватит денег ... Попросите его пополнить счёт или уменьшите ставку!")
 	playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 	return FALSE
 
