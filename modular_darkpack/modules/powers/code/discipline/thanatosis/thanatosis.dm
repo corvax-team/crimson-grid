@@ -81,7 +81,7 @@
 	var/successes
 	var/datum/storyteller_roll/putrefaction/putrefaction_roll
 
-/datum/storyteller_roll/putrefaction/putrefaction_roll
+/datum/storyteller_roll/putrefaction // CORVAX EDIT CHANGE - roll pool. ORIGINAL: /datum/storyteller_roll/putrefaction/putrefaction_roll
 	bumper_text = "гниение"
 	applicable_stats = list(STAT_DEXTERITY, STAT_MEDICINE)
 	numerical = TRUE

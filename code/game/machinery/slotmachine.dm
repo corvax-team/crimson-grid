@@ -183,8 +183,8 @@
 			balloon_alert(user, "принимаются только монеты!")
 		return ITEM_INTERACT_BLOCKING
 
-	var/obj/item/card/credit/id_card = inserted.GetID()	// CORVAX EDIT
-	if(isidcard(id_card))
+	var/obj/item/card/credit/id_card = inserted.GetCreditCard() // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: var/obj/item/card/id/id_card = inserted.GetID()
+	if(id_card) // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: if(isidcard(id_card))
 		if(house_bank_account)
 			say("Уже соеденено с [house_bank_account.account_holder]!")
 			playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
@@ -202,14 +202,18 @@
 			playsound(src, 'sound/machines/buzz/buzz-two.ogg', 30, TRUE)
 			return ITEM_INTERACT_BLOCKING
 
+		// CORVAX EDIT ADD START - ROULETTE_CARDS
+		if(!id_bank_account.check_pin(user, PRIZE_SMALL, id_card) || house_bank_account || QDELETED(id_card))
+			return ITEM_INTERACT_BLOCKING
+		// CORVAX EDIT ADD END
 		var/msg = tgui_input_text(user, "Назвнание слотмашины (опционально)", "Настройка", "Слотмашина", max_length = MAX_NAME_LEN)
 		if(msg)
 			name = msg
 
 		playsound(src, 'sound/machines/terminal/terminal_success.ogg', 50, TRUE)
-		desc = "Зарегестрировано [id_bank_account.account_holder], начислено от [user.p_their()]."
+		desc = "Владелец: [id_bank_account.account_holder]. Выигрыши выплачиваются прямо с этого счёта." // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: desc = "Зарегестрировано [id_bank_account.account_holder], начислено от [user.p_their()]."
 		house_bank_account = id_bank_account
-		to_chat(user, span_notice("Вы зарегестрировались как [id_bank_account.account_holder]."))
+		to_chat(user, span_notice("Вы привязываете автомат к своему счёту.")) // CORVAX EDIT CHANGE - ROULETTE_CARDS. ORIGINAL: to_chat(user, span_notice("Вы зарегестрировались как [id_bank_account.account_holder]."))
 		return ITEM_INTERACT_SUCCESS
 
 	return NONE

@@ -27,7 +27,49 @@
 		return
 	zFall(movable)
 
+/turf/open/umbra
+	/// Chance that a fall leaves no body: mortals are gibbed, Kindred meet Final Death
+	var/fall_obliteration_chance = 25
+
 /turf/open/umbra/zFall(atom/movable/falling, levels = 1, force = FALSE, falling_from_move = FALSE)
 	if(falling.has_gravity() <= NEGATIVE_GRAVITY)
 		return FALSE
-	return ..(falling, levels * 100, force, falling_from_move)
+	// Cars are anchored, and anchored movables never pass can_z_move()
+	if(istype(falling, /obj/darkpack_car))
+		force = TRUE
+	var/list/victims = get_fall_victims(falling)
+	. = ..(falling, levels * 100, force, falling_from_move)
+	if(!.)
+		return
+	for(var/mob/living/victim as anything in victims)
+		apply_fall_outcome(victim)
+
+/// Living mobs that go down together with `falling`: itself, its buckled carrier and anyone riding inside
+/turf/open/umbra/proc/get_fall_victims(atom/movable/falling)
+	var/atom/movable/carrier = falling
+	var/mob/living/falling_living = astype(falling)
+	if(falling_living?.buckled)
+		carrier = falling_living.buckled
+	. = list()
+	for(var/atom/movable/moving as anything in carrier.get_z_move_affected())
+		if(isliving(moving))
+			. |= moving
+			continue
+		for(var/mob/living/rider in moving)
+			. |= rider
+
+/// Mortals die and Kindred fall into torpor; with bad luck nothing is left to save
+/turf/open/umbra/proc/apply_fall_outcome(mob/living/victim)
+	if(QDELETED(victim) || victim.stat == DEAD || HAS_TRAIT(victim, TRAIT_TORPOR))
+		return
+	var/obliterated = prob(fall_obliteration_chance)
+	if(get_kindred_splat(victim))
+		if(obliterated)
+			victim.death()
+		else
+			victim.torpor(DAMAGE_TRAIT)
+		return
+	if(obliterated)
+		victim.gib(DROP_ALL_REMAINS)
+	else
+		victim.death()
