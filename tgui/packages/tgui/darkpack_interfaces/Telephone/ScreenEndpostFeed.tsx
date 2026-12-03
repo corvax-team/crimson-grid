@@ -500,7 +500,6 @@ export const ScreenEndpostFeed = (props: {
         {posts.length === 0 ? (
           <Box p={2} textAlign="center" color="#999">
             Постов пока нет.
-            
           </Box>
         ) : (
           [...posts]
