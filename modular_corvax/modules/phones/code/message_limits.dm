@@ -68,8 +68,18 @@
 
 /// Whether another phone, or somebody who has posted, already goes by this EndPost name
 /obj/item/smartphone/proc/endpost_username_taken(username)
+	var/static/list/reserved_keys = list(
+		"911",
+		endpost_username_key(EVIL_NEWS_COMPANY),
+		endpost_username_key("BianchiBank"),
+		"thesupernaturalguy71",
+		"mhaley71",
+		"justplumbin92",
+		"illuminati_truther777",
+		"satanwatch_now",
+	)
 	var/key = endpost_username_key(username)
-	if(!length(key) || key == endpost_username_key(EVIL_NEWS_COMPANY))
+	if(!length(key) || (key in reserved_keys))
 		return TRUE
 	for(var/obj/item/smartphone/other_phone as anything in GLOB.phones_list)
 		if(other_phone != src && other_phone.endpost_username && endpost_username_key(other_phone.endpost_username) == key)
