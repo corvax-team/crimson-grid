@@ -1,6 +1,6 @@
 ## Bugfixes
 
-Module ID: ATM_PIN, ROULETTE_CARDS, VITAE_FEEDING_LOCK, SAFE_IMAGE_URLS, ZULO_NONLETHALS, STATUE_FORM_ALPHA, GARGOYLE_WINGS_MASQUERADE
+Module ID: ATM_PIN, ROULETTE_CARDS, VITAE_FEEDING_LOCK, SAFE_IMAGE_URLS, ZULO_NONLETHALS, JITTER_Z_CHANGE, STATUE_FORM_ALPHA, GARGOYLE_WINGS_MASQUERADE
 
 ### Description:
 
@@ -15,6 +15,7 @@ Assorted fixes to upstream behaviour.
 - **ZULO_NONLETHALS.** Zulo form has `TRAIT_TASER_PEPPER_IMMUNE`: taser electrodes do not catch, the hand taser does nothing, pepper spray counts as blocked.
 - **STATUE_FORM_ALPHA.** Statue form (Stillness of Death) tinted the mob through a `color` matrix. While `color` is a matrix BYOND folds alpha into it: `animate(alpha = 255)` from ending Skin of the Chameleon rewrote the matrix, the `alpha` var stayed at 10/40, and clearing the colour on leaving the statue left the gargoyle nearly invisible for good. The tint is now a colour filter (`color_matrix_filter`), so `alpha` stays independent.
 - **GARGOYLE_WINGS_MASQUERADE.** Spread gargoyle wings breach the Masquerade like an inhuman face: once per turn, if a conscious witness is in view, the wings are not tucked, clothing does not hide them (`slot_blocker`) and the gargoyle is not in statue form. Witness reason: flying or walking with spread wings.
+- **JITTER_Z_CHANGE.** The jitter shake (`do_jitter_animation`, a looped parallel `animate()`) keeps rendering on the client with the old plane offset after the mob moves to a z level on another plane layer (stairs, ladders, manholes). The emissive blockers of the stale appearance then draw on the game plane and the mob shows as a black silhouette until the shake ends. Jitter now stops the running animation on such a z change; the next jitter tick starts a new one with the current planes.
 - One-line fixes:
   - Conjured flames had `heat` 0 and could not light anything.
   - Putrefaction rolled 1 die because its roll subtype path was wrong. It rolls the full pool now, and its damage per success is halved to 12.5.
@@ -43,6 +44,7 @@ Assorted fixes to upstream behaviour.
 ### Modular Overrides:
 
 - `code/conjured_flame_heat.dm`: `/obj/item/lighter/conjured/flame` `heat`
+- `code/jitter_z_change.dm`: `/datum/status_effect/jitter/on_apply`, `on_remove`, `proc/stop_shake_on_z_layer_change`
 - `code/safe_image_urls.dm`: `GLOB.safe_image_hosts`, `/proc/is_safe_image_url`
 - `code/vitae_feeding_lock.dm`: `/datum/status_effect/receiving_vitae`, `give_vitae/proc/claim_vitae_target`, `release_vitae_target`
 - `code/zulo_nonlethals.dm`: `/datum/status_effect/tased/on_apply`, `handtaser/baton_effect`, `handtaser/get_stun_description`, `/mob/living/carbon/human/is_pepper_proof`
