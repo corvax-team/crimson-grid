@@ -28,40 +28,45 @@ GLOBAL_DATUM_INIT(medical_examination, /datum/medical_examination, new)
 	var/part = href_list["part"]
 	if(!istype(doctor) || !istype(patient))
 		return
-	if(!(part in patient.medical_examination_parts()))
+	if(!(part in patient.medical_examination_parts(doctor)))
 		return
 	examine(doctor, patient, part)
 
 /// Examination parts that make sense for this mob, the health analyzer's chemical scan needs reagents
-/mob/living/proc/medical_examination_parts()
+/mob/living/proc/medical_examination_parts(mob/examiner)
 	return reagents ? list(MEDICAL_EXAM_PART_STATE, MEDICAL_EXAM_PART_SUBSTANCES) : list(MEDICAL_EXAM_PART_STATE)
 
-/mob/living/carbon/medical_examination_parts()
-	return list(MEDICAL_EXAM_PART_STATE, MEDICAL_EXAM_PART_WOUNDS, MEDICAL_EXAM_PART_SUBSTANCES)
+/mob/living/carbon/medical_examination_parts(mob/examiner)
+	var/list/parts = list(MEDICAL_EXAM_PART_STATE, MEDICAL_EXAM_PART_WOUNDS, MEDICAL_EXAM_PART_SUBSTANCES)
+	if(ishuman(src) && ishuman(examiner) && examiner != src)
+		var/mob/living/carbon/human/human_examiner = examiner
+		if(istype(human_examiner.head, /obj/item/clothing/head/utility/head_mirror))
+			parts += MEDICAL_EXAM_PART_MIRROR
+	return parts
 
 /// Examine links shown to a living examiner, one per examination part
-/mob/living/proc/medical_examination_link()
+/mob/living/proc/medical_examination_link(mob/examiner)
 	var/static/list/part_names = list(
 		MEDICAL_EXAM_PART_STATE = "состояние",
 		MEDICAL_EXAM_PART_WOUNDS = "раны",
 		MEDICAL_EXAM_PART_SUBSTANCES = "вещества",
+		MEDICAL_EXAM_PART_MIRROR = "лобное зеркало",
 	)
 	var/base = "byond://?src=[REF(GLOB.medical_examination)];patient=[REF(src)];part="
 	var/list/links = list()
-	for(var/part in medical_examination_parts())
+	for(var/part in medical_examination_parts(examiner))
 		links += "<a href='[base][part]'>[part_names[part]]</a>"
 	return "Медицинский осмотр: [jointext(links, ", ")]"
 
 /mob/living/basic/examine(mob/user)
 	. = ..()
 	if(isliving(user))
-		. += medical_examination_link()
+		. += medical_examination_link(user)
 
 /mob/living/simple_animal/examine(mob/user)
 	. = ..()
 	if(isliving(user))
-		. += medical_examination_link()
-
+		. += medical_examination_link(user)
 /**
  * Runs one part of the examination of `patient` by `doctor`
  *
@@ -72,6 +77,8 @@ GLOBAL_DATUM_INIT(medical_examination, /datum/medical_examination, new)
 		doctor.balloon_alert(doctor, "вы слишком далеко")
 		return
 	if(!can_examine(doctor, patient))
+		return
+	if(part == MEDICAL_EXAM_PART_MIRROR && !can_use_head_mirror(doctor, patient))
 		return
 	forget_old_failures()
 	var/failure_key = "[REF(doctor)]-[REF(patient)]-[part]"
@@ -95,7 +102,7 @@ GLOBAL_DATUM_INIT(medical_examination, /datum/medical_examination, new)
 	var/duration = max(MEDICAL_EXAM_MIN_DURATION, MEDICAL_EXAM_BASE_DURATION - medicine * MEDICAL_EXAM_DURATION_PER_DOT)
 	if(!do_after(doctor, duration, patient, interaction_key = REF(src)))
 		return
-	if(QDELETED(patient) || !can_examine(doctor, patient))
+	if(QDELETED(patient) || !can_examine(doctor, patient) || !(part in patient.medical_examination_parts(doctor)))
 		return
 
 	if(medicine < MEDICAL_EXAM_AUTO_SUCCESS_LEVEL)
@@ -118,6 +125,8 @@ GLOBAL_DATUM_INIT(medical_examination, /datum/medical_examination, new)
 			show_wounds_report(doctor, patient, level)
 		if(MEDICAL_EXAM_PART_SUBSTANCES)
 			show_substances_report(doctor, patient, level)
+		if(MEDICAL_EXAM_PART_MIRROR)
+			show_mirror_report(doctor, patient, level)
 
 /datum/medical_examination/proc/can_examine(mob/living/carbon/doctor, mob/living/patient)
 	if(doctor.incapacitated || !doctor.Adjacent(patient))

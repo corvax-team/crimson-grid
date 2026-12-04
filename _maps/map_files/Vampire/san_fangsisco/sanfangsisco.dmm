@@ -2562,6 +2562,10 @@
 /obj/ritual_rune/thaumaturgy/blood_trap,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/chantry/basement)
+"aAu" = (
+/obj/machinery/blood_analyzer,
+/turf/open/floor/iron/small,
+/area/vtm/interior/endron_facility/restricted)
 "aAv" = (
 /obj/structure/flora/bush/fullgrass/style_random,
 /obj/effect/landmark/npcwall,
@@ -14692,6 +14696,7 @@
 /obj/structure/table,
 /obj/item/clothing/gloves/vampire/latex,
 /obj/item/clothing/mask/surgical,
+/obj/item/storage/box/syringes,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/morgue)
 "cYX" = (
@@ -25782,6 +25787,13 @@
 /obj/effect/landmark/npcactivity,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
+"frr" = (
+/obj/effect/turf_decal/siding/grey{
+	dir = 8
+	},
+/obj/machinery/blood_analyzer,
+/turf/open/floor/city/circled/large,
+/area/vtm/interior/clinic)
 "fru" = (
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/sidewalk/poor,
@@ -41281,6 +41293,13 @@
 /obj/structure/flora/bush/flowers_br,
 /turf/open/misc/grass/nosmooth,
 /area/vtm/interior/endron_facility)
+"iGx" = (
+/obj/effect/turf_decal/siding/grey{
+	dir = 9
+	},
+/obj/machinery/blood_analyzer,
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/clinic)
 "iGE" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 6
@@ -99673,7 +99692,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/flower_shop)
 "vcp" = (
-/obj/item/kirbyplants/random,
+/obj/machinery/blood_analyzer,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/morgue)
 "vcw" = (
@@ -210480,7 +210499,7 @@ sah
 mCP
 ePb
 tiR
-eHy
+iGx
 kCX
 bRu
 mCP
@@ -215623,7 +215642,7 @@ bUt
 bUt
 ral
 ral
-ral
+frr
 bUt
 bUt
 bUt
@@ -389855,7 +389874,7 @@ wNL
 bsW
 soM
 sBF
-nHs
+aAu
 myi
 gLB
 dbC

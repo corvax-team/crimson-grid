@@ -14,13 +14,12 @@
 		else
 			findings += "<span class='info ml-1'>Содержание алкоголя в крови: [blood_alcohol]%</span><br>"
 
-	var/exact = level >= MEDICAL_EXAM_TIER_EXPERT
-	var/blood_text = substances_text(patient.reagents?.reagent_list, null, exact)
+	var/blood_text = substances_text(patient.reagents?.reagent_list, null)
 	if(blood_text)
 		findings += "<span class='notice ml-1'>В крови: [blood_text]</span><br>"
 	var/obj/item/organ/stomach/belly = patient.get_organ_slot(ORGAN_SLOT_STOMACH)
 	if(belly)
-		var/stomach_text = substances_text(belly.reagents?.reagent_list, belly.food_reagents, exact)
+		var/stomach_text = substances_text(belly.reagents?.reagent_list, belly.food_reagents)
 		if(stomach_text)
 			findings += "<span class='notice ml-1'>В желудке: [stomach_text]</span><br>"
 
@@ -30,7 +29,7 @@
 			addiction_names += initial(addiction_type.name)
 		findings += "<span class='alert ml-1'>Зависимости: [jointext(addiction_names, ", ")].</span><br>"
 
-	if(exact)
+	if(level >= MEDICAL_EXAM_TIER_EXPERT)
 		for(var/datum/quirk/item_quirk/allergic/allergies in patient.quirks)
 			findings += "<span class='alert ml-1'>Сильная аллергия на: [allergies.allergy_string].</span><br>"
 
@@ -41,12 +40,12 @@
 	send_report(doctor, render_list)
 
 /**
- * Text listing the given reagents, or null if none of them are noticeable
+ * Text listing the kinds of the given reagents, or null if none of them are noticeable.
+ * Exact reagent names come from the blood centrifuge.
  *
  * * own_reagents - amounts that belong to the organ itself and are not counted
- * * exact - TRUE to name each substance with its amount, FALSE to name only its kind
  */
-/datum/medical_examination/proc/substances_text(list/reagent_list, list/own_reagents, exact)
+/datum/medical_examination/proc/substances_text(list/reagent_list, list/own_reagents)
 	var/list/entries = list()
 	for(var/datum/reagent/reagent as anything in reagent_list)
 		if(reagent.chemical_flags & REAGENT_INVISIBLE)
@@ -54,13 +53,9 @@
 		var/volume = reagent.volume - LAZYACCESS(own_reagents, reagent.type)
 		if(volume <= 0)
 			continue
-		var/entry
-		if(exact)
-			entry = "[round(volume, 0.001)] ед. [reagent.declent_ru(GENITIVE)]"
-		else
-			entry = reagent.get_medical_kind()
-			if(!entry)
-				continue
+		var/entry = reagent.get_medical_kind()
+		if(!entry)
+			continue
 		if(reagent.overdosed)
 			entry += " ([span_bolddanger("передозировка")])"
 		entries |= entry

@@ -1,6 +1,6 @@
 #define EXAM_AGGRAVATED_COLOR "#b266ff"
 
-/// General condition, damage table, vitals, organs, diseases and rare findings
+/// General condition, damage table, vitals, diseases and rare findings
 /datum/medical_examination/proc/show_state_report(mob/living/carbon/doctor, mob/living/carbon/patient, level)
 	var/list/render_list = list(report_header(patient, "Состояние"))
 	render_list += "<span class='info ml-1'>Общее состояние: [IS_DEAD_OR_FAKING(patient) ? span_alert("<b>Мёртв</b>") : "<b>[round(patient.health / patient.maxHealth, 0.01) * 100]% здоровья</b>"]</span><br>"
@@ -10,7 +10,7 @@
 	if(level >= MEDICAL_EXAM_AUTO_SUCCESS_LEVEL)
 		render_list += report_vitals(patient)
 	if(level >= MEDICAL_EXAM_TIER_INTERNAL)
-		render_list += report_internal(patient, level)
+		render_list += report_internal(patient)
 	if(level >= MEDICAL_EXAM_TIER_EXPERT)
 		render_list += report_expert(doctor, patient)
 	send_report(doctor, render_list)
@@ -105,7 +105,7 @@
 		return "серьёзные"
 	return "тяжёлые"
 
-/// Blood level and type, for any mob that has blood
+/// Blood level for any mob that has blood; blood type is determined by the blood centrifuge
 /datum/medical_examination/proc/report_blood(mob/living/patient)
 	var/datum/blood_type/blood_type = patient.get_bloodtype()
 	if(!blood_type)
@@ -118,8 +118,6 @@
 		lines += "<span class='alert ml-1'>Уровень крови: НИЗКИЙ</span><br>"
 	else
 		lines += "<span class='info ml-1'>Уровень крови: в норме</span><br>"
-	// Kindred blood is named after a human group so it does not stand out
-	lines += "<span class='info ml-1'>Группа крови: [blood_type.get_type() || blood_type.name]</span><br>"
 	return lines
 
 /// Blood level, temperature and major disabilities
@@ -147,32 +145,9 @@
 		return "<span class='alert ml-1'>❄ [text] ❄</span><br>"
 	return "<span class='info ml-1'>[text]</span><br>"
 
-/// Organs, diseases, time of death and minor disabilities
-/datum/medical_examination/proc/report_internal(mob/living/carbon/patient, level)
+/// Diseases, time of death and minor disabilities; organs are examined with medical tools
+/datum/medical_examination/proc/report_internal(mob/living/carbon/patient)
 	var/list/lines = list()
-	var/scanpower = level >= MEDICAL_EXAM_TIER_EXPERT ? SCANPOWER_ADVANCED : SCANPOWER_BASIC
-	if(ishuman(patient))
-		var/mob/living/carbon/human/human_patient = patient
-		var/list/organ_rows = list()
-		var/list/missing_organs = human_patient.get_missing_organs()
-		for(var/organ_slot in GLOB.organ_process_order)
-			var/obj/item/organ/organ = human_patient.get_organ_slot(organ_slot)
-			if(isnull(organ))
-				if(missing_organs[organ_slot])
-					organ_rows += "<tr><td><font color='#cc3333'>[missing_organs[organ_slot]]:</font></td><td><font color='#cc3333'>Отсутствует</font></td></tr>"
-				continue
-			var/status = organ.get_status_text(scanpower, TRUE)
-			var/appendix = organ.get_status_appendix(scanpower, TRUE)
-			if(!status && !appendix)
-				continue
-			organ_rows += "<tr><td><font color='#cc3333'>[capitalize(organ.declent_ru(NOMINATIVE))]:</font></td><td>[status || "<font color='#ffcc33'>OK</font>"]</td></tr>"
-			if(appendix)
-				organ_rows += "<tr><td colspan=2><span class='alert ml-2'>&rdsh; [appendix]</span></td></tr>"
-		if(length(organ_rows))
-			lines += "<hr><span class='info ml-1'>Состояние органов:</span><font face='Verdana'><table class='ml-2'>\
-				<tr><td style='width:8em;'><font color='#ff0000'><b>Орган:</b></font></td><td style='width:30em;'><font color='#ff0000'><b>Состояние</b></font></td></tr>\
-				[jointext(organ_rows, "")]</table></font>"
-
 	var/list/other_lines = list()
 	for(var/datum/disease/disease as anything in patient.diseases)
 		if(disease.visibility_flags & HIDDEN_SCANNER)

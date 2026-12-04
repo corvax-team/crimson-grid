@@ -14,6 +14,7 @@
 #define MEDICAL_EXAM_PART_STATE "state"
 #define MEDICAL_EXAM_PART_WOUNDS "wounds"
 #define MEDICAL_EXAM_PART_SUBSTANCES "substances"
+#define MEDICAL_EXAM_PART_MIRROR "mirror"
 /// Trait source for wounds studied during a medical examination
 #define MEDICAL_EXAMINATION_TRAIT "medical_examination"
 /// Sent to Kindred when their body destroys an incoming reagent: (reagent_type)
