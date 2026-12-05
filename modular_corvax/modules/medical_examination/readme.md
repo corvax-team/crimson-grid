@@ -36,7 +36,7 @@ A Kindred whose heart beats shows a normal 37 °C at level 3. Substance kinds co
 
 Injecting a Kindred with a syringe or a hypospray (medipens included) at Medicine 5 tells the injector "Тело … странно реагирует на вещество." when the Kindred body destroyed what was injected.
 
-The health analyzer and the wound analyzer are removed from the doctor's kit and the IFAK. The item types stay in tg code.
+The health analyzer and the wound analyzer are removed from the doctor's kit and the IFAK. Every tg medkit (`/obj/item/storage/medkit` and subtypes) deletes the analyzers it spawns with, which covers the black market compact kit, kits mapped on the city maps and medkits from dumpster loot. The item types stay in tg code.
 
 ### TG Proc/File Changes:
 
@@ -52,6 +52,7 @@ The health analyzer and the wound analyzer are removed from the doctor's kit and
 - `code/tend_wounds.dm`: `/datum/surgery_operation/basic/tend_wounds/show_stats()`.
 - `code/_medical_examination.dm`: `/mob/living/basic/examine()`, `/mob/living/simple_animal/examine()` add the examination link.
 - `code/organ_tools.dm`: `/obj/item/clothing/neck/stethoscope/attack()`, `/datum/element/kneejerk/on_item_attack()`, `/datum/element/kneejerk/tap_knee()`, `/obj/item/clothing/head/utility/head_mirror/equipped()`.
+- `code/medkit_analyzers.dm`: `/obj/item/storage/medkit/Initialize()` removes packed analyzers.
 
 ### Defines:
 
