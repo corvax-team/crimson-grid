@@ -20,7 +20,8 @@
 		JOB_TRIAD_RED_POLE,
 		JOB_TRIAD_BLUE_LANTERNS
 	)
-	allowed_splats = list(SPLAT_NONE)
+	allowed_splats = list(SPLAT_NONE, SPLAT_GAROU) // CORVAX EDIT CHANGE - GAROU_JOBS. ORIGINAL: allowed_splats = list(SPLAT_NONE)
+	allowed_tribes = list(TRIBE_STARGAZERS) // CORVAX EDIT ADD - GAROU_JOBS
 	description = "Вы боевик Триады. Делайте так, чтобы Хозяин Горы был доволен."
 	minimum_masquerade = 2
 

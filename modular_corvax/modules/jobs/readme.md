@@ -1,6 +1,6 @@
 ## Jobs
 
-Module ID: JOB_SLOTS (job character slots); `job_restrictions.dm` predates this readme and carries no marker.
+Module ID: JOB_SLOTS (job character slots), GAROU_JOBS (Garou in police and Triad jobs); `job_restrictions.dm` predates this readme and carries no marker.
 
 ### Description:
 
@@ -20,10 +20,19 @@ Now:
 
 On a merge conflict in `_job_assignment.dm`: upstream changes to the removed `check_kindred_prefs()` / `check_garou_prefs()` must be ported into `get_kindred_job_unavailability()` / `get_garou_job_unavailability()`, and new character checks added to `get_character_job_unavailability()`.
 
+GAROU_JOBS: Garou may take some human jobs. `/datum/job/var/allowed_breeds` limits the Garou breed the same way `allowed_tribes` and `allowed_auspice` limit tribe and auspice; the jobs page shows it as «Порода».
+
+| Job | Tribes | Breeds | Auspices | Garou slots |
+|---|---|---|---|---|
+| Police Officer | Bone Gnawers, Glass Walkers, Uktena, Get of Fenris, Black Furies, Shadow Lords | Homid | any | 2 |
+| Deputy Mountain Master, Red Pole, Blue Lanterns | Stargazers | any | any | job positions |
+
 ### TG Proc/File Changes:
 
 - `code/controllers/subsystem/job.dm`: `check_job_eligibility()` - the character age check removed (moved to `get_character_job_unavailability()`).
-- `code/modules/mob/dead/new_player/new_player.dm`: `create_character()` - the roundstart slot comes from `get_job_character_slot()`.
+- `code/modules/mob/dead/new_player/new_player.dm`: `create_character()` - the roundstart slot comes from `get_job_character_slot()`; `get_job_unavailable_error_message()` - breed message (GAROU_JOBS).
+- `modular_darkpack/modules/jobs/code/police/police.dm`: `allowed_splats`, `splat_slots`, `allowed_tribes`, `allowed_breeds` (GAROU_JOBS).
+- `modular_vcg/modules/jobs/code/triads/deputy_mountain_master.dm`, `red_pole.dm`, `blue_lanterns.dm`: `allowed_splats`, `allowed_tribes` (GAROU_JOBS).
 - `modular_darkpack/modules/jobs/code/_job_assignment.dm`: `check_job_eligibility_darkpack()` delegates to `get_character_job_unavailability()`; `check_kindred_prefs()` and `check_garou_prefs()` removed.
 - `tgui/packages/tgui/interfaces/PreferencesMenu/CharacterPreferences/JobsPage.tsx`: slot dropdown next to the priorities, unavailable job state.
 - `tgui/packages/tgui/interfaces/PreferencesMenu/types.ts`: `job_unavailable`, `job_unavailable_slots`.
@@ -34,7 +43,7 @@ On a merge conflict in `_job_assignment.dm`: upstream changes to the removed `ch
 
 ### Defines:
 
-- N/A
+- `code/__DEFINES/~~~corvax/jobs.dm`: `JOB_UNAVAILABLE_FERA_BREED`.
 
 ### Included files that are not contained in this module:
 

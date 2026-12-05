@@ -21,8 +21,12 @@
 
 	tgui_icon = FA_ICON_SHIELD_HALVED
 
-	allowed_splats = list(SPLAT_GHOUL, SPLAT_KINFOLK, SPLAT_NONE)
-	splat_slots = list(SPLAT_GHOUL = 2, SPLAT_KINFOLK = 2)
+	allowed_splats = list(SPLAT_GHOUL, SPLAT_KINFOLK, SPLAT_NONE, SPLAT_GAROU) // CORVAX EDIT CHANGE - GAROU_JOBS. ORIGINAL: allowed_splats = list(SPLAT_GHOUL, SPLAT_KINFOLK, SPLAT_NONE)
+	splat_slots = list(SPLAT_GHOUL = 2, SPLAT_KINFOLK = 2, SPLAT_GAROU = 2) // CORVAX EDIT CHANGE - GAROU_JOBS. ORIGINAL: splat_slots = list(SPLAT_GHOUL = 2, SPLAT_KINFOLK = 2)
+	// CORVAX EDIT ADD START - GAROU_JOBS
+	allowed_tribes = list(TRIBE_BONE_GNAWERS, TRIBE_GLASS_WALKERS, TRIBE_UKTENA, TRIBE_GET_OF_FENRIS, TRIBE_BLACK_FURIES, TRIBE_SHADOW_LORDS)
+	allowed_breeds = list(BREED_GAROU_HOMID)
+	// CORVAX EDIT ADD END
 
 	description = "Следите за соблюдением закона."
 	minimum_masquerade = 0
