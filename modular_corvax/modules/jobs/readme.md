@@ -25,14 +25,16 @@ GAROU_JOBS: Garou may take some human jobs. `/datum/job/var/allowed_breeds` limi
 | Job | Tribes | Breeds | Auspices | Garou slots |
 |---|---|---|---|---|
 | Police Officer | Bone Gnawers, Glass Walkers, Uktena, Get of Fenris, Black Furies, Shadow Lords | Homid | any | 2 |
-| Deputy Mountain Master, Red Pole, Blue Lanterns | Stargazers | any | any | job positions |
+| Deputy Mountain Master | Stargazers | any | any | 1 |
+| Red Pole | Stargazers | any | any | 1 |
+| Blue Lanterns | Stargazers | any | any | 3 |
 
 ### TG Proc/File Changes:
 
 - `code/controllers/subsystem/job.dm`: `check_job_eligibility()` - the character age check removed (moved to `get_character_job_unavailability()`).
 - `code/modules/mob/dead/new_player/new_player.dm`: `create_character()` - the roundstart slot comes from `get_job_character_slot()`; `get_job_unavailable_error_message()` - breed message (GAROU_JOBS).
 - `modular_darkpack/modules/jobs/code/police/police.dm`: `allowed_splats`, `splat_slots`, `allowed_tribes`, `allowed_breeds` (GAROU_JOBS).
-- `modular_vcg/modules/jobs/code/triads/deputy_mountain_master.dm`, `red_pole.dm`, `blue_lanterns.dm`: `allowed_splats`, `allowed_tribes` (GAROU_JOBS).
+- `modular_vcg/modules/jobs/code/triads/deputy_mountain_master.dm`, `red_pole.dm`, `blue_lanterns.dm`: `allowed_splats`, `allowed_tribes`, `splat_slots` (GAROU_JOBS).
 - `modular_darkpack/modules/jobs/code/_job_assignment.dm`: `check_job_eligibility_darkpack()` delegates to `get_character_job_unavailability()`; `check_kindred_prefs()` and `check_garou_prefs()` removed.
 - `tgui/packages/tgui/interfaces/PreferencesMenu/CharacterPreferences/JobsPage.tsx`: slot dropdown next to the priorities, unavailable job state.
 - `tgui/packages/tgui/interfaces/PreferencesMenu/types.ts`: `job_unavailable`, `job_unavailable_slots`.

@@ -22,6 +22,7 @@
 	)
 	allowed_splats = list(SPLAT_NONE, SPLAT_GAROU) // CORVAX EDIT CHANGE - GAROU_JOBS. ORIGINAL: allowed_splats = list(SPLAT_NONE)
 	allowed_tribes = list(TRIBE_STARGAZERS) // CORVAX EDIT ADD - GAROU_JOBS
+	splat_slots = list(SPLAT_GAROU = 1) // CORVAX EDIT ADD - GAROU_JOBS
 	description = "Вы второй человек в Триаде, тайной преступной организации. Вы помогаете Хозяину Горы и следите, чтобы дела шли гладко."
 	minimum_masquerade = 3
 
