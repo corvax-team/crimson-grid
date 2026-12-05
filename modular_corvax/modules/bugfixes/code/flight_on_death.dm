@@ -2,7 +2,6 @@
 
 // Corax only take off and land with the flight button, which the unconscious cannot press.
 /datum/action/innate/togglecorvidflight/update_status_on_signal(datum/source, new_stat, old_stat)
-	SIGNAL_HANDLER
 	. = ..()
 	var/mob/living/basic/corvid/corvid = owner
 	if(!istype(corvid) || !IS_UNCONSCIOUS_OR_CRIT(corvid) || !HAS_TRAIT_FROM(corvid, TRAIT_MOVE_FLYING, ACTION_TRAIT))
@@ -12,7 +11,6 @@
 	corvid.update_icon(UPDATE_ICON)
 
 /datum/action/innate/toggle_fera_flight/update_status_on_signal(datum/source, new_stat, old_stat)
-	SIGNAL_HANDLER
 	. = ..()
 	var/mob/living/carbon/human/fera_mob = owner
 	if(!istype(fera_mob) || !IS_UNCONSCIOUS_OR_CRIT(fera_mob) || !HAS_TRAIT_FROM(fera_mob, TRAIT_MOVE_FLYING, ACTION_TRAIT))
@@ -36,5 +34,5 @@
 /// Drops the shadow form, and with it the flight, when its owner dies
 /datum/discipline_power/obtenebration/tenebrous_form/proc/on_owner_death(mob/living/source, gibbed)
 	SIGNAL_HANDLER
-	if(active)
+	if(active && source == owner)
 		try_deactivate(direct = TRUE)
