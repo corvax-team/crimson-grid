@@ -13,14 +13,16 @@
 /proc/organ_pathology_line(obj/item/organ/organ, organ_name, mob/living/carbon/patient)
 	if(isnull(organ))
 		return span_danger("Орган отсутствует: [organ_name].")
+	// A stopped heart is reported on its own line above its condition, not instead of it
+	var/heartbeat_note = ""
 	if(organ.slot == ORGAN_SLOT_HEART && !patient.heart_is_beating())
-		return span_danger("Сердцебиение не прослушивается.")
+		heartbeat_note = "[span_danger("Сердцебиение не прослушивается.")]<br>"
 	var/health_ratio = (organ.organ_flags & ORGAN_FAILING) ? 0 : clamp(1 - (organ.damage / organ.maxHealth), 0, 1)
 	if(health_ratio >= ORGAN_PATHOLOGY_HEALTHY)
-		return span_notice("Патологии не замечены: [organ_name].")
+		return "[heartbeat_note][span_notice("Патологии не замечены: [organ_name].")]"
 	if(health_ratio >= ORGAN_PATHOLOGY_MODERATE)
-		return span_warning("Замечены патологии: [organ_name].")
-	return span_danger("Замечены опасные патологии: [organ_name].")
+		return "[heartbeat_note][span_warning("Замечены патологии: [organ_name].")]"
+	return "[heartbeat_note][span_danger("Замечены опасные патологии: [organ_name].")]"
 
 /obj/item/clothing/neck/stethoscope/attack(mob/living/target, mob/living/user)
 	if(!ishuman(target) || !isliving(user) || user.combat_mode || user.st_get_stat(STAT_MEDICINE) < MEDICAL_EXAM_AUTO_SUCCESS_LEVEL)
@@ -72,7 +74,7 @@
 	var/mob/living/carbon/human/patient = target
 	var/obj/item/organ/organ = patient.get_organ_slot(organ_slots[chosen])
 	var/report = "[span_info("Осмотр стетоскопом (<b>[patient.declent_ru(GENITIVE)]</b>):")]<br>"
-	report += "<span class='ml-1'>[organ_pathology_line(organ, LOWER_TEXT(chosen), patient)]</span>"
+	report += "<div class='ml-1'>[organ_pathology_line(organ, LOWER_TEXT(chosen), patient)]</div>"
 	to_chat(user, custom_boxed_message("blue_box", report), type = MESSAGE_TYPE_INFO, trailing_newline = FALSE)
 
 /datum/element/kneejerk/on_item_attack(datum/source, mob/living/target, mob/living/user, list/modifiers)
@@ -181,3 +183,8 @@
 
 #undef ORGAN_PATHOLOGY_HEALTHY
 #undef ORGAN_PATHOLOGY_MODERATE
+
+// Suit storage has no worn sprite for the hammer, so BYOND fell back to the magenta placeholder state of belt_mirror.dmi
+/obj/item/reflexhammer
+	worn_icon = 'icons/blanks/32x32.dmi'
+	worn_icon_state = "nothing"

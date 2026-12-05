@@ -27,8 +27,8 @@ What each line needs, by Medicine dots:
 
 Organ health and exact blood analysis require medical tools and lab equipment instead of a bare examination:
 
-- **Stethoscope** (`/obj/item/clothing/neck/stethoscope`): at Medicine 3+, opens a radial menu to pick an organ (heart, lungs, liver, stomach, appendix) and reports pathology by organ health ratio (90%+ no pathology, 50-90% pathology, <50% dangerous pathology; checks `heart_is_beating()` for Kindred).
-- **Reflex hammer** (`/obj/item/reflexhammer` via `/datum/element/kneejerk`): at Medicine 3+, reports brain pathology by the same 90/50/<50 thresholds after tapping the knee.
+- **Stethoscope** (`/obj/item/clothing/neck/stethoscope`): at Medicine 3+, opens a radial menu to pick an organ (heart, lungs, liver, stomach, appendix) and reports pathology by organ health ratio (90%+ no pathology, 50-90% pathology, <50% dangerous pathology). For the heart it also says when no heartbeat is heard (`heart_is_beating()`, so Kindred hearts are silent); the condition of the heart is reported either way.
+- **Reflex hammer** (`/obj/item/reflexhammer` via `/datum/element/kneejerk`): at Medicine 3+, reports brain pathology by the same 90/50/<50 thresholds after tapping the knee. It has no worn sprite, so it draws nothing in suit storage (otherwise BYOND falls back to the magenta placeholder of `belt_mirror.dmi`).
 - **Head mirror** (`/obj/item/clothing/head/utility/head_mirror`): when worn on the head, adds a `лобное зеркало` link to the medical examination line with the same timed `do_after`, roll/cooldown and 90/50/<50 pathology thresholds for eyes, ears and tongue (works on lying patients from any side or standing patients facing the doctor).
 - **Blood analyzer** (`/obj/machinery/blood_analyzer`): requires Medicine 1+ (`skill_required_for_use = STAT_MEDICINE`); accepts a test tube, beaker, syringe or blood pack (`LMB` runs a 3 s analysis, `RMB` ejects). Reports blood type (Kindred show `AB+`) and approximate levels of detected reagents in words (`следы`, `умеренно`, `много`, `передозировка`), plus approximate units (`~N ед.`) at Medicine 5, reading both direct reagents and `trace_chem` captured when blood was drawn from a patient.
 
@@ -51,7 +51,7 @@ The health analyzer and the wound analyzer are removed from the doctor's kit and
 - `code/kindred_injection.dm`: `/obj/item/reagent_containers/syringe/interact_with_atom()`, `/obj/item/reagent_containers/hypospray/inject()`.
 - `code/tend_wounds.dm`: `/datum/surgery_operation/basic/tend_wounds/show_stats()`.
 - `code/_medical_examination.dm`: `/mob/living/basic/examine()`, `/mob/living/simple_animal/examine()` add the examination link.
-- `code/organ_tools.dm`: `/obj/item/clothing/neck/stethoscope/attack()`, `/datum/element/kneejerk/on_item_attack()`, `/datum/element/kneejerk/tap_knee()`, `/obj/item/clothing/head/utility/head_mirror/equipped()`.
+- `code/organ_tools.dm`: `/obj/item/clothing/neck/stethoscope/attack()`, `/datum/element/kneejerk/on_item_attack()`, `/datum/element/kneejerk/tap_knee()`, `/obj/item/clothing/head/utility/head_mirror/equipped()`, `/obj/item/reflexhammer` `worn_icon`, `worn_icon_state`.
 - `code/medkit_analyzers.dm`: `/obj/item/storage/medkit/Initialize()` removes packed analyzers.
 
 ### Defines:
