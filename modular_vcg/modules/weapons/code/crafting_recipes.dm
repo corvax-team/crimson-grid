@@ -46,5 +46,5 @@
 	time = 2 SECONDS
 	category = CAT_CHEMISTRY
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
-	skill_dots_minimum = 4
+	skill_dots_minimum = 3
 // CORVAX edit end
