@@ -139,7 +139,6 @@ GLOBAL_LIST_EMPTY(geocities_sites)
 	var/datum/pc_geosite/mine = my_key ? geo_get_site(my_key) : null
 	data["mine"] = mine ? mine.to_client_list() : null // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: data["mine"] = mine ? mine.to_list() : null
 	data["my_key"] = my_key ? geo_public_id(my_key) : null // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: data["my_key"] = my_key
-	data["allowed_hosts"] = GLOB.safe_image_hosts // CORVAX EDIT ADD - SECURITY_FIXES
 	data["my_name"] = user?.mind?.name
 	data["max_html"] = GEO_MAX_HTML
 	data["max_title"] = GEO_MAX_TITLE

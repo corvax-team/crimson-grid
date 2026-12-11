@@ -19,7 +19,6 @@ const readInput = (a, b) => {
   return '';
 };
 
-
 const STARTER = `<center>
 <h1><font color="yellow">~* Welcome to my Homepage *~</font></h1>
 <marquee>Thanks for visiting!! Sign my guestbook!!</marquee>
@@ -29,10 +28,10 @@ const STARTER = `<center>
 </center>`;
 
 // CORVAX EDIT CHANGE START - SECURITY_FIXES: isolate user pages from the game UI.
-const HtmlFrame = ({ html, bg, allowedHosts }) => {
+const HtmlFrame = ({ html, bg }) => {
   const source = useMemo(
-    () => homepageDocument(html, bg, allowedHosts),
-    [html, bg, allowedHosts],
+    () => homepageDocument(html, bg),
+    [html, bg],
   );
   return (
     <iframe
@@ -46,7 +45,7 @@ const HtmlFrame = ({ html, bg, allowedHosts }) => {
 };
 // CORVAX EDIT CHANGE END
 
-const Viewer = ({ page, allowedHosts }) => {
+const Viewer = ({ page }) => {
   if (!page) {
     return <Box p={2}>Pick a homepage from the list to visit it.</Box>;
   }
@@ -58,7 +57,7 @@ const Viewer = ({ page, allowedHosts }) => {
       <Box mb={1} style={{ fontSize: '11px' }}>
         by {page.char_name} · {page.visits} visits · updated {page.updated}
       </Box>
-      <HtmlFrame html={page.html} bg={page.bg} allowedHosts={allowedHosts} />
+      <HtmlFrame html={page.html} bg={page.bg} />
     </Box>
   );
 };
@@ -95,7 +94,6 @@ const Editor = ({ data, act }) => {
         {preview ? (
           <Section fill scrollable>
             <Viewer
-              allowedHosts={data.allowed_hosts}
               page={{
                 title,
                 bg,
@@ -212,7 +210,7 @@ export const PcGeocities = (props, context) => {
             </Stack.Item>
             <Stack.Item grow>
               <Section fill scrollable>
-                <Viewer page={data.page} allowedHosts={data.allowed_hosts} />
+                <Viewer page={data.page} />
               </Section>
             </Stack.Item>
           </Stack>

@@ -1181,11 +1181,10 @@ GAME_VERB_SRC(/obj/item, verb_pickup, oview(1), "Pick up", null)
 /obj/item/proc/openTip(location, control, params, user)
 	if(last_force_string_check != force && !(item_flags & FORCE_STRING_OVERRIDE))
 		set_force_string()
-	// CORVAX EDIT ADD - SECURITY_FIXES: item metadata (including CD and Paint labels) is display-encoded.
 	if(!(item_flags & FORCE_STRING_OVERRIDE))
-		openToolTip(user, src, params, title = get_tip_name(), content = "[html_encode(html_decode(desc))]<br>[force ? "<b>Force:</b> [force_string]" : ""]", theme = "") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: desc was rendered as markup
+		openToolTip(user, src, params, title = get_tip_name(), content = "[desc]<br>[force ? "<b>Force:</b> [force_string]" : ""]", theme = "")
 	else
-		openToolTip(user, src, params, title = get_tip_name(), content = "[html_encode(html_decode(desc))]<br><b>Force:</b> [force_string]", theme = "") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: desc was rendered as markup
+		openToolTip(user, src, params, title = get_tip_name(), content = "[desc]<br><b>Force:</b> [force_string]", theme = "")
 
 /obj/item/MouseEntered(location, control, params)
 	. = ..()
