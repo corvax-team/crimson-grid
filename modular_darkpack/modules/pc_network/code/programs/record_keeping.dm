@@ -17,6 +17,10 @@
 	if(net)
 		for(var/id in net.records)
 			var/datum/pc_record/R = net.records[id]
+			// CORVAX EDIT ADD START - SECURITY_FIXES
+			if(!net.has_access(login, R.access_level))
+				continue
+			// CORVAX EDIT ADD END
 			data["records"] += list(list(
 				"id" = R.id,
 				"title" = R.title,
@@ -41,13 +45,19 @@
 				to_chat(usr, span_warning("Access denied: Insufficient network privileges to create records."))
 				return FALSE
 
+			// CORVAX EDIT ADD START - SECURITY_FIXES
+			var/requested_access = params["access"] || PC_NETWORK_USER
+			if(!(requested_access in net.role_hierarchy) || !net.has_access(login, requested_access))
+				return FALSE
+			// CORVAX EDIT ADD END
+
 			var/datum/pc_record/R = new
 			R.id = "[world.time]-[rand(1000,9999)]"
 			R.title = params["title"]
 			R.body = params["body"]
 			R.author = login
 			R.timestamp = time_to_twelve_hour()
-			R.access_level = params["access"] || PC_NETWORK_USER
+			R.access_level = requested_access // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: R.access_level = params["access"] || PC_NETWORK_USER
 			net.records[R.id] = R
 			return TRUE
 

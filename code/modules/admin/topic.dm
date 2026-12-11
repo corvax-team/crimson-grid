@@ -382,7 +382,7 @@
 			var/edit_log = query_get_message_edits.item[1]
 			if(!QDELETED(usr))
 				var/datum/browser/browser = new(usr, "Note edits", "Note edits")
-				browser.set_content(jointext(edit_log, ""))
+				browser.set_content("<pre>[html_encode(jointext(edit_log, ""))]</pre>") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: browser.set_content(jointext(edit_log, ""))
 				browser.open()
 		qdel(query_get_message_edits)
 

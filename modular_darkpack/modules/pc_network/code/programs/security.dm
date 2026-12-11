@@ -85,7 +85,7 @@
 	switch(action)
 		if("switch_camera")
 			var/obj/machinery/camera/cam = locate(params["camera"])
-			if(cam)
+			if(istype(cam) && (WEAKREF(cam) in net.connected) && net.has_access(computer.login_name || "anonymous", PC_NETWORK_USER)) // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: if(cam)
 				camera_ref = WEAKREF(cam)
 				update_active_camera_screen()
 				return TRUE
@@ -93,9 +93,12 @@
 
 /datum/pc_program/security_camera/proc/update_active_camera_screen()
 	var/obj/machinery/camera/active_camera = camera_ref?.resolve()
-	if(!active_camera?.can_use())
+	// CORVAX EDIT CHANGE START - SECURITY_FIXES. ORIGINAL: if(!active_camera?.can_use())
+	var/datum/pc_network/net = computer?.current_network
+	if(!active_camera?.can_use() || !net || !(WEAKREF(active_camera) in net.connected) || !net.has_access(computer.login_name || "anonymous", PC_NETWORK_USER))
 		cam_screen?.show_camera_static()
 		return
+	// CORVAX EDIT CHANGE END
 
 	var/list/visible_things = view(active_camera.view_range, get_turf(active_camera))
 	var/list/visible_turfs = list()

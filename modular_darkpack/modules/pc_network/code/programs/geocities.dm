@@ -27,6 +27,21 @@ GLOBAL_LIST_EMPTY(geocities_sites)
 		"visits" = visits,
 	)
 
+// CORVAX EDIT ADD START - SECURITY_FIXES
+/// The site as sent to clients. The owner's ckey stays on the server
+/datum/pc_geosite/proc/to_client_list()
+	var/list/site = to_list()
+	site -= "ckey"
+	return site
+
+/// Id of a site as clients know it. The storage key contains the owner's ckey
+/proc/geo_public_id(key)
+	var/static/list/public_ids = list()
+	if(!public_ids[key])
+		public_ids[key] = GenerateToken()
+	return public_ids[key]
+// CORVAX EDIT ADD END
+
 /datum/pc_geosite/proc/save()
 	var/path = geo_path(key)
 	fdel(path)
@@ -63,8 +78,8 @@ GLOBAL_LIST_EMPTY(geocities_sites)
 
 /proc/geo_sanitize_html(text)
 	text = copytext(text, 1, GEO_MAX_HTML + 1)
-	var/static/regex/bad_tags = regex(@"</?\s*(iframe|object|embed|link|meta|base|form|input|button|textarea|svg|math)\b[^>]*>", "gi")
-	var/static/regex/bad_attrs = regex(@{"\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)"}, "gi")
+	var/static/regex/bad_tags = regex(@"</?\s*(script|noscript|xmp|iframe|frame|frameset|object|embed|applet|link|meta|base|form|input|button|textarea|select|svg|math|a|area|map)\b[^>]*>", "gi") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: var/static/regex/bad_tags = regex(@"</?\s*(iframe|object|embed|link|meta|base|form|input|button|textarea|svg|math)\b[^>]*>", "gi")
+	var/static/regex/bad_attrs = regex(@{"[\s/"']on\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)"}, "gi") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: var/static/regex/bad_attrs = regex(@{"\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)"}, "gi")
 	text = bad_tags.Replace(text, "")
 	text = bad_attrs.Replace(text, "")
 	return text
@@ -105,7 +120,7 @@ GLOBAL_LIST_EMPTY(geocities_sites)
 		if(!S)
 			continue
 		sites += list(list(
-			"key" = key,
+			"key" = geo_public_id(key), // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: "key" = key,
 			"title" = S.title,
 			"owner" = S.char_name,
 			"visits" = S.visits,
@@ -117,13 +132,14 @@ GLOBAL_LIST_EMPTY(geocities_sites)
 	if(viewing_key && seen[viewing_key])
 		var/datum/pc_geosite/V = geo_get_site(viewing_key)
 		if(V)
-			var/list/page = V.to_list()
-			page["key"] = viewing_key
+			var/list/page = V.to_client_list() // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: var/list/page = V.to_list()
+			page["key"] = geo_public_id(viewing_key) // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: page["key"] = viewing_key
 			data["page"] = page
 
 	var/datum/pc_geosite/mine = my_key ? geo_get_site(my_key) : null
-	data["mine"] = mine ? mine.to_list() : null
-	data["my_key"] = my_key
+	data["mine"] = mine ? mine.to_client_list() : null // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: data["mine"] = mine ? mine.to_list() : null
+	data["my_key"] = my_key ? geo_public_id(my_key) : null // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: data["my_key"] = my_key
+	data["allowed_hosts"] = GLOB.safe_image_hosts // CORVAX EDIT ADD - SECURITY_FIXES
 	data["my_name"] = user?.mind?.name
 	data["max_html"] = GEO_MAX_HTML
 	data["max_title"] = GEO_MAX_TITLE
@@ -140,17 +156,22 @@ GLOBAL_LIST_EMPTY(geocities_sites)
 
 	switch(action)
 		if("view")
-			var/key = params["key"]
-			if(!istext(key))
+			// CORVAX EDIT CHANGE START - SECURITY_FIXES. ORIGINAL: params["key"] was the storage key itself
+			var/public_id = params["key"]
+			if(!istext(public_id))
 				return FALSE
-			var/found = FALSE
+			var/key
 			for(var/mob/M in GLOB.player_list)
-				if(M.ckey && M.mind?.name && geo_make_key(M.ckey, M.mind?.name) == key)
-					found = TRUE
+				if(!M.ckey || !M.mind?.name)
+					continue
+				var/player_key = geo_make_key(M.ckey, M.mind.name)
+				if(geo_public_id(player_key) == public_id)
+					key = player_key
 					break
-			if(!found)
+			if(!key)
 				message = "That user is not online."
 				return TRUE
+			// CORVAX EDIT CHANGE END
 			var/datum/pc_geosite/S = geo_get_site(key)
 			if(!S)
 				return FALSE

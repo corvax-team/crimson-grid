@@ -295,7 +295,13 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 			break
 
 	if((!handler || initial(handler.log)) && config && CONFIG_GET(flag/log_world_topic))
-		log_topic("\"[T]\", from:[addr], master:[master], key:[key]")
+		// CORVAX EDIT CHANGE START - SECURITY_FIXES. ORIGINAL: log_topic("\"[T]\", from:[addr], master:[master], key:[key]")
+		var/list/logged_input = input.Copy()
+		if("key" in logged_input)
+			logged_input["key"] = "(redacted)"
+		var/logged_topic = handler && initial(handler.require_comms_key) ? "[handler.type] (arguments omitted)" : list2params(logged_input)
+		log_topic("\"[logged_topic]\", from:[addr], master:[master], key:[key]")
+		// CORVAX EDIT CHANGE END
 
 	if(!handler)
 		return

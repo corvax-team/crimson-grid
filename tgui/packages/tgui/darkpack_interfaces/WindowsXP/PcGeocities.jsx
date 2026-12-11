@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Box,
   Button,
@@ -8,6 +8,7 @@ import {
   Tabs,
   TextArea,
 } from 'tgui-core/components';
+import { homepageDocument } from './homepageDocument';
 import { useProgram } from './useProgram';
 
 const readInput = (a, b) => {
@@ -18,28 +19,6 @@ const readInput = (a, b) => {
   return '';
 };
 
-const sanitize = (html) => {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(String(html || ''), 'text/html');
-
-  const dangerousTags = doc.querySelectorAll(
-    'script, iframe, object, embed, form, input, button, textarea, meta, link',
-  );
-  dangerousTags.forEach((el) => {
-    el.remove();
-  }); // me when I'm a wrong linter
-
-  const allElements = doc.querySelectorAll('*');
-  allElements.forEach((el) => {
-    for (const attr of Array.from(el.attributes)) {
-      const name = attr.name.toLowerCase();
-      if (name.startsWith('on') || /javascript:/i.test(attr.value)) {
-        el.removeAttribute(attr.name);
-      }
-    }
-  });
-  return doc.documentElement.innerHTML;
-};
 
 const STARTER = `<center>
 <h1><font color="yellow">~* Welcome to my Homepage *~</font></h1>
@@ -49,54 +28,25 @@ const STARTER = `<center>
 <table border="1" cellpadding="6"><tr><td>About me</td><td>Hobbies</td></tr></table>
 </center>`;
 
-const HtmlFrame = ({ html, bg }) => {
-  const ref = useRef(null);
-  const applied = useRef(null);
-  const clean = useMemo(() => sanitize(html), [html]);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    if (applied.current === clean) return;
-
-    ref.current.innerHTML = '';
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(clean, 'text/html');
-
-    const styles = doc.querySelectorAll('style');
-    styles.forEach((styleEl) => {
-      const activeStyle = document.createElement('style');
-      activeStyle.textContent = styleEl.textContent;
-      ref.current.appendChild(activeStyle);
-      styleEl.remove();
-    });
-
-    const contentDiv = document.createElement('div');
-    contentDiv.innerHTML = doc.body.innerHTML;
-    ref.current.appendChild(contentDiv);
-
-    applied.current = clean;
-  }, [clean]);
-
+// CORVAX EDIT CHANGE START - SECURITY_FIXES: isolate user pages from the game UI.
+const HtmlFrame = ({ html, bg, allowedHosts }) => {
+  const source = useMemo(
+    () => homepageDocument(html, bg, allowedHosts),
+    [html, bg, allowedHosts],
+  );
   return (
-    <div
-      ref={ref}
-      style={{
-        backgroundColor: bg,
-        color: '#ffffff',
-        padding: '8px',
-        minHeight: '200px',
-        overflow: 'auto',
-        position: 'relative',
-        contain: 'layout paint',
-        isolation: 'isolate',
-        fontFamily: '"Times New Roman", serif',
-      }}
+    <iframe
+      title="Домашняя страница"
+      sandbox=""
+      referrerPolicy="no-referrer"
+      srcDoc={source}
+      style={{ width: '100%', height: '400px', border: 0 }}
     />
   );
 };
+// CORVAX EDIT CHANGE END
 
-const Viewer = ({ page }) => {
+const Viewer = ({ page, allowedHosts }) => {
   if (!page) {
     return <Box p={2}>Pick a homepage from the list to visit it.</Box>;
   }
@@ -108,7 +58,7 @@ const Viewer = ({ page }) => {
       <Box mb={1} style={{ fontSize: '11px' }}>
         by {page.char_name} · {page.visits} visits · updated {page.updated}
       </Box>
-      <HtmlFrame html={page.html} bg={page.bg} />
+      <HtmlFrame html={page.html} bg={page.bg} allowedHosts={allowedHosts} />
     </Box>
   );
 };
@@ -145,6 +95,7 @@ const Editor = ({ data, act }) => {
         {preview ? (
           <Section fill scrollable>
             <Viewer
+              allowedHosts={data.allowed_hosts}
               page={{
                 title,
                 bg,
@@ -261,7 +212,7 @@ export const PcGeocities = (props, context) => {
             </Stack.Item>
             <Stack.Item grow>
               <Section fill scrollable>
-                <Viewer page={data.page} />
+                <Viewer page={data.page} allowedHosts={data.allowed_hosts} />
               </Section>
             </Stack.Item>
           </Stack>

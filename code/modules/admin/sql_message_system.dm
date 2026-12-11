@@ -122,8 +122,8 @@
 	// CRIMSON EDIT ADDITION END
 	if(logged)
 		log_admin_private(pm)
-		message_admins("[header]:<br>[text]")
-		admin_ticket_log(target_ckey, "<font color='blue'>[header]</font><br>[text]")
+		message_admins("[header]:<br>[html_encode(text)]") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: message_admins("[header]:<br>[text]")
+		admin_ticket_log(target_ckey, "<font color='blue'>[header]</font><br>[html_encode(text)]") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: admin_ticket_log(target_ckey, "<font color='blue'>[header]</font><br>[text]")
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -164,7 +164,7 @@
 	qdel(query_del_message)
 	if(logged)
 		var/m1 = "[user_key_name] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]: [text]"
-		var/m2 = "[user_name_admin] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]:<br>[text]"
+		var/m2 = "[user_name_admin] has deleted a [type][(type == "note" || type == "message" || type == "watchlist entry") ? " for" : " made by"] [target_key]:<br>[html_encode(text)]" // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: the message text was interpolated as HTML
 		log_admin_private(m1)
 		message_admins(m2)
 		if(browse)
@@ -200,11 +200,11 @@
 		var/target_key = query_find_edit_message.item[2]
 		var/admin_key = query_find_edit_message.item[3]
 		var/old_text = query_find_edit_message.item[4]
-		var/new_text = input("Input new [type]", "New [type]", "[old_text]") as null|message
+		var/new_text = input("Input new [type]", "New [type]", old_text) as null|message
 		if(!new_text)
 			qdel(query_find_edit_message)
 			return
-		var/edit_text = "Edited by [editor_key] on [ISOtime()] from<br>[old_text]<br>to<br>[new_text]<hr>"
+		var/edit_text = "Edited by [editor_key] on [ISOtime()] from<br>[html_encode(old_text)]<br>to<br>[html_encode(new_text)]<hr>" // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: old_text and new_text were interpolated as HTML
 		var/datum/db_query/query_edit_message = SSdbcore.NewQuery({"
 			UPDATE [format_table_name("messages")]
 			SET text = :text, lasteditor = :lasteditor, edits = CONCAT(IFNULL(edits,''),:edit_text)
@@ -215,7 +215,7 @@
 			return
 		qdel(query_edit_message)
 		log_admin_private("[kn] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from [old_text] to [new_text]")
-		message_admins("[kna] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from<br>[old_text]<br>to<br>[new_text]")
+		message_admins("[kna] has edited a [type] [(type == "note" || type == "message" || type == "watchlist entry") ? " for [target_key]" : ""] made by [admin_key] from<br>[html_encode(old_text)]<br>to<br>[html_encode(new_text)]") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: old_text and new_text were interpolated as HTML
 		if(browse)
 			browse_messages("[type]")
 		else
@@ -449,7 +449,7 @@
 			if(type == "watchlist entry" && filter && !(t_ckey in GLOB.directory))
 				continue
 			var/admin_key = query_get_type_messages.item[4]
-			var/text = query_get_type_messages.item[5]
+			var/text = html_encode(query_get_type_messages.item[5]) // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: var/text = query_get_type_messages.item[5]
 			var/timestamp = query_get_type_messages.item[6]
 			var/server = query_get_type_messages.item[7]
 			var/editor_key = query_get_type_messages.item[8]
@@ -512,7 +512,7 @@
 				continue
 			var/id = query_get_messages.item[3]
 			var/admin_key = query_get_messages.item[4]
-			var/text = query_get_messages.item[5]
+			var/text = html_encode(query_get_messages.item[5]) // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: var/text = query_get_messages.item[5]
 			var/timestamp = query_get_messages.item[6]
 			var/server = query_get_messages.item[7]
 			var/editor_key = query_get_messages.item[8]
@@ -698,7 +698,7 @@
 		var/datum/admin_message/message = new()
 		message.id = query_get_message_output.item[1]
 		message.admin_key = query_get_message_output.item[2]
-		message.text = query_get_message_output.item[3]
+		message.text = html_encode(query_get_message_output.item[3]) // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: message.text = query_get_message_output.item[3]
 		message.timestamp = query_get_message_output.item[4]
 		message.editor_key = query_get_message_output.item[5]
 		messages += message

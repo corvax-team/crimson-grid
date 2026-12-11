@@ -48,6 +48,10 @@
 
 	if(action == "run_action")
 		var/atom/A = locate(params["ref"])
+		// CORVAX EDIT ADD START - SECURITY_FIXES
+		if(!isatom(A) || !(WEAKREF(A) in net.connected))
+			return FALSE
+		// CORVAX EDIT ADD END
 		var/datum/component/networked/C = A?.GetComponent(/datum/component/networked)
 		if(!C || !C.actions[params["action_id"]])
 			return FALSE

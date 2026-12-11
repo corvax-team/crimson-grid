@@ -26,12 +26,13 @@
 	if(!islist(logging[smessage_type]))
 		logging[smessage_type] = list()
 
-	var/colored_message = message
+	// CORVAX EDIT ADD - SECURITY_FIXES: diagnostic text must retain literal entities exactly as recorded.
+	var/colored_message = html_encode(message) // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: var/colored_message = message
 	if(color)
 		if(color[1] == "#")
-			colored_message = "<font color=[color]>[message]</font>"
+			colored_message = "<font color=[color]>[colored_message]</font>" // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: colored_message = "<font color=[color]>[message]</font>"
 		else
-			colored_message = "<font color='[color]'>[message]</font>"
+			colored_message = "<font color='[color]'>[colored_message]</font>" // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: colored_message = "<font color='[color]'>[message]</font>"
 
 	//This makes readability a bit better for admins.
 	switch(message_type)
