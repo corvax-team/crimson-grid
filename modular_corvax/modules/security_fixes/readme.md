@@ -21,7 +21,7 @@ Homepage Builder pages are sanitized with DOMPurify and rendered in a sandboxed,
 
 Ticket replies require access to the ticket. Non-admin viewers do not receive staff action logs. Non-staff viewers see the public identity recorded when a staff message was sent, rather than a stealthed administrator's key.
 
-Network device and camera operations are limited to the current network. Record access is enforced on reads and creation. Archive point transfers validate the amount and the eligible recipient. Translation submissions have a per-client cooldown.
+Archive point transfers validate the amount and the eligible recipient. Translation submissions have a 10-second per-client cooldown. PC network authorization changes are deliberately outside this module's scope.
 
 Telecomms logging follows tgstation PR #98575. The remaining fixes are local to crimson-grid, based on master `f11135ece3b`. During upstream merges, retain output escaping and authorization checks rather than duplicate them. The geocities storage format is unchanged.
 
@@ -32,7 +32,6 @@ Telecomms logging follows tgstation PR #98575. The remaining fixes are local to 
 - `code/modules/tgui_panel/telemetry.dm`: validate identity field shape and escape administrative output.
 - `code/game/machinery/telecomms/machine_interactions.dm`: validated removal and encoded logs.
 - `code/controllers/subsystem/persistence/trophy_fishes.dm`: escape loaded names.
-- `code/game/world.dm`: redact parsed key parameters and omit authenticated topic arguments from logs.
 - `code/modules/admin/poll_management.dm`, `code/modules/mob/dead/new_player/poll.dm`: keep raw poll data and encode it in admin/player HTML views, forms and notifications.
 - `code/modules/admin/sql_message_system.dm`, `code/modules/admin/topic.dm`: escape messages and historical edit output.
 - `code/modules/admin/view_variables/view_variables.dm`, `code/game/atom/atom_vv.dm`, `code/modules/admin/verbs/hiddenprints.dm`: escape headings.
@@ -43,7 +42,6 @@ Telecomms logging follows tgstation PR #98575. The remaining fixes are local to 
 - `modular_darkpack/modules/pc_network/code/cd.dm`: HTML-safe labels and examine output.
 - `modular_darkpack/modules/pc_network/code/programs/paint.dm`: escape exported photo metadata.
 - `modular_darkpack/modules/pc_network/code/programs/geocities.dm`: public IDs, private ckeys, approved resource hosts and input filtering.
-- `modular_darkpack/modules/pc_network/code/programs/object_browser/object_browser.dm`, `security.dm`, `record_keeping.dm`: network and role checks.
 - `modular_darkpack/modules/pc_network/code/programs/network_log.dm`: escape device IDs in messages.
 - `modular_darkpack/modules/paths/code/thaumaturgy_archives.dm`: finite amounts and eligible human recipients.
 - `modular_darkpack/modules/guestbook/code/guestbook.dm`: reject non-mob name lookups.
