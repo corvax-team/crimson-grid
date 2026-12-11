@@ -736,7 +736,7 @@
 /proc/scream_about_watchlists(client/read_from)
 	for(var/datum/admin_message/message in get_message_output("watchlist entry", read_from.ckey))
 		message_admins("<font color='[COLOR_RED]'><B>Notice: </B></font><font color='[COLOR_ADMIN_PINK]'>[key_name_admin(read_from.ckey)] has been on the watchlist since [message.timestamp] and has just connected - Reason: [message.text]</font>")
-		send2tgs_adminless_only("Watchlist", "[key_name(read_from.ckey)] is on the watchlist and has just connected - Reason: [message.text]")
+		send2tgs_adminless_only("Watchlist", "[key_name(read_from.ckey)] is on the watchlist and has just connected - Reason: [html_decode(message.text)]") // CORVAX EDIT CHANGE - SECURITY_FIXES. ORIGINAL: Reason: [message.text]
 
 #define NOTESFILE "data/player_notes.sav"
 //if the AUTOCONVERT_NOTES is turned on, anytime a player connects this will be run to try and add all their notes to the databas
