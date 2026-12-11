@@ -19,7 +19,7 @@ HTML escaping uses BYOND's `html_encode` at presentation boundaries. SQL message
 
 CD track data remains plain text for React interfaces; labels and examine output encode it separately. The database storage format for notes and polls is unchanged from upstream: no heuristic entity decoding or migration is performed.
 
-Homepage Builder pages are sanitized with DOMPurify and rendered in a sandboxed, opaque-origin iframe. Their CSS cannot cover the game window; they cannot execute scripts, open popups, navigate links or invoke game commands. Images, media, fonts and stylesheets load from any host, as before; no anti-screamer, animation or autoplay policy is imposed. Page IDs sent to clients are random per-round IDs, not character storage keys or ckeys.
+Homepage Builder (geocities) is deliberately outside this module's scope.
 
 Ticket replies require access to the ticket. Non-admin viewers do not receive staff action logs. Non-staff viewers see the public identity recorded when a staff message was sent, rather than a stealthed administrator's key.
 
@@ -43,13 +43,11 @@ Telecomms logging follows tgstation PR #98575. The remaining fixes are local to 
 - `code/modules/tgui/tgui_window.dm`: external links restricted to HTTP(S).
 - `modular_darkpack/modules/pc_network/code/cd.dm`: HTML-safe labels and examine output.
 - `modular_darkpack/modules/pc_network/code/programs/paint.dm`: escape exported photo metadata.
-- `modular_darkpack/modules/pc_network/code/programs/geocities.dm`: public IDs, private ckeys and input filtering.
 - `modular_darkpack/modules/pc_network/code/programs/network_log.dm`: escape device IDs in messages.
 - `modular_darkpack/modules/paths/code/thaumaturgy_archives.dm`: finite amounts and eligible human recipients.
 - `modular_darkpack/modules/guestbook/code/guestbook.dm`: reject non-mob name lookups.
 - `modular_corvax/modules/ticket_manager/code/help_ticket/help_ticket.dm`, `ticket_manager/manager_helpers.dm`, `ticket_manager/manager_topic.dm`: ticket access, data filtering and public staff names.
 - `modular_corvax/modules/translations/code/translate_suggest_ru_names.dm`: submission cooldown.
-- `tgui/packages/tgui/darkpack_interfaces/WindowsXP/PcGeocities.jsx`, `homepageDocument.ts`: isolated page rendering.
 
 ### Modular Overrides:
 
