@@ -25,6 +25,7 @@
 } while (FALSE)
 
 // BEGIN_INCLUDE
+#include "allinone_relays_broadcast_once.dm"
 #include "apply_all_clans.dm"
 #include "apply_all_splats.dm"
 #include "sale_below_cargo_price.dm"
