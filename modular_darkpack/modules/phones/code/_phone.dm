@@ -282,7 +282,7 @@
 
 	var/list/conversations_list = list()
 	for(var/datum/phone_conversation/convo in conversations)
-		var/contact_name = convo.contact_number
+		var/contact_name = convo.service_name || convo.contact_number // CORVAX EDIT CHANGE - BANK_SMS. ORIGINAL: var/contact_name = convo.contact_number
 
 		for(var/datum/phonecontact/contact in contacts)
 			if(contact.number == convo.contact_number)

@@ -7368,6 +7368,7 @@
 #include "modular_corvax\modules\economy\code\sale_prices.dm"
 #include "modular_corvax\modules\economy\code\slot_machine.dm"
 #include "modular_corvax\modules\economy\code\wildlife_respawn.dm"
+#include "modular_corvax\modules\economy\code\bank_sms.dm"
 #include "modular_corvax\modules\ert\code\fbi.dm"
 #include "modular_corvax\modules\ert\code\national_guard.dm"
 #include "modular_corvax\modules\ert\code\pentex.dm"
