@@ -18,6 +18,11 @@
 	desc = "Нарядный бомбер."
 	icon_state = "fur2"
 
+/obj/item/clothing/suit/vampire/toggled/bomber_jacket/black
+	name = "bomber jacket"
+	desc = "A fancy bomber jacket."
+	icon_state = "fur3"
+
 /obj/item/clothing/suit/vampire/toggled/plain_jacket
 	name = "plain brown jacket"
 	desc = "Простая коричневая куртка."
@@ -30,6 +35,11 @@
 	name = "plain black jacket"
 	desc = "Простая чёрная куртка."
 	icon_state = "plain2"
+
+/obj/item/clothing/suit/vampire/toggled/plain_jacket/tan
+	name = "plain tan jacket"
+	desc = "A plain tan jacket."
+	icon_state = "plain3"
 
 /obj/item/clothing/suit/vampire/toggled/military_jacket
 	name = "military jacket"
