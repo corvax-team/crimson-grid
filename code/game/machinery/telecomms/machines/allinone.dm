@@ -101,6 +101,10 @@
 		return
 	if(!syndicate && !(z in signal.levels) && !(RADIO_NO_Z_LEVEL_RESTRICTION in signal.levels))  // has to be syndicate or on the right level
 		return
+	// CORVAX EDIT ADD START - another mainframe already broadcast this signal
+	if(signal.data["done"])
+		return
+	// CORVAX EDIT ADD END
 
 	var/freq_info = frequency_infos["[signal.frequency]"]
 	if(freq_info)
