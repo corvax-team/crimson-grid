@@ -473,6 +473,11 @@
 	var/presence_succeeded = FALSE
 
 /datum/discipline_power/presence/love/pre_activation_checks(mob/living/target)
+	// CORVAX EDIT START
+	if(target.has_status_effect(/datum/status_effect/blood_bond))
+		to_chat(owner, span_warning("Разум [target.declent_ru(GENITIVE)] уже опутан узами крови — новое очарование не может пробиться сквозь них."))
+		return FALSE
+	// CORVAX EDIT END
 
 	presence_succeeded = presence_check(owner, target, list(STAT_CHARISMA, STAT_EMPATHY), target.st_get_stat(STAT_PERMANENT_WILLPOWER) + 3)	// CORVAX EDIT
 	if(presence_succeeded)
