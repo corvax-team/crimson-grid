@@ -4,7 +4,7 @@
 	savefile_identifier = PREFERENCE_CHARACTER
 	priority = PREFERENCE_PRIORITY_WORLD_OF_DARKNESS
 	relevant_inherent_trait = TRAIT_DRINKS_BLOOD
-	minimum = MAX_TRUSTED_GENERATION
+	minimum = LOWEST_GENERATION_LIMIT	// CORVAX EDIT
 	maximum = HIGHEST_GENERATION_LIMIT
 
 /datum/preference/numeric/generation/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
@@ -56,8 +56,13 @@
 		return TRUE
 	if(preferences?.is_generation_locked())
 		return FALSE
-	if(!length(preferences?.exp))
-		return value >= LOWEST_GENERATION_LIMIT && value <= HIGHEST_GENERATION_LIMIT
+
+	if(value == preferences?.read_preference(/datum/preference/numeric/generation))
+		return TRUE
+
+	if(!isnull(preferences?.admin_generation_floor) && value >= preferences.admin_generation_floor)
+		return TRUE
+
 	var/min = get_player_min_generation(preferences)
 	return value >= min && value <= HIGHEST_GENERATION_LIMIT
 
@@ -66,14 +71,8 @@
 		input = text2num(input)
 	if(!isnum(input))
 		input = HIGHEST_GENERATION_LIMIT
-	if(preferences?.generation_write_bypass)
-		return clamp(round(input), LOWEST_GENERATION_LIMIT, HIGHEST_GENERATION_LIMIT)
-	if(preferences?.is_generation_locked())
-		return clamp(round(input), LOWEST_GENERATION_LIMIT, HIGHEST_GENERATION_LIMIT)
-	if(!length(preferences?.exp))
-		return clamp(round(input), LOWEST_GENERATION_LIMIT, HIGHEST_GENERATION_LIMIT)
-	var/min = get_player_min_generation(preferences)
-	return clamp(round(input), min, HIGHEST_GENERATION_LIMIT)
+
+	return clamp(round(input), LOWEST_GENERATION_LIMIT, HIGHEST_GENERATION_LIMIT)
 
 /datum/preference/numeric/generation/post_write(value, datum/preferences/preferences)
 	. = ..()
