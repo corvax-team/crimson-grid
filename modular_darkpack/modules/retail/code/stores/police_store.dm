@@ -50,8 +50,8 @@
 		new /datum/data/vending_product("Самозарядная снайперская винтовка", /obj/item/gun/ballistic/automatic/darkpack/autosniper, 200),
 		new /datum/data/vending_product("Магазин для PSG1, 7.62", /obj/item/ammo_box/magazine/vamp762x51PSG1, 20),
 		new /datum/data/vending_product("Снайперская винтовка", /obj/item/gun/ballistic/automatic/darkpack/sniper, 200),
-		new /datum/data/vending_product("Спас 12", /obj/item/gun/ballistic/shotgun/spas12/folding_stock, 200),//CRIMSON GRID EDIT ADDS SPAS 12s
-		new /datum/data/vending_product("Спас 12 (укороченный)", /obj/item/gun/ballistic/shotgun/spas12, 200),//CRIMSON GRID EDIT ADDS SPAS 12s
+		new /datum/data/vending_product("Спат 12", /obj/item/gun/ballistic/shotgun/spas12/folding_stock, 200),//CRIMSON GRID EDIT ADDS SPAS 12s
+		new /datum/data/vending_product("Спат 12 (укороченный)", /obj/item/gun/ballistic/shotgun/spas12, 200),//CRIMSON GRID EDIT ADDS SPAS 12s
 
 		//Ammo
 		new /datum/data/vending_product("Коробка патронов .50", /obj/item/ammo_box/darkpack/c50, 80),
