@@ -22,7 +22,7 @@
 	if(!isnum(value) || value < minimum || value > maximum)
 		return FALSE
 
-	if(value == preferences?.read_preference(/datum/preference/numeric/immortal_age))
+	if(value == get_stored_preference(preferences, type))
 		return TRUE
 
 	var/gen = preferences?.read_preference(/datum/preference/numeric/generation)
