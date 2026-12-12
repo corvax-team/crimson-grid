@@ -9,6 +9,8 @@
 		new /datum/data/vending_product("multi purpose tool", /obj/item/multitool, 200),
 		new /datum/data/vending_product("laptop", /obj/item/laptop, 1500),
 		new /datum/data/vending_product("compact disc", /obj/item/pc_cd, 100),
+		new /datum/data/vending_product("терминал оплаты", /obj/item/card_terminal, 300), // CORVAX EDIT ADD - card terminal
+		new /datum/data/vending_product("терминал оплаты склада", /obj/item/card_terminal/warehouse, 300), // CORVAX EDIT ADD - card terminal
 		new /datum/data/vending_product("floppy disk (stock market)", /obj/item/pc_floppy/stock_market, 100),
 		new /datum/data/vending_product("floppy disk (commodities)", /obj/item/pc_floppy/commodities, 100),
 		new /datum/data/vending_product("floppy disk (permissions)", /obj/item/pc_floppy/permissions, 100),
