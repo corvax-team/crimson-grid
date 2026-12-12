@@ -532,6 +532,7 @@
 #include "code\__DEFINES\~~crimson_defines\daimonion\taking_of_spirit.dm"
 #include "code\__DEFINES\~~~corvax\economy.dm"
 #include "code\__DEFINES\~~~corvax\factions.dm"
+#include "code\__DEFINES\~~~corvax\jobs.dm"
 #include "code\__DEFINES\~~~corvax\lock_access_defines.dm"
 #include "code\__DEFINES\~~~corvax\masquerade.dm"
 #include "code\__DEFINES\~~~corvax\medical_examination.dm"
