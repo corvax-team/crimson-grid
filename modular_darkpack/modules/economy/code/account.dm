@@ -16,7 +16,7 @@
 		if(ishuman(user))
 			var/mob/living/carbon/human/human_user = user
 			var/datum/bank_account/account = human_user.account_id ? SSeconomy.bank_accounts_by_id["[human_user.account_id]"] : null
-			if(account && (bank_pin == account.bank_pin))
+			if(account == src) // CORVAX EDIT CHANGE - only the card's own holder enters the PIN from memory. ORIGINAL: if(account && (bank_pin == account.bank_pin))
 				to_chat(user, span_notice("Вы по памяти вводите верный ПИН-код от [source.declent_ru(GENITIVE)]."))
 				times_used_without_pin = 0
 				return TRUE
@@ -38,7 +38,7 @@
 		if(ishuman(user))
 			var/mob/living/carbon/human/human_user = user
 			var/datum/bank_account/account = human_user.account_id ? SSeconomy.bank_accounts_by_id["[human_user.account_id]"] : null
-			if(account && (bank_pin == account.bank_pin))
+			if(account == src) // CORVAX EDIT CHANGE - only the card's own holder enters the PIN from memory. ORIGINAL: if(account && (bank_pin == account.bank_pin))
 				to_chat(user, span_notice("Вы по памяти вводите верный ПИН-код от [source.declent_ru(GENITIVE)]."))
 				times_used_without_pin = 0
 				return TRUE
