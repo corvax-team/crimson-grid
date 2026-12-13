@@ -28862,7 +28862,7 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
-/obj/machinery/telecomms/allinone/public,
+/obj/machinery/telecomms/hub,
 /turf/open/floor/circuit,
 /area/vtm/interior/house/sanfran/us_3)
 "fvY" = (
@@ -114287,6 +114287,7 @@
 /obj/effect/turf_decal/bordur/inverse{
 	dir = 1
 	},
+/obj/machinery/telecomms/allinone/nuclear,
 /turf/open/misc/dirt,
 /area/vtm/outside/fishermanswharf/ghetto)
 "wch" = (
