@@ -10,6 +10,8 @@ Both initialization and later recalculation update both ends of each link. Diago
 
 On an upstream merge conflict keep insertions as `|=` and membership checks as `in`. Any new upstream code that reads `atmos_adjacent_turfs[turf]` must be changed to `turf in atmos_adjacent_turfs`.
 
+The unit test `atmos_neighbors` covers two-way links, a wall cutting and restoring them, and diagonals.
+
 ### TG Proc/File Changes:
 
 - `code/modules/atmospherics/environmental/LINDA_system.dm`: `/turf/proc/init_immediate_calculate_adjacent_turfs`, `/turf/proc/immediate_calculate_adjacent_turfs`, `/turf/proc/get_atmos_adjacent_turfs`
@@ -25,7 +27,7 @@ On an upstream merge conflict keep insertions as `|=` and membership checks as `
 
 ### Included files that are not contained in this module:
 
-- N/A
+- `modular_darkpack/modules/unit_tests/atmos_neighbors.dm`
 
 ### Credits:
 
