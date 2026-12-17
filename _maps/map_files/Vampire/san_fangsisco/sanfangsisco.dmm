@@ -48223,7 +48223,6 @@
 /obj/effect/turf_decal/bordur/inverse{
 	dir = 1
 	},
-/obj/machinery/telecomms/allinone/nuclear,
 /turf/open/misc/dirt,
 /area/vtm/outside/fishermanswharf/ghetto)
 "iZi" = (
