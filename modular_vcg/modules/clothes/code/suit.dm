@@ -137,7 +137,7 @@ CORVAX EDIT END */
 // Police riot/tactical armor, inbetween of normal police vest and eod armor
 /obj/item/clothing/suit/armor/riot/police
 	name = "police tactical riot suit"
-	desc = "Тактический противоударный костюм, созданный для полиции: хорошо защищает от ударов ближнего боя и даже от нападений диких животных, но сильно сковывает движения."
+	desc = "Тактический противоударный комплект, созданный для полиции: хорошо защищает от ударов ближнего боя и даже от нападений диких животных, но сильно сковывает движения."
 	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
 	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "riot"
