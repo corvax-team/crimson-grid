@@ -1,6 +1,6 @@
 ## Bugfixes
 
-Module ID: ATM_PIN, ROULETTE_CARDS, VITAE_FEEDING_LOCK, SAFE_IMAGE_URLS, ZULO_NONLETHALS, JITTER_Z_CHANGE, STATUE_FORM_ALPHA, GARGOYLE_WINGS_MASQUERADE, FORM_GEAR, ABILITY_RANGE_RECHECK, WALL_GRAFFITI, FLIGHT_ON_DEATH
+Module ID: ATM_PIN, ROULETTE_CARDS, VITAE_FEEDING_LOCK, SAFE_IMAGE_URLS, ZULO_NONLETHALS, JITTER_Z_CHANGE, STATUE_FORM_ALPHA, GARGOYLE_WINGS_MASQUERADE, FORM_GEAR, ABILITY_RANGE_RECHECK, WALL_GRAFFITI, FLIGHT_ON_DEATH, CHUNKY_PAWS
 
 ### Description:
 
@@ -13,6 +13,7 @@ Assorted fixes to upstream behaviour.
 - **SAFE_IMAGE_URLS.** Clients load other players' image links, so a link to an attacker's host leaks the viewer's IP. `is_safe_image_url()` accepts only `https://<host from GLOB.safe_image_hosts>/<path>.<jpg|jpeg|png|webp>`. It is checked when a headshot or phone wallpaper is set and when a headshot is sent to the examine panel or admin editor. `set_background` accepts only `BG_<n>` keys.
 - **VITAE_FEEDING_LOCK.** A mob being fed vitae gets `/datum/status_effect/receiving_vitae`; other Kindred cannot start feeding it until the first one finishes. The effect expires one second after the feeding window.
 - **ZULO_NONLETHALS.** Zulo form has `TRAIT_TASER_PEPPER_IMMUNE`: taser electrodes do not catch, the hand taser does nothing, pepper spray counts as blocked.
+- **CHUNKY_PAWS.** Garou (Crinos, Hispo, Lupus), Corax (Crinos, Corvid) and all Zulo forms have `TRAIT_CHUNKYFINGERS` and cannot fire guns with normal trigger guards. Homid and Glabro are unaffected.
 - **STATUE_FORM_ALPHA.** Statue form (Stillness of Death) tinted the mob through a `color` matrix. While `color` is a matrix BYOND folds alpha into it: `animate(alpha = 255)` from ending Skin of the Chameleon rewrote the matrix, the `alpha` var stayed at 10/40, and clearing the colour on leaving the statue left the gargoyle nearly invisible for good. The tint is now a colour filter (`color_matrix_filter`), so `alpha` stays independent.
 - **GARGOYLE_WINGS_MASQUERADE.** Spread gargoyle wings breach the Masquerade like an inhuman face: once per turn, if a conscious witness is in view, the wings are not tucked, clothing does not hide them (`slot_blocker`) and the gargoyle is not in statue form. Witness reason: flying or walking with spread wings. Clothing whose `flags_inv` matches `slot_blocker` cannot be put on while wings are spread, and wings cannot be spread while such clothing is worn. Outfits still equip such clothing; the wings end up tucked under it.
 - **FORM_GEAR.** Entering Obtenebration Tenebrous Form or Vicissitude Blood Form drops all held and equipped items (including pockets) and blocks equipping items for as long as the form lasts. Hands are unusable in both through `TRAIT_HANDS_BLOCKED`.
@@ -45,7 +46,8 @@ Assorted fixes to upstream behaviour.
 - `modular_darkpack/modules/phones/code/_phone.dm`: `ui_act` (SAFE_IMAGE_URLS)
 - `modular_darkpack/modules/vampire_the_masquerade/code/kindred/give_vitae.dm`: `Activate`, `teach_discipline` (VITAE_FEEDING_LOCK)
 - `modular_darkpack/modules/vitae/code/ghouling.dm`: `send_ghoul_vitae_consumption_message` (VITAE_FEEDING_LOCK)
-- `modular_darkpack/modules/powers/code/discipline/vicissitude/zulo.dm`: `inherent_traits` (ZULO_NONLETHALS)
+- `modular_darkpack/modules/powers/code/discipline/vicissitude/zulo.dm`: `inherent_traits` (ZULO_NONLETHALS, CHUNKY_PAWS)
+- `modular_darkpack/modules/werewolf_the_apocalypse/code/species/fera_species.dm`: `inherent_traits` (CHUNKY_PAWS)
 - `modular_darkpack/modules/powers/code/discipline/thanatosis/thanatosis.dm`: `/datum/storyteller_roll/putrefaction`, `putrefaction/activate`
 - `modular_vcg/modules/donator/code/prefs_and_client.dm`: removed the headshot donator gate
 - `tgui/packages/tgui/darkpack_interfaces/Atm/types.ts`, `tgui/packages/tgui/interfaces/VaultDoor.jsx`: removed fields the server no longer sends
