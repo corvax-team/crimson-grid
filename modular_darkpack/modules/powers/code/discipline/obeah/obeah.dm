@@ -3,7 +3,7 @@
 	desc = {"Третий глаз помогает вам исцелять и защищать.
 ● Биение жизни: Восприятие + Эмпатия (сложность 7)
 ●● Обезболивающее касание: Воля (сложность 8, если цель против)
-●●● Корпоре сано: без проверки
+●●● Корпоре Cано: без проверки
 ●●●● Око пастыря: без проверки
 ●●●●● Менс сана: Интеллект + Эмпатия (сложность 8)"}
 	id = DISCIPLINE_OBEAH
@@ -308,6 +308,8 @@
 	var/chosen_derangement = tgui_input_list(owner, "Выберите, какую травму исцелить", "Травмы", gotten_traumas)
 	if(!chosen_derangement)
 		to_chat(owner, span_notice("Никаких травм найти не удаётся."))
+		return
+	if(!can_still_affect(target)) // CORVAX EDIT ADD - ABILITY_RANGE_RECHECK
 		return
 	var/datum/storyteller_roll/mens_sana/discipline_roll = new()
 	var/success = discipline_roll.st_roll(owner, target)

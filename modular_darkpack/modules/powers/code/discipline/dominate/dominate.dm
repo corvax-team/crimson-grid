@@ -126,6 +126,11 @@
 		to_chat(owner, span_warning("Зверь в [target.declent_ru(PREPOSITIONAL)] не подчиняется Доминированию — цель в Ярости."))
 		return FALSE
 
+	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_VENTRUE)
+		theirpower -= 2
+	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
+
 	if(HAS_TRAIT(target, TRAIT_IRON_WILL))
 		theirpower += 3
 
@@ -199,7 +204,7 @@
 	target.dominate_feedback("Взгляд сковал вас!") // CORVAX EDIT
 	ADD_TRAIT(target, TRAIT_PACIFISM, "dominate") // CRIMSON EDIT ADD - DOM PACIFY
 	RegisterSignals(target, list(COMSIG_ATOM_ATTACKBY, COMSIG_MOB_ITEM_ATTACK, COMSIG_PROJECTILE_PREHIT), PROC_REF(on_target_attacked))
-	if(do_after(owner, duration, target))
+	if(do_after(owner, duration, target, interaction_key = disc_interaction_key))
 		release_target(target)
 		return TRUE
 	else
@@ -595,6 +600,8 @@
 	var/list/orders = list("Удушье", "Дыхание", "Сон", "Пробуждение")	// CORVAX EDIT
 	var/order = tgui_input_list(owner, "Выберите приказ","Выбор приказа", orders)
 	if(!order)
+		return
+	if(!can_still_affect(target)) // CORVAX EDIT ADD - ABILITY_RANGE_RECHECK
 		return
 	switch(order)	// CORVAX EDIT
 		if("Удушье")

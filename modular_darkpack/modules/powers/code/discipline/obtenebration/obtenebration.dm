@@ -195,19 +195,19 @@
 		to_chat(owner, span_warning("Чёрный метаморфоз уже начался!"))
 		return FALSE
 
-	var/timer = 2 TURNS
-	if(owner.get_generation() <= 9)
-		timer = 1 TURNS
-		to_chat(owner, span_warning("Тело стремительно сливается с тенями..."))
-	else
+	if(owner.get_generation() >= 10)
+		activating = TRUE
 		to_chat(owner, span_warning("Тело начинает сливаться с тенями..."))
+		if(do_after(owner, 2 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
+			return TRUE
+	else if(owner.get_generation() <= 9)
+		activating = TRUE
+		to_chat(owner, span_warning("Тело стремительно сливается с тенями..."))
+		if(do_after(owner, 1 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
+			return TRUE
 
-	activating = TRUE
-	if(!do_after(owner, timer, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
-		activating = FALSE
-		return FALSE
-
-	return TRUE
+	activating = FALSE
+	return FALSE
 
 /datum/discipline_power/obtenebration/black_metamorphosis/activate()
 	. = ..()
@@ -262,17 +262,17 @@
 	if(owner.get_generation() >= 10)
 		activating = TRUE
 		to_chat(owner, span_warning("Тело медленно расплывается чернильным пятном тени..."))
-		if(do_after(owner, 3 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 3 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 	else if(owner.get_generation() == 9)
 		activating = TRUE
 		to_chat(owner, span_warning("Тело расплывается чернильным пятном тени..."))
-		if(do_after(owner, 2 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 2 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 	else if(owner.get_generation() <= 8)
 		activating = TRUE
 		to_chat(owner, span_warning("Тело стремительно расплывается чернильным пятном тени..."))
-		if(do_after(owner, 1 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 1 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 
 /datum/discipline_power/obtenebration/tenebrous_form/activate()
@@ -296,7 +296,13 @@
 	ADD_TRAIT(owner, TRAIT_MOVE_FLYING, MAGIC_TRAIT) // Flying to simulate being unaffected by gravity	// CORVAX EDIT
 	ADD_TRAIT(owner, TRAIT_PIERCEIMMUNE, MAGIC_TRAIT)	//Stops bullets from embedding and taser electrodes no longer connect
 	owner.pass_flags |= (PASSDOORS | PASSTABLE | PASSSTRUCTURE | PASSVEHICLE | PASSMOB | PASSGLASS) // Phase through doors & fences / tables / machines, dumpsters, barrels, lampposts	// CORVAX EDIT
-
+	// CORVAX EDIT ADD START - Tenebrous form drops all gear and blocks equipping
+	owner.drop_all_held_items()
+	for(var/obj/item/worn_item as anything in owner.get_equipped_items(INCLUDE_POCKETS))
+		if(!QDELETED(worn_item) && worn_item.loc == owner)
+			owner.dropItemToGround(worn_item)
+	RegisterSignal(owner, COMSIG_HUMAN_EQUIPPING_ITEM, PROC_REF(block_shadow_equip))
+	// CORVAX EDIT ADD END
 
 	saved_density = owner.density
 	owner.density = FALSE
@@ -324,6 +330,11 @@
 	owner.pass_flags &= ~(PASSDOORS | PASSTABLE | PASSSTRUCTURE | PASSVEHICLE | PASSMOB | PASSGLASS)	// CORVAX EDIT
 
 	owner.density = saved_density
+	UnregisterSignal(owner, COMSIG_HUMAN_EQUIPPING_ITEM) // CORVAX EDIT ADD
+
+/datum/discipline_power/obtenebration/tenebrous_form/proc/block_shadow_equip(mob/living/carbon/human/source, obj/item/equip_target, slot) // CORVAX EDIT ADD
+	SIGNAL_HANDLER
+	return COMPONENT_BLOCK_EQUIP
 
 //ACTIONS
 

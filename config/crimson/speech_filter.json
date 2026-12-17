@@ -1,3 +1,11 @@
 {
-	"brainrot_filter": []
+	"streamer": {
+		"roots": [],
+		"exceptions": []
+	},
+	"mat": {
+		"roots": [],
+		"exceptions": []
+	},
+	"symbols": []
 }
