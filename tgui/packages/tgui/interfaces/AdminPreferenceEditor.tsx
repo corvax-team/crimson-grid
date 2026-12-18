@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-core/react';
 import { Box, Button, Divider, DmIcon, Icon, Input, NumberInput, Section, Stack, Tooltip } from 'tgui-core/components';
 import { Window } from '../layouts';
 
@@ -296,7 +296,7 @@ function GenerationLocksSection(props: {
 
         {/* Round lock */}
         <Stack.Item>
-          {!!adminGenerationLockRound ? (
+          {adminGenerationLockRound ? (
             <>
               <Box inline color="red"><Icon name="lock" mr={0.5} />Round lock active</Box>
               <Button
@@ -316,7 +316,7 @@ function GenerationLocksSection(props: {
 
         {/* Forever lock */}
         <Stack.Item>
-          {!!adminGenerationLockForever ? (
+          {adminGenerationLockForever ? (
             <>
               <Box inline color="red"><Icon name="lock" mr={0.5} />Forever lock active</Box>
               <Button

@@ -19,5 +19,5 @@
 		if(bond && !istype(bond.regnant_name, /mob/living))
 			possible.remove_status_effect(/datum/status_effect/blood_bond)
 			possible.apply_status_effect(/datum/status_effect/blood_bond, H)
-			to_chat(possible, span_phobia("Вы чувствуете, как узы крови перестраиваются."))
+			to_chat(possible, span_phobia("Вы чувствуете, как узы крови усиливаются, ваш Регнант в городе."))
 			log_game("[key_name(possible)] blood bond updated to new Regent [key_name(H)].")

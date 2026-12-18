@@ -4570,22 +4570,11 @@
 /turf/open/floor/wood/herring,
 /area/vtm/interior/shop/sanfran/fn_clothes_n)
 "atX" = (
-/obj/structure/table,
-/obj/item/flashlight/lamp{
-	pixel_y = 14;
-	pixel_x = 12
-	},
 /obj/machinery/camera/directional/north{
 	network = list("Endron");
 	c_tag = "Эндрон: лаборатория 6";
 	pixel_x = 11;
 	pixel_y = 24
-	},
-/obj/item/paper_bin{
-	pixel_y = 6
-	},
-/obj/item/pen{
-	pixel_y = 8
 	},
 /obj/structure/table,
 /obj/item/flashlight/lamp{
@@ -84415,7 +84404,6 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 1
 	},
-/obj/structure/vampdoor/old,
 /obj/effect/mapping_helpers/door/access/chantry,
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
@@ -91642,7 +91630,6 @@
 /obj/structure/parapet{
 	dir = 9
 	},
-/obj/structure/table,
 /obj/effect/turf_decal/siding/white{
 	dir = 9
 	},
@@ -93334,17 +93321,6 @@
 	mouse_opacity = 0
 	},
 /obj/structure/cable/layer1,
-/obj/machinery/light/red/directional/north,
-/obj/effect/decal/graffiti,
-/obj/structure/fluff/tv{
-	density = 0;
-	pixel_y = 10
-	},
-/obj/effect/bump_teleporter{
-	id = "glasswalker_basement";
-	id_target = "glasswalker_techshop";
-	mouse_opacity = 0
-	},
 /obj/machinery/light/red/directional/north,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/glasswalker)
@@ -104614,11 +104590,6 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
-"ugh" = (
-/obj/structure/table,
-/obj/structure/table,
-/turf/closed/wall/vampwall/rock,
-/area/vtm/outside/forest)
 "ugr" = (
 /obj/structure/chair/darkpack,
 /obj/effect/turf_decal/trimline/dark_green/filled/line,
@@ -110265,11 +110236,6 @@
 	pixel_x = 11;
 	pixel_y = 24
 	},
-/obj/machinery/chem_heater{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/effect/turf_decal/trimline/dark_green/filled/warning,
 /obj/effect/mapping_helpers/networked/network_id/endron,
 /turf/open/floor/iron/white/textured,
 /area/vtm/interior/endron_facility/restricted)
@@ -115957,7 +115923,6 @@
 	dir = 8
 	},
 /obj/item/storage/ashtray,
-/obj/structure/table,
 /obj/effect/turf_decal/siding/white{
 	dir = 8
 	},
@@ -116626,9 +116591,9 @@
 /obj/structure/vampdoor/old{
 	dir = 8
 	},
-/obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/two,
 /obj/effect/mapping_helpers/door/bash_difficulty/two,
+/obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/glasswalker)
 "wxH" = (
@@ -428617,7 +428582,7 @@ niP
 niP
 cVX
 vmg
-ugh
+vmg
 vmg
 vmg
 vmg

@@ -18,6 +18,6 @@
 		to_chat(H, span_phobia("Вы чувствуете узы крови, связывающие вас с Регентом капеллы."))
 		log_game("[key_name(H)] spawned as Archivist and was blood-bonded to Regent [key_name(regent_mob)].")
 	else
-		H.apply_status_effect(/datum/status_effect/blood_bond, "Регент Пирамиды")
+		H.apply_status_effect(/datum/status_effect/blood_bond, "Регент Капеллы")
 		to_chat(H, span_phobia("Вы чувствуете узы крови, связывающие вас с Регентом капеллы."))
 		log_game("[key_name(H)] spawned as Archivist and was blood-bonded to the Pyramid (no Regent found).")
