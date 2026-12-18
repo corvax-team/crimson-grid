@@ -142,16 +142,27 @@ CORVAX EDIT END */
 	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "riot"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+// CORVAX EDIT ADD START - LETS POLICE WEAR THEIR GUNS
 	allowed = list(
 		/obj/item/card/id,
+		/obj/item/detective_scanner,
 		/obj/item/flashlight,
+		/obj/item/gun/ballistic,
+		/obj/item/gun/energy,
+		/obj/item/lighter,
 		/obj/item/melee/baton,
 		/obj/item/restraints/handcuffs,
-		/obj/item/gun/ballistic/shotgun/vampire,
-		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
-		/obj/item/gun/ballistic/shotgun/spas12,
-		/obj/item/gun/ballistic/shotgun/vamp_remington
+		/obj/item/reagent_containers/spray/pepper,
+		/obj/item/storage/fancy/cigarettes,
+		/obj/item/taperecorder,
+		/obj/item/tank/internals/emergency_oxygen,
+		/obj/item/tank/internals/plasmaman,
+		/obj/item/storage/belt/holster/detective,
+		/obj/item/storage/belt/holster/nukie,
+		/obj/item/storage/belt/holster/energy,
+		/obj/item/gun/ballistic/shotgun/automatic/combat/compact,
 	)
+// CORVAX EDIT ADD END
 	flags_inv = HIDEJUMPSUIT
 	clothing_flags = THICKMATERIAL
 	slowdown = 0.25
