@@ -147,9 +147,6 @@
 	if(HAS_TRAIT(owner, TRAIT_ENCHANTING_VOICE))
 		theirpower -= 2
 
-	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT
-		theirpower += 15
-
 	if(!get_kindred_splat(target)) // Is our target mortal?
 		if(HAS_TRAIT(owner, TRAIT_GRAVE_SMELL)) // Are we stinky?
 			theirpower += 1
@@ -190,6 +187,10 @@
 
 	if(HAS_TRAIT(target, TRAIT_MERIT_UNTAMABLE))
 		to_chat(owner, span_warning("Подчинить [target.declent_ru(ACCUSATIVE)] не удаётся: этого зверя не укротить!"))
+		return FALSE
+
+	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT ADD
+		to_chat(owner, span_warning("Подчинить [target.declent_ru(ACCUSATIVE)] не удаётся!"))
 		return FALSE
 
 	if(numerical == TRUE)

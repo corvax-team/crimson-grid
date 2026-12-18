@@ -59,9 +59,6 @@
 	if(HAS_TRAIT(target, TRAIT_IN_FRENZY))
 		theirpower += 2
 
-	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT
-		theirpower += 10
-
 	if(target.st_get_stat(STAT_COURAGE) > 0)	// CORVAX EDIT
 		courage += target.st_get_stat(STAT_COURAGE) + 3
 
@@ -77,6 +74,10 @@
 	if(successes < 0)
 		ADD_TRAIT(target, TRAIT_PRESENCE_IMMUNE, TRAIT_GENERIC)
 		to_chat(owner, span_warning("Попытка применить Величие к этой цели закончилась провалом: до конца ночи Дисциплина на неё не подействует."))
+		return FALSE
+
+	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT ADD
+		to_chat(owner, span_warning("Ваши чары не работают на [target.declent_ru(ACCUSATIVE)]!"))
 		return FALSE
 
 	//number of successes is rather critical for the efficacy of the power
