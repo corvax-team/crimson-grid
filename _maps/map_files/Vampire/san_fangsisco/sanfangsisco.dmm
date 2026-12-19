@@ -4489,7 +4489,7 @@
 	color = "#50331a"
 	},
 /obj/item/clothing/head/costume/spacepolice{
-	name = "SFPD Captains cap"
+	name = "Police Lieutenant's cap"
 	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/police/upstairs)
@@ -47783,7 +47783,7 @@
 "iUb" = (
 /obj/item/gun/ballistic/automatic/darkpack/aug{
 	desc = "Steyr AUG в особом исполнении, память о вашей службе в спецназе. Когда всякие уроды выйдут бунтовать, вы будете готовы.";
-	name = "SFPD Captain's AUG"
+	name = "Police Lieutenant's AUG"
 	},
 /obj/structure/closet/cabinet,
 /obj/item/ammo_box/darkpack/c556,
@@ -47800,13 +47800,13 @@
 /obj/item/vamp/keys/police,
 /obj/item/vamp/keys/police,
 /obj/item/vamp/keys/police/secure,
-/obj/item/vamp/keys/police/secure/captain,
+/obj/item/vamp/keys/police/secure/lieutenant,
 /obj/item/card/police,
 /obj/item/card/police,
 /obj/item/card/police,
 /obj/item/card/police/sergeant,
 /obj/item/card/police/sergeant,
-/obj/item/card/police/captain,
+/obj/item/card/police/lieutenant,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/police/upstairs)
 "iUc" = (
@@ -50857,7 +50857,7 @@
 /obj/structure/chair/darkpack{
 	dir = 4
 	},
-/obj/effect/landmark/start/darkpack/law_enforcement/captain,
+/obj/effect/landmark/start/darkpack/law_enforcement/lieutenant,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "jxw" = (
@@ -80119,7 +80119,7 @@
 	color = "#50331a"
 	},
 /obj/structure/vampdoor/glass,
-/obj/effect/mapping_helpers/door/access/police_captain,
+/obj/effect/mapping_helpers/door/access/police_lieutenant,
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
 /obj/effect/mapping_helpers/door/bash_difficulty/eight,
@@ -95487,7 +95487,7 @@
 /obj/structure/chair/comfy/darkpack/dark{
 	dir = 1
 	},
-/obj/effect/landmark/start/darkpack/law_enforcement/captain,
+/obj/effect/landmark/start/darkpack/law_enforcement/lieutenant,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/police/upstairs)
 "soK" = (

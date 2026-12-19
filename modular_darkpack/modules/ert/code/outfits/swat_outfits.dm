@@ -26,7 +26,7 @@
 	glasses = /obj/item/clothing/glasses/vampire/sun
 	uniform = /obj/item/clothing/under/vampire/police/turtleneck
 	gloves = /obj/item/clothing/gloves/fingerless
-	l_pocket = /obj/item/vamp/keys/police/secure/captain
+	l_pocket = /obj/item/vamp/keys/police/secure/lieutenant
 	r_pocket = /obj/item/flashlight/seclite	// CORVAX EDIT
 	suit_store = /obj/item/gun/ballistic/automatic/pistol/darkpack/deagle/c50	// CORVAX EDIT
 	shoes = /obj/item/clothing/shoes/vampire/jackboots

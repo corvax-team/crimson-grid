@@ -224,7 +224,7 @@
 "bd" = (
 /obj/machinery/door/window/brigdoor/right/directional/south{
 	name = "Thunderdome Booth";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
@@ -427,7 +427,7 @@
 "bP" = (
 /obj/machinery/door/window/brigdoor/right/directional/south{
 	name = "CentCom Stand";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/machinery/firealarm/directional/west,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -573,7 +573,7 @@
 	name = "CentCom Security"
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/effect/mapping_helpers/airlock/access/all/admin/captain,
+/obj/effect/mapping_helpers/airlock/access/all/admin/,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/courtroom)
 "cv" = (
@@ -1546,7 +1546,7 @@
 "gC" = (
 /obj/machinery/door/window/brigdoor/right/directional/south{
 	name = "CentCom Stand";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -2641,7 +2641,7 @@
 /obj/item/radio/intercom/syndicate,
 /obj/machinery/door/window/brigdoor/right/directional/south{
 	name = "CentCom Stand";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /turf/open/floor/iron/grimy,
 /area/centcom/central_command_areas/courtroom)
@@ -2754,7 +2754,7 @@
 	name = "Shuttle Control Office"
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/effect/mapping_helpers/airlock/access/all/admin/captain,
+/obj/effect/mapping_helpers/airlock/access/all/admin/,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
 "lK" = (
@@ -3128,7 +3128,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/effect/mapping_helpers/airlock/access/all/admin/captain,
+/obj/effect/mapping_helpers/airlock/access/all/admin/,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/courtroom)
 "nr" = (
@@ -3599,7 +3599,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/door/window/brigdoor/right/directional/east{
 	name = "CentCom Customs";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/item/clipboard,
 /obj/item/folder/yellow,
@@ -3948,7 +3948,7 @@
 	name = "CentCom Security"
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/effect/mapping_helpers/airlock/access/all/admin/captain,
+/obj/effect/mapping_helpers/airlock/access/all/admin/,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/prison)
 "qO" = (
@@ -4943,7 +4943,7 @@
 /obj/item/pen/red,
 /obj/machinery/door/window/brigdoor/right/directional/north{
 	name = "CentCom Customs";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/machinery/door/window/left/directional/south,
 /obj/effect/turf_decal/bot,
@@ -5041,7 +5041,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/effect/mapping_helpers/airlock/access/all/admin/captain,
+/obj/effect/mapping_helpers/airlock/access/all/admin/,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/courtroom)
 "vv" = (
@@ -5343,7 +5343,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/effect/mapping_helpers/airlock/access/all/admin/captain,
+/obj/effect/mapping_helpers/airlock/access/all/admin/,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "wE" = (
@@ -6578,7 +6578,7 @@
 /obj/item/storage/fancy/donut_box,
 /obj/machinery/door/window/brigdoor/right/directional/north{
 	name = "CentCom Customs";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
@@ -6597,7 +6597,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/door/window/brigdoor/right/directional/north{
 	name = "CentCom Customs";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
@@ -7003,7 +7003,7 @@
 /obj/effect/turf_decal/bot,
 /obj/machinery/door/window/brigdoor/right/directional/east{
 	name = "CentCom Customs";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
@@ -7015,7 +7015,7 @@
 /obj/effect/turf_decal/bot,
 /obj/machinery/door/window/brigdoor/right/directional/west{
 	name = "CentCom Customs";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
@@ -7351,7 +7351,7 @@
 "Fw" = (
 /obj/machinery/door/window/brigdoor/right/directional/south{
 	name = "CentCom Stand";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/machinery/status_display/evac/directional/west,
 /turf/open/floor/iron/grimy,
@@ -7640,7 +7640,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/effect/mapping_helpers/airlock/access/all/admin/captain,
+/obj/effect/mapping_helpers/airlock/access/all/admin/,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/prison)
 "Hs" = (
@@ -9796,7 +9796,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/vault{
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/machinery/door/poddoor/shutters/indestructible{
 	id = "XCCadminstore"
@@ -9827,7 +9827,7 @@
 /obj/item/clipboard,
 /obj/item/folder/blue,
 /obj/item/melee/chainofcommand,
-/obj/item/stamp/head/captain,
+/obj/item/stamp/head/,
 /obj/machinery/newscaster{
 	pixel_y = 32
 	},
@@ -11202,7 +11202,7 @@
 "XF" = (
 /obj/machinery/door/window/brigdoor/right/directional/south{
 	name = "CentCom Stand";
-	req_access = list("cent_captain")
+	req_access = list("cent_")
 	},
 /obj/machinery/status_display/evac/directional/east,
 /turf/open/floor/iron/grimy,
@@ -11556,7 +11556,7 @@
 /obj/structure/table/wood,
 /obj/item/flashlight/lamp,
 /obj/machinery/requests_console/directional/north{
-	department = "Captain's Desk";
+	department = "'s Desk";
 	name = "CentCom Requests Console"
 	},
 /obj/effect/mapping_helpers/requests_console/announcement,
@@ -11605,7 +11605,7 @@
 /area/vtm/interior/movie_theatre)
 "ZF" = (
 /obj/structure/dresser,
-/obj/structure/plaque/static_plaque/golden/captain{
+/obj/structure/plaque/static_plaque/golden/{
 	pixel_x = 32
 	},
 /obj/machinery/status_display/ai/directional/south,

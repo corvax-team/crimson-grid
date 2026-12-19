@@ -92,7 +92,7 @@ export const JOBS_RU = {
   'Sabbat Priest': 'Духовник Шабаша',
   'Sabbat Pack': 'Член стаи Шабаша',
   // Police
-  'Police Captain': 'Капитан полиции',
+  'Police Lieutenant': 'Лейтенант Полиции',
   'Police Sergeant': 'Сержант полиции',
   'Police Officer': 'Полицейский',
   'Emergency Dispatcher': 'Диспетчер экстренных служб',

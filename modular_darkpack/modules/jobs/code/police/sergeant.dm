@@ -3,7 +3,7 @@
 	faction = FACTION_CITY
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = SUPERVISOR_POLICE_CAPTAIN
+	supervisors = SUPERVISOR_POLICE_LIEUTENANT
 	config_tag = "POLICE_SERGEANT"
 	outfit = /datum/outfit/job/vampire/police_sergeant
 	job_flags = CITY_JOB_FLAGS

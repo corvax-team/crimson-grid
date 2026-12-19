@@ -272,11 +272,11 @@
 
 	title_if_lastname_only = "Сержант"
 
-/obj/item/card/police/captain
-	name = "police captain badge"
+/obj/item/card/police/lieutenant
+	name = "police lieutenant badge"
 	desc = "Золотая звезда с тонкой гравировкой, залитой десятикаратным золотом. Такие носят капитаны Департамента полиции Сан-Франциско."
 
-	title_if_lastname_only = "Капитан"
+	title_if_lastname_only = "Лейтенант"
 
 /obj/item/card/police/fbi
 	name = "FBI special agent badge"

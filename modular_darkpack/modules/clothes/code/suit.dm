@@ -537,8 +537,8 @@
 	desc = "Лёгкий бронежилет с маркировкой SFPD для несения службы. На этом сержантские знаки различия."
 
 // They got an Army vest post-PD update. I am just giving them the same, instead coded into their equipment instead of mapped.
-/obj/item/clothing/suit/vampire/vest/police/captain
-	name = "police captain duty vest"
+/obj/item/clothing/suit/vampire/vest/police/lieutenant
+	name = "police lieutenant duty vest"
 	icon_state = "capvest"
 	desc = "Композитный бронежилет с маркировкой SFPD и усиленной защитой. На этом капитанские знаки различия."
 	armor_type = /datum/armor/highly_protective_vest
