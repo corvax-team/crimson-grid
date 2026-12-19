@@ -4,4 +4,4 @@
 	reqs = list(/obj/item/stack/sheet/mineral/wood = 30, /obj/item/stack/sheet/cardboard = 1)
 	result = /obj/item/ammo_box/darkpack/arrows/wooden
 	category = CAT_WEAPON_AMMO
-	crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_CHECK_TRUE_FAITH
+	crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_CHECK_TRUE_FAITH | CRAFT_SKIP_MATERIALS_PARITY
