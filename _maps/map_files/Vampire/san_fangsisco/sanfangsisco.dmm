@@ -1,4 +1,18 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aaa" = (
+/obj/structure/vampipe{
+	icon_state = "piping32"
+	},
+/obj/machinery/light/small/directional/west,
+/turf/open/floor/plating/canal,
+/area/vtm/interior/sewer)
+"aab" = (
+/obj/structure/vampipe{
+	icon_state = "piping32"
+	},
+/obj/structure/ladder/manhole/up,
+/turf/open/floor/plating/canalplating,
+/area/vtm/interior/sewer)
 "aac" = (
 /obj/effect/decal/pallet,
 /obj/effect/decal/cleanable/wrapping,
@@ -8130,7 +8144,6 @@
 /area/vtm/interior/police/upstairs)
 "bcT" = (
 /obj/effect/decal/wallpaper/stone,
-/obj/effect/mapping_helpers/door/access/claimable,
 /turf/closed/wall/vampwall/brick_old,
 /area/vtm/interior/hotel)
 "bcU" = (
@@ -20961,7 +20974,7 @@
 	pixel_x = 12;
 	pixel_y = 15
 	},
-/turf/open/water/vamp_sewer/border,
+/turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/glasswalker)
 "dyX" = (
 /obj/structure/table,
@@ -23100,7 +23113,6 @@
 	pixel_x = 0;
 	pixel_y = 29
 	},
-/obj/effect/mapping_helpers/door/access/pentex_leader,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/endron_facility/restricted)
 "dVa" = (
@@ -29124,7 +29136,6 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_10)
 "fdN" = (
-/obj/effect/decal/cleanable/trash,
 /obj/structure/cable/layer1,
 /obj/effect/turf_decal/darkpack/dirt/corner{
 	dir = 1
@@ -41294,7 +41305,6 @@
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/house/sanfran/cn_1)
 "hFi" = (
-/obj/structure/transport/linear/public,
 /obj/effect/abstract/elevator_music_zone{
 	linked_elevator_id = "HospitalVisit"
 	},
@@ -42523,10 +42533,6 @@
 /turf/open/floor/plating/roofwalk,
 /area/vtm/outside/financialdistrict)
 "hQr" = (
-/obj/effect/decal/cleanable/trash,
-/obj/effect/decal/cleanable/trash{
-	icon_state = "trash8"
-	},
 /turf/closed/wall/vampwall/rock,
 /area/vtm)
 "hQs" = (
@@ -42751,7 +42757,6 @@
 /turf/open/misc/dirt,
 /area/vtm/outside/giovanni/courtyard)
 "hTd" = (
-/obj/machinery/elevator_control_panel/directional/north,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/endron_facility/restricted)
 "hTf" = (
@@ -44419,7 +44424,7 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 5
 	},
-/turf/open/water/vamp_sewer/border,
+/turf/open/floor/circuit,
 /area/vtm/interior/glasswalker)
 "ils" = (
 /obj/structure/vampfence/rich{
@@ -49633,7 +49638,7 @@
 	},
 /obj/effect/decal/rugs,
 /obj/structure/coclock,
-/turf/open/water/vamp_sewer/border,
+/turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/glasswalker)
 "jma" = (
 /obj/structure/hedge{
@@ -53087,7 +53092,7 @@
 /obj/item/reagent_containers/cup/soda_cans/cola,
 /obj/item/reagent_containers/cup/soda_cans/cola,
 /obj/item/reagent_containers/cup/soda_cans/cola,
-/turf/open/water/vamp_sewer/border,
+/turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/glasswalker)
 "jUX" = (
 /obj/effect/decal/cleanable/garbage,
@@ -66899,7 +66904,7 @@
 	},
 /obj/structure/rack/tall/store_shelf_metal,
 /obj/effect/decal/rugs,
-/turf/open/water/vamp_sewer/border,
+/turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/glasswalker)
 "mIg" = (
 /obj/effect/turf_decal/siding/wood{
@@ -70598,7 +70603,6 @@
 /obj/structure/vampipe{
 	icon_state = "piping32"
 	},
-/obj/machinery/light/small/directional/west,
 /obj/structure/lattice/grate,
 /turf/open/water/vamp_sewer/border,
 /area/vtm/interior/sewer)
@@ -79771,7 +79775,6 @@
 /area/vtm/outside/ghetto)
 "ppb" = (
 /obj/effect/decal/wallpaper/light,
-/obj/effect/mapping_helpers/door/lock,
 /turf/closed/wall/vampwall/city,
 /area/vtm/interior/house/sanfran/us_3)
 "ppg" = (
@@ -80574,7 +80577,6 @@
 /area/vtm/interior/police)
 "pxA" = (
 /obj/item/kirbyplants/random,
-/obj/effect/mapping_helpers/door/access/claimable,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hotel)
 "pxB" = (
@@ -90100,9 +90102,6 @@
 /obj/structure/table/wood,
 /obj/effect/mapping_helpers/networked/network_id/bianchi,
 /obj/effect/mapping_helpers/networked/network_id/endron,
-/obj/effect/mapping_helpers/pc_server/hack_difficulty/ten,
-/obj/effect/mapping_helpers/pc_server/restricted,
-/obj/effect/mapping_helpers/pc_server/private,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/penumbra/enoch)
 "rqA" = (
@@ -94286,14 +94285,6 @@
 /turf/open/floor/carpet/darkpack/hotel,
 /area/vtm/interior/hotel)
 "sdl" = (
-/obj/machinery/button/elevator/directional/north{
-	pixel_y = 35;
-	pixel_x = 9
-	},
-/obj/machinery/button/elevator/directional/north{
-	pixel_y = 35;
-	pixel_x = -8
-	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/endron_facility/restricted)
 "sdm" = (
@@ -96594,7 +96585,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/millennium_tower/f4)
 "sAt" = (
-/obj/structure/sign/city/order{
+/obj/structure/sign/city/order/directional/north{
 	pixel_y = 26
 	},
 /turf/open/floor/carpet/darkpack,
@@ -117319,7 +117310,7 @@
 /area/vtm/outside/forest)
 "wEA" = (
 /obj/structure/hedge,
-/obj/structure/noticeboard,
+/obj/structure/noticeboard/directional/south,
 /turf/open/floor/city/plating,
 /area/vtm/interior/millennium_tower/f2)
 "wEP" = (
@@ -120584,7 +120575,7 @@
 	pixel_y = 0
 	},
 /obj/effect/decal/garou_glyph/weaver,
-/turf/open/water/vamp_sewer/border,
+/turf/open/floor/circuit,
 /area/vtm/interior/glasswalker)
 "xlf" = (
 /obj/effect/decal/cleanable/garbage{
@@ -157844,7 +157835,7 @@ dVr
 dVr
 kRM
 dVr
-rUn
+aaa
 nwm
 jRf
 dVr
@@ -174941,7 +174932,7 @@ cwN
 uVo
 dVr
 dVr
-dVr
+aab
 hmF
 tlY
 dVr
