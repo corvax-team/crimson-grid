@@ -105,8 +105,8 @@
 //Police
 #define JOB_POLICE_LIEUTENANT_RU "Лейтенант полиции"
 #define JOB_POLICE_SERGEANT_RU "Сержант полиции"
-#define JOB_POLICE_OFFICER_RU "Полицейский"
-#define JOB_EMERGENCY_DISPATCHER_RU "Диспетчер экстренных служб"
+#define JOB_POLICE_OFFICER_RU "Офицер Полиции"
+#define JOB_EMERGENCY_DISPATCHER_RU "Диспетчер полиции"
 #define JOB_FEDERAL_INVESTIGATOR_RU "Федеральный агент"
 //Clinic
 #define JOB_CLINIC_DIRECTOR_RU "Директор клиники"
@@ -338,9 +338,9 @@ GLOBAL_LIST_INIT(job_titles_ru, list(
 	"Waiter" = "Официант",
 	"Waitress" = "Официантка",
 	"Police Cadet" = "Курсант полиции",
-	"Senior Police Officer" = "Старший полицейский",
+	"Trainee Officer" = "Офицер-стажёр",
 	"Police Supervisor" = "Начальник смены",
-	"Training Officer" = "Офицер-наставник",
+	"Field Training Officer" = "Офицер-наставник",
 	"SAD Officer" = "Сотрудник Отдела особых дел",
 	"Project Twilight Operative" = "Оперативник проекта \"Сумерки\"",
 	"FIRSTLIGHT Analyst" = "Аналитик FIRSTLIGHT",

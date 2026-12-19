@@ -13,13 +13,6 @@
 		/datum/job_department/police,
 	)
 
-	alt_titles = list(
-		JOB_POLICE_SERGEANT,
-		"Police Supervisor",
-		"Training Officer",
-		"Detective",
-	)
-
 	tgui_icon = FA_ICON_SHIELD
 
 	allowed_splats = list(SPLAT_GHOUL, SPLAT_NONE)
