@@ -485,12 +485,13 @@
 	//ID
 	if(wear_id && !HAS_TRAIT(wear_id, TRAIT_EXAMINE_SKIP))
 		var/obj/item/card/id/id = wear_id.GetID()
-		if(id && get_dist(user, src) <= ID_EXAMINE_DISTANCE)
-			var/id_href = "<a href='byond://?src=[REF(src)];see_id=1;id_ref=[REF(id)];id_name=[id.registered_name];examine_time=[world.time]'>[wear_id.examine_title(user, declent = ACCUSATIVE)]</a>"
-			. += "[t_He] носит [id_href]."
+		var/id_title = wear_id.examine_title(user, declent = ACCUSATIVE)
 
+		if(id && get_dist(user, src) <= ID_EXAMINE_DISTANCE)
+			var/id_href = "<a href='byond://?src=[REF(src)];see_id=1;id_ref=[REF(id)];id_name=[id.registered_name];examine_time=[world.time]'>[id_title]</a>"
+			. += "[t_He] носит [id_href]."
 		else
-			. += "[t_He] носит [wear_id.examine_title(user, declent = ACCUSATIVE)]."
+			. += "[t_He] носит [id_title]."
 	//Hands
 	for(var/held_index in get_active_held_indexes())
 		var/obj/item/held_thing = get_item_for_held_index(held_index)

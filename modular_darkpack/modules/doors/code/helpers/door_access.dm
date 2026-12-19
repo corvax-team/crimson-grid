@@ -200,7 +200,7 @@
 /obj/effect/mapping_helpers/door/access/police_secure
 	lock_id = LOCKACCESS_POLICE_SECURE
 
-/obj/effect/mapping_helpers/door/access/police_LIEUTENANT
+/obj/effect/mapping_helpers/door/access/police_lieutenant
 	lock_id = LOCKACCESS_POLICE_LIEUTENANT
 
 /obj/effect/mapping_helpers/door/access/federal

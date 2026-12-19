@@ -5,15 +5,68 @@
 	var/title_if_lastname_only = ""
 	/// Uses alt_title passed from job preferences. title_if_lastname_only takes priority over this.
 	var/use_alt_title = FALSE
+	/// Uses first initial and last name
+	var/show_first_initial_and_last_name = FALSE
+	/// Police stars system
+	var/badge_number = 0
+
+	/// System for badge numbers
+	/mob/living/carbon/human
+		var/sfpd_badge_number = 0
+
+/proc/get_sfpd_badge_number(mob/living/carbon/human/linked)
+	if(linked.sfpd_badge_number)
+		return linked.sfpd_badge_number
+
+	var/new_number
+	var/number_taken = TRUE
+
+	while(number_taken)
+		number_taken = FALSE
+
+		if(prob(50))
+			new_number = rand(100, 999)
+		else
+			new_number = rand(1000, 9999)
+
+		for(var/mob/living/carbon/human/other in GLOB.mob_list)
+			if(other == linked)
+				continue
+
+			if(other.sfpd_badge_number == new_number)
+				number_taken = TRUE
+				break
+
+	linked.sfpd_badge_number = new_number
+	return new_number
+
+/obj/item/card/police/declent_ru(case_id)
+	var/base_name = ..()
+
+	if(badge_number)
+		return "[base_name] #[badge_number]"
+
+	return base_name
 
 /obj/item/card/proc/link_to_human(mob/living/carbon/human/linked, alt_title)
+	if(istype(src, /obj/item/card/police))
+		var/obj/item/card/police/police_badge = src
+		police_badge.badge_number = get_sfpd_badge_number(linked)
+		name = "\improper [police_badge.declent_ru(NOMINATIVE)]"
+		return
+
 	if(!shows_name)
 		return
+
 	var/listed_name = HAS_TRAIT(linked, TRAIT_ILLEGAL_IDENTITY) ? "[linked.dna.fake_name_identity]" : "[linked.real_name]"
-	if(title_if_lastname_only)
+
+	if(show_first_initial_and_last_name)
+		listed_name = "[copytext_char(listed_name, 1, 2)]. [last_name(listed_name)]"
+	else if(title_if_lastname_only)
 		listed_name = "[title_if_lastname_only] [last_name(listed_name)]"
 	else if(use_alt_title)
 		listed_name = "[alt_title] [last_name(listed_name)]"
+
 	name = "\improper [initial(name)] - ([listed_name])"
 
 /obj/item/card/prince
@@ -264,25 +317,18 @@
 	worn_icon_state = "police_badge"
 
 	shows_name = TRUE
-	title_if_lastname_only = "Офицер"
 
 /obj/item/card/police/sergeant
 	name = "police sergeant badge"
 	desc = "Золотая звезда с тонкой гравировкой, залитой десятикаратным золотом. Такие носят капитаны Департамента полиции Сан-Франциско."
 
-	title_if_lastname_only = "Сержант"
-
 /obj/item/card/police/lieutenant
 	name = "police lieutenant badge"
 	desc = "Золотая звезда с тонкой гравировкой, залитой десятикаратным золотом. Такие носят капитаны Департамента полиции Сан-Франциско."
 
-	title_if_lastname_only = "Лейтенант"
-
 /obj/item/card/police/fbi
 	name = "FBI special agent badge"
 	desc = "Довольно вычурный значок из полированного металла под золото. На нём выгравировано: \"Federal Bureau of Investigation\"."
-
-	title_if_lastname_only = "Федеральный Агент"
 
 /obj/item/card/dispatcher
 	name = "emergency dispatcher ID card"
