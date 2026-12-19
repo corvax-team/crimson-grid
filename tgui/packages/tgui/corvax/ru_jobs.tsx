@@ -93,9 +93,9 @@ export const JOBS_RU = {
   'Sabbat Pack': 'Член стаи Шабаша',
   // Police
   'Police Lieutenant': 'Лейтенант Полиции',
-  'Police Sergeant': 'Сержант полиции',
-  'Police Officer': 'Полицейский',
-  'Emergency Dispatcher': 'Диспетчер экстренных служб',
+  'Police Sergeant': 'Сержант Полиции',
+  'Police Officer': 'Офицер Полиции',
+  'Emergency Dispatcher': 'Диспетчер полиции',
   'Federal Investigator': 'Федеральный агент',
   // Clinic
   'Clinic Director': 'Директор клиники',
