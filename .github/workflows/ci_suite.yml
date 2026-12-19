@@ -3,7 +3,7 @@ name: CI Suite
 on:
   push:
     branches:
-    - master
+    # CORVAX EDIT REMOVE - every change reaches master through a PR that CI already ran on: - master
     - 'project/**'
     - 'gh-readonly-queue/master/**'
     - 'gh-readonly-queue/project/**'
