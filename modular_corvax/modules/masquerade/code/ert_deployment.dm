@@ -12,9 +12,9 @@ SUBSYSTEM_DEF(ert_deployment)
 
 	var/deploying = FALSE
 
-	var/deployment_delay = 30 SECONDS
+	var/deployment_delay = 15 SECONDS
 
-	var/deployment_cooldown = 25 MINUTES
+	var/deployment_cooldown = 20 MINUTES
 
 	var/next_deployment_allowed = 0
 
@@ -86,5 +86,3 @@ SUBSYSTEM_DEF(ert_deployment)
 	next_deployment_allowed = world.time + deployment_cooldown
 	deploying = FALSE
 	message_admins("Отряд ([tier_id]) отправлен. Следующая отправка будет доступна через [deployment_cooldown / 600] минут.")
-
-#undef COMSIG_MASQUERADE_LEVEL_DECREASED
