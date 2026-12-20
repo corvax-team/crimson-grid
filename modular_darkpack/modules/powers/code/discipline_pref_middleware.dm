@@ -236,7 +236,7 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	return data
 
 
-// sets the character's level in a given discipline
+/// CORVAX EDIT CHANGE - Only edit disciplines on the active sheet, including learned zero-dot entries.
 // if you dont put any dots in it, aka level 0, it means you don't spawn in with that discipline
 /datum/preference_middleware/disciplines/proc/set_discipline_level(list/params, mob/user)
 	SHOULD_NOT_SLEEP(TRUE)
@@ -248,8 +248,10 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 	var/discipline = params["discipline"]
 	var/new_level = text2num(params["level"])
 
-	if(!discipline || isnull(new_level))
+	// CORVAX EDIT CHANGE START - A click can arrive after an external slot change.
+	if(isnull(new_level) || !(discipline in preferences.discipline_levels))
 		return FALSE
+	// CORVAX EDIT CHANGE END
 
 	new_level = round(new_level)
 

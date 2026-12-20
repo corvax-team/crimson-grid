@@ -381,6 +381,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	savefile.save()
 	return TRUE
 
+/// CORVAX EDIT ADD - Keep saved balances even when a score was granted outside the editor.
 /datum/preferences/proc/load_character(slot = default_slot)
 	SHOULD_NOT_SLEEP(TRUE)
 	slot = sanitize_integer(slot, 1, max_save_slots, initial(default_slot))
@@ -397,6 +398,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 				continue
 			value_cache -= preference.type
 		discipline_levels = list() // DARKPACK EDIT ADD - MERITS_FLAWS
+		preference_storyteller_stats = create_new_stat_prefs() // CORVAX EDIT ADD - A new slot needs its own stats.
 		return FALSE
 
 	var/data_validity_integer = check_savedata_version(save_data)
@@ -454,9 +456,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 			continue
 		var/datum/st_stat/stat = new proper_stat_path()
 		stat.set_score(stats_list[stat_path][STAT_SCORE])
-		stat.set_points(stats_list[stat_path][STAT_POINTS])
+		stat.load_points(stats_list[stat_path][STAT_POINTS]) // CORVAX EDIT CHANGE - Keep a freebie debt. ORIGINAL: stat.set_points(stats_list[stat_path][STAT_POINTS])
 		stat.freebie_cost_spent = stats_list[stat_path][STAT_FREEBIE_COST_SPENT]
 		preference_storyteller_stats[proper_stat_path] = stat
+	restore_refund_categories() // CORVAX EDIT ADD - Old saves only recorded the total spent.
 	update_middleware_stats(preference_storyteller_stats)
 	// DARKPACK EDIT ADD END
 

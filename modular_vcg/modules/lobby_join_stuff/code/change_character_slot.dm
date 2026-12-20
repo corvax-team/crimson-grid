@@ -3,6 +3,7 @@
 		if(job_preferences[job] == JP_HIGH)
 			return job
 
+/// CORVAX EDIT ADD - Refresh the open character sheet after an external slot change.
 GAME_VERB_DESC(/client, change_character_slot, "Сменить слот персонажа", "Меняет активный слот персонажа. То же самое, что выбрать нужный слот в меню настройки персонажа.", "OOC")
 	var/list/characters = prefs.create_character_profiles()
 	var/list/options = list()
@@ -28,8 +29,13 @@ GAME_VERB_DESC(/client, change_character_slot, "Сменить слот перс
 		return
 
 	var/slot = options[choice]
+	// CORVAX EDIT ADD START - The active character can change while the list is open.
+	if(!prefs.can_change_character_slot(mob) || !prefs.has_character_in_slot(slot))
+		return
+	// CORVAX EDIT ADD END
 	prefs.save_character()
 	prefs.switch_to_slot(slot)
+	prefs.update_static_data(mob, always_instant = TRUE) // CORVAX EDIT ADD - Preferences do not auto-update.
 	to_chat(src, span_notice("Выбран персонаж '[choice]'"))
 
 /datum/latejoin_menu/ui_data(mob/user)

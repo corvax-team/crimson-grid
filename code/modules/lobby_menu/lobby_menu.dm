@@ -328,6 +328,10 @@ ADMIN_VERB(toggle_lobby_transparency, R_ADMIN, "Toggle Lobby Transparency", "Tog
 				if(!player.check_discipline_warning())
 					return
 				// DARKPACK EDIT ADD END
+				// CORVAX EDIT ADD START - Roundstart needs the same check as latejoin.
+				if(!player.check_freebie_debt())
+					return
+				// CORVAX EDIT ADD END
 				player.auto_deadmin_on_ready_or_latejoin()
 				player.ready()
 			else
