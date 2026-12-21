@@ -206,7 +206,8 @@
 	var/datum/splat/vampire/vampire = get_splat_with_discipline(src)
 	if(vampire)
 		var/list/discipline_text = list()
-		for(var/datum/discipline/discipline as anything in vampire.get_active_disciplines())
+		var/list/active_disciplines = vampire.get_active_disciplines() // its RETURN_TYPE says datum but it returns a list
+		for(var/datum/discipline/discipline as anything in active_disciplines)
 			discipline_text += "[discipline.name] [discipline.level]"
 		parts += "disciplines: [length(discipline_text) ? discipline_text.Join(", ") : "none"]"
 
