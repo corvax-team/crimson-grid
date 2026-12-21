@@ -22,6 +22,13 @@
 	mission = "Стабилизируйте обстановку в районе. Введите комендантский час. Разгоните беспорядки. Обеспечьте безопасность и немедленно восстановите порядок - любыми средствами."
 	polldesc = "отряд Национальной гвардии"
 
+/datum/ert/darkpack/captain
+	leader_role = /datum/antagonist/ert/darkpack/captain/police_captain
+	roles = list()
+	rename_team = "Капитан Полиции"
+	mission = "Вам поступил звонок. Ситуация в городе настолько тяжёлая, что требует вашего немедленного внимания, так что вы неохотно вышли в ночную смену впервые за долгое время. Оцените обстановку и примите необходимые решения, даже если они пойдут вразрез с буквой закона. В суде вы будете либо героем, спасшим город, либо тем, кто облажался с этим."
+	polldesc = "Капитан Полиции"
+
 /datum/ert/darkpack/pentex
 	leader_role = /datum/antagonist/ert/darkpack/pentex/leader
 	roles = list(/datum/antagonist/ert/darkpack/pentex/medic, /datum/antagonist/ert/darkpack/pentex/exterminator, /datum/antagonist/ert/darkpack/pentex/specialist)

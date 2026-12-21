@@ -15672,7 +15672,6 @@
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/museum)
 "cxT" = (
-/obj/machinery/light/directional/north,
 /obj/structure/chair/sofa/city_bench/metal/middle/yellow,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
@@ -27614,6 +27613,11 @@
 /obj/effect/turf_decal/siding/white,
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/techshop)
+"eNS" = (
+/obj/machinery/light/directional/north,
+/obj/effect/landmark/start/darkpack/law_enforcement/officer,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/police)
 "eNT" = (
 /obj/machinery/button/door{
 	id = "pentexhq_cells"
@@ -40286,14 +40290,7 @@
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights/old)
 "hur" = (
-/obj/structure/vampdoor/prison{
-	lockpick_difficulty = 15
-	},
-/obj/effect/decal/cleanable/trash,
-/obj/effect/mapping_helpers/door/access/police,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/bash_difficulty/ten,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/landmark/start/darkpack/law_enforcement/officer,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "hut" = (
@@ -121684,6 +121681,11 @@
 /obj/structure/closet/cardboard,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/glasswalker)
+"xvM" = (
+/obj/effect/decal/cleanable/trash,
+/obj/machinery/light/directional/south,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/police)
 "xvS" = (
 /obj/effect/abstract/cargo_landing_spot,
 /turf/open/misc/dirt/rails,
@@ -240428,8 +240430,8 @@ bYg
 uZV
 uZV
 qTP
-vDM
-yhf
+eNS
+hur
 qyr
 oao
 qTP
@@ -243516,7 +243518,7 @@ yhf
 yhf
 vQU
 yhf
-yhf
+oao
 qTP
 vDM
 yhf
@@ -243767,7 +243769,7 @@ mwS
 qTP
 sJl
 yhf
-hur
+bqa
 yhf
 oSd
 yhf
@@ -244544,7 +244546,7 @@ yhf
 yhf
 vQU
 yhf
-eyv
+xvM
 qTP
 kDG
 kDG

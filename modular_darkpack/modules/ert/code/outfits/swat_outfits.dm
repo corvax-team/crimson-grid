@@ -20,7 +20,7 @@
 		/obj/item/restraints/handcuffs = 1,
 		)
 
-/datum/outfit/job/vampire/swat_lieutenant
+/datum/outfit/job/vampire/swat_leader
 	name = "SWAT Commander"
 	ears = /obj/item/radio/headset/darkpack/police/autolink	// CORVAX EDIT
 	glasses = /obj/item/clothing/glasses/vampire/sun

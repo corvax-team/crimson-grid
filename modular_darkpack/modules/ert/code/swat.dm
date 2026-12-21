@@ -1,6 +1,6 @@
 /datum/antagonist/ert/darkpack/swat/leader
 	name = "Командир SWAT"
-	outfit = /datum/outfit/job/vampire/swat_lieutenant
+	outfit = /datum/outfit/job/vampire/swat_leader
 	role = "Командир SWAT"
 
 /datum/antagonist/ert/darkpack/swat/rifleman

@@ -3,7 +3,7 @@
 	faction = FACTION_CITY
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = "Лейтенант Полиции"
+	supervisors = "Лейтенантом"
 	config_tag = "POLICE_SERGEANT"
 	outfit = /datum/outfit/job/vampire/police_sergeant
 	job_flags = CITY_JOB_FLAGS
@@ -32,7 +32,7 @@
 	ears = /obj/item/radio/headset/darkpack/police
 	uniform = /obj/item/clothing/under/vampire/police
 	shoes = /obj/item/clothing/shoes/laceup
-	suit = /obj/item/clothing/suit/vampire/vest/police/sergeant
+	suit = /obj/item/clothing/suit/vampire/vest/police
 	belt = /obj/item/storage/belt/security/police
 	id = /obj/item/card/police/sergeant
 	l_pocket = /obj/item/smartphone/police_sergeant
