@@ -487,7 +487,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	discipline_levels = SANITIZE_LIST(save_data?["discipline_levels"]) || list()
 	// DARKPACK EDIT ADD END
 
-	validate_quirks()
+	validate_quirks(refund_merits = FALSE) // CORVAX EDIT CHANGE - A saved merit may be unpaid. ORIGINAL: validate_quirks()
 
 	if(isnewplayer(parent?.mob))
 		var/mob/dead/new_player/lobbyguy = parent?.mob

@@ -4,6 +4,8 @@ Module ID: CHARACTER_SHEET
 
 ### Description:
 
+Quirks removed while a sheet loads take back the points of flaws but do not refund merits: older saves can hold merits that were never paid for. Removals in the menu refund merits as before.
+
 Each new slot starts with its own scores. Loading a sheet keeps its saved balances, including extra points. Older sheets only recorded total freebie spending. Category refunds are inferred only if the costs match that total; the remaining points are not recalculated from scores.
 
 A freebie debt left by an automatically removed flaw is kept across reloads. Debt blocks entry. Kindred also need to stay within their discipline budget unless marked as diablerists. The ready button checks the active sheet. Every latejoin path is checked in `AttemptLateSpawn`. The final check uses the slot that actually spawns, since the sheet can change after readiness or during a wait. A rejected player stays in the lobby and the job is freed.

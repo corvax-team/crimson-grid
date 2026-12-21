@@ -499,7 +499,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		if(SSquirks.quirk_points[q] > 0)
 			.++
 
-/datum/preferences/proc/validate_quirks()
+/datum/preferences/proc/validate_quirks(refund_merits = TRUE) // CORVAX EDIT CHANGE - ORIGINAL: /datum/preferences/proc/validate_quirks()
 	// DARKPACK EDIT REMOVAL - MERITS_FLAWS
 	// var/datum/species/species_type = read_preference(/datum/preference/choiced/species)
 	var/list/quirks_removed
@@ -509,7 +509,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		var/datum/quirk/quirk_prototype = SSquirks.quirk_prototypes[quirk_path]
 		if(!quirk_prototype.is_prefs_appropriate(src)) // DARKPACK EDIT CHANGE - MERITS_FLAWS - Was is_species_appropriate(species_type)
 			all_quirks -= quirk_name
-			removed_cost += SSquirks.quirk_points[quirk_name] // CORVAX EDIT ADD - Flaws have a negative cost.
+			removed_cost += removed_quirk_cost(quirk_name, refund_merits) // CORVAX EDIT ADD - Flaws have a negative cost.
 			LAZYADD(quirks_removed, quirk_prototype.get_display_name()) // CORVAX EDIT CHANGE - ORIGINAL: LAZYADD(quirks_removed, quirk_name)
 	var/list/feedback
 	if(LAZYLEN(quirks_removed))
@@ -517,10 +517,13 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		LAZYADD(feedback, quirks_removed)
 	if(SSquirks.points_enabled && GetQuirkBalance() < 0)
 		LAZYADD(feedback, "Ваши черты сброшены.")
-		removed_cost += SSquirks.default_quirk_points - GetQuirkBalance() // CORVAX EDIT ADD - Remaining traits.
+		// CORVAX EDIT ADD START - Settle the traits that were still on the sheet.
+		for(var/quirk_name in all_quirks)
+			removed_cost += removed_quirk_cost(quirk_name, refund_merits)
+		// CORVAX EDIT ADD END
 		all_quirks = list()
 	// CORVAX EDIT ADD START - Automatic removals do not go through the menu's remove_quirk.
-	// Refund removed merits and take back the points from removed flaws.
+	// Take back the points from removed flaws. The menu also refunds removed merits.
 	// Do not rebuild the whole balance: a saved character may have extra points.
 	if(removed_cost)
 		var/datum/st_stat/freebie/budget = preference_storyteller_stats[STAT_FREEBIE_POINTS]

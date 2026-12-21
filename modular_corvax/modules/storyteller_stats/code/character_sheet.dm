@@ -91,8 +91,14 @@
 		return
 	clear_discipline_levels()
 
+/// Points to add to the balance when a quirk is removed automatically. Flaws have a negative price.
+/// Loading passes refund_merits = FALSE: an old save can hold a merit that was never paid for.
+/datum/preferences/proc/removed_quirk_cost(quirk_name, refund_merits)
+	var/price = SSquirks.quirk_points[quirk_name]
+	return refund_merits ? price : min(price, 0)
+
 /// The load filter drops duplicate and conflicting quirks, but the saved balance still counts them.
-/// Give back the price of dropped merits and take back the points of dropped flaws.
+/// Take back the points of dropped flaws. Dropped merits are not refunded.
 /datum/preferences/proc/settle_dropped_quirks(list/dropped)
 	var/list/known_quirks = SSquirks.get_quirks()
 	var/cost = 0
@@ -102,7 +108,7 @@
 		// A quirk deleted from the game has no price to settle.
 		if(!quirk_type)
 			continue
-		cost += SSquirks.quirk_points[quirk_name]
+		cost += removed_quirk_cost(quirk_name, FALSE)
 		var/datum/quirk/prototype = SSquirks.quirk_prototypes[quirk_type]
 		names |= prototype.get_display_name()
 	if(!length(names))
