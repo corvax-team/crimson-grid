@@ -212,10 +212,10 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 	for(var/datum/quirk/quirk as anything in quirks_to_add)
 		user.add_quirk(quirks[quirk]) //these are typepaths converted from string
 
+// CORVAX EDIT REMOVAL - Duplicate names are dropped. ORIGINAL: /// Expects all quirk names to be unique, but makes no other expectations.
 /// Takes a list of quirk names and returns a new list of quirks that would
 /// be valid.
 /// If no changes need to be made, will return the same list.
-/// CORVAX EDIT CHANGE - Keep only the first copy of each name, including in saved sheets.
 /datum/controller/subsystem/processing/quirks/proc/filter_invalid_quirks(list/quirks)
 	var/list/new_quirks = list()
 	var/list/positive_quirks = list()

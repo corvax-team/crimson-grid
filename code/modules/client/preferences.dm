@@ -237,7 +237,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 
 	return assets
 
-/// CORVAX EDIT ADD - Enforce the same slot rules as the OOC selector.
 /datum/preferences/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if (.)
@@ -500,7 +499,6 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		if(SSquirks.quirk_points[q] > 0)
 			.++
 
-/// CORVAX EDIT ADD - Reconcile the freebie balance when traits no longer fit the sheet.
 /datum/preferences/proc/validate_quirks()
 	// DARKPACK EDIT REMOVAL - MERITS_FLAWS
 	// var/datum/species/species_type = read_preference(/datum/preference/choiced/species)

@@ -3,7 +3,6 @@
 		if(job_preferences[job] == JP_HIGH)
 			return job
 
-/// CORVAX EDIT ADD - Refresh the open character sheet after an external slot change.
 GAME_VERB_DESC(/client, change_character_slot, "Сменить слот персонажа", "Меняет активный слот персонажа. То же самое, что выбрать нужный слот в меню настройки персонажа.", "OOC")
 	var/list/characters = prefs.create_character_profiles()
 	var/list/options = list()

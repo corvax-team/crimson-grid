@@ -381,7 +381,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	savefile.save()
 	return TRUE
 
-/// CORVAX EDIT ADD - Keep saved balances even when a score was granted outside the editor.
 /datum/preferences/proc/load_character(slot = default_slot)
 	SHOULD_NOT_SLEEP(TRUE)
 	slot = sanitize_integer(slot, 1, max_save_slots, initial(default_slot))
@@ -473,7 +472,14 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		if(priority != JP_LOW && priority != JP_MEDIUM && priority != JP_HIGH)
 			job_preferences -= job
 
-	all_quirks = SSquirks.filter_invalid_quirks(SANITIZE_LIST(all_quirks))
+	// CORVAX EDIT CHANGE START - CHARACTER_SHEET. ORIGINAL: all_quirks = SSquirks.filter_invalid_quirks(SANITIZE_LIST(all_quirks))
+	var/list/saved_quirks = all_quirks
+	all_quirks = SSquirks.filter_invalid_quirks(saved_quirks)
+	// The filter returns the original list when nothing was dropped.
+	if(saved_quirks != all_quirks)
+		// Subtract one copy per kept name so duplicate entries still count.
+		settle_dropped_quirks(saved_quirks - all_quirks)
+	// CORVAX EDIT CHANGE END
 
 	// DARKPACK EDIT ADD START - MERITS_FLAWS
 	// Discipline-gated quirks are validated below, so the new slot's disciplines must be loaded first.

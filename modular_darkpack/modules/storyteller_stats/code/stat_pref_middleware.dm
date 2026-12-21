@@ -26,7 +26,6 @@
 		data["stats"]["[stat.type]"] = stat_data
 	return data
 
-/// CORVAX EDIT ADD - Spend category points first and record which category used freebies.
 /datum/preference_middleware/stats/proc/increase_stat(list/params, mob/user)
 	SHOULD_NOT_SLEEP(TRUE)
 
@@ -64,7 +63,6 @@
 	user.log_message("increased stat '[stat_path.name]' from [old_value] to [new_value] on [real_name]", LOG_STATS)
 	return TRUE
 
-/// CORVAX EDIT ADD - Refund a freebie only if the same category spent it.
 /datum/preference_middleware/stats/proc/decrease_stat(list/params, mob/user)
 	SHOULD_NOT_SLEEP(TRUE)
 
@@ -103,7 +101,6 @@
 	user.log_message("decreased stat '[stat_path.name]' from [old_value] to [new_value] on '[real_name]'", LOG_STATS)
 	return TRUE
 
-/// CORVAX EDIT ADD - Reset stats without losing the cost of the selected traits.
 /datum/preference_middleware/stats/proc/reset_stats(list/params, mob/user)
 	SHOULD_NOT_SLEEP(TRUE)
 
@@ -118,7 +115,7 @@
 	preferences.preference_storyteller_stats = create_new_stat_prefs()
 	// A manual reset creates a fresh pool. Keep the cost of the traits still on the sheet.
 	var/datum/st_stat/freebie/budget = preferences.preference_storyteller_stats[STAT_FREEBIE_POINTS]
-	budget.increase_points(preferences.GetQuirkBalance() - SSquirks.default_quirk_points)
+	budget?.increase_points(preferences.GetQuirkBalance() - SSquirks.default_quirk_points)
 	// CORVAX EDIT CHANGE END
 
 	return TRUE

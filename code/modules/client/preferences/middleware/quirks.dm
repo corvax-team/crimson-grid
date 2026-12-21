@@ -152,7 +152,8 @@
 	if(SSquirks.filter_invalid_quirks(new_quirks) != new_quirks)
 		return TRUE
 	var/datum/st_stat/freebie/budget = preferences.preference_storyteller_stats[STAT_FREEBIE_POINTS]
-	if(cost > 0 && !budget.can_decrease_points(cost))
+	// A save older than the freebie pool has nothing to pay from until the stats are reset.
+	if(!budget || (cost > 0 && !budget.can_decrease_points(cost)))
 		return TRUE
 	budget.increase_points(-cost)
 	preferences.all_quirks = new_quirks

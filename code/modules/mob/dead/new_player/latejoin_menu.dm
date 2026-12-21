@@ -168,12 +168,7 @@ GLOBAL_DATUM_INIT(latejoin_menu, /datum/latejoin_menu, new)
 					tgui_alert(owner, "Сервер переполнен!", "О нет!")
 					return TRUE
 
-			// DARKPACK EDIT ADD START - (prevents players from joining with negative freebie points)
-			// CORVAX EDIT CHANGE START - Shared with the roundstart ready button.
-			if(!owner.check_freebie_debt())
-				return TRUE
-			// CORVAX EDIT CHANGE END
-			// DARKPACK EDIT ADD END
+			// CORVAX EDIT REMOVAL - AttemptLateSpawn checks the debt for both job menus.
 			// SAFETY: AttemptLateSpawn has it's own sanity checks. This is perfectly safe.
 			owner.AttemptLateSpawn(params["job"])
 		if("viewpoll")
