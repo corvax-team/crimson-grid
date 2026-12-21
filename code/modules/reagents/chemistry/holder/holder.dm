@@ -532,7 +532,8 @@
 		log_target.add_hiddenprint(transferred_by) //log prints so admins can figure out who touched it last.
 
 		//logging reagents
-		log_combat(transferred_by, log_target, "transferred reagents to", my_atom, "which had [english_list(transfer_log)]")
+		if(ismob(log_target)) // CORVAX EDIT ADD - transfers into objects and decals are noise
+			log_combat(transferred_by, log_target, "transferred reagents to", my_atom, "which had [english_list(transfer_log)]") // CORVAX EDIT CHANGE - indent only
 
 	if(!no_react)
 		target_holder.handle_reactions()

@@ -31,6 +31,7 @@
 		if(werewolf_splat)
 			guy.emote("howl")
 			werewolf_splat.adjust_gnosis(1)
+			log_combat(owner, guy, "affected with the gift [name]") // CORVAX EDIT ADD
 //	awo1
 
 

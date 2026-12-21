@@ -111,6 +111,7 @@
 	var/headlight_on = FALSE
 
 	var/mob/living/driver
+	var/datum/weakref/last_driver // CORVAX EDIT ADD - blamed in the logs when the car hits someone with nobody at the wheel
 	var/list/passengers = list()
 	var/max_passengers = 3
 
@@ -600,6 +601,7 @@
 	if(driver)
 		return
 	driver = user
+	last_driver = WEAKREF(user) // CORVAX EDIT ADD
 	user.log_message("took the driver seat of [src]", LOG_GAME) // CORVAX EDIT ADD
 	for(var/car_action in subtypesof(/datum/action/darkpack_car))
 		var/datum/action/darkpack_car/new_action = new car_action()
@@ -758,6 +760,11 @@
 		hit_mob.apply_damage(hit_dam, BRUTE, BODY_ZONE_CHEST)
 		if(driver)
 			log_combat(driver, hit_mob, "hit with", src)
+		// CORVAX EDIT ADD START
+		else
+			var/mob/living/previous_driver = last_driver?.resolve()
+			log_combat(previous_driver || src, hit_mob, "hit with a driverless car", src, "last driven by [previous_driver ? key_name(previous_driver) : "nobody"]")
+		// CORVAX EDIT ADD END
 	var/dam = impact_damage
 	if(driver)
 		var/driver_skill = clamp(1+get_driver_skill()/2, 1, 3.5)	// CORVAX EDIT

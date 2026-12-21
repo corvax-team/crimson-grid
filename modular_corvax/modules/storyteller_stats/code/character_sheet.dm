@@ -166,3 +166,77 @@
 /// The original category allowance is separate from the saved unspent points.
 /datum/st_stat/proc/starting_points()
 	return initial(points)
+
+/// Admins compare the sheet a character joined with against later rolls.
+/// Roundstart bodies are fully set up before the key moves in, latejoin ones get quirks after it.
+/mob/dead/new_player/transfer_character()
+	. = ..()
+	var/mob/living/body = .
+	if(!istype(body))
+		return
+	if(ishuman(body) && body.mind?.late_joiner)
+		body.RegisterSignal(body, COMSIG_HUMAN_CHARACTER_SETUP_FINISHED, TYPE_PROC_REF(/mob/living, on_joined_setup_finished))
+		return
+	body.log_joined_sheet()
+
+/mob/living/proc/on_joined_setup_finished(datum/source)
+	SIGNAL_HANDLER
+	UnregisterSignal(src, COMSIG_HUMAN_CHARACTER_SETUP_FINISHED)
+	log_joined_sheet()
+
+/mob/living/proc/log_joined_sheet()
+	var/list/parts = list()
+	var/datum/st_stat/budget = LAZYACCESS(storyteller_stats, STAT_FREEBIE_POINTS)
+	if(budget)
+		parts += "free points [budget.get_points()]"
+	parts += get_sheet_score_text()
+
+	var/list/splat_names = list()
+	for(var/datum/splat/splat as anything in splats)
+		splat_names += splat.name
+	if(length(splat_names))
+		parts += "splats: [splat_names.Join(", ")]"
+
+	var/datum/splat/vampire/kindred/kindred = get_kindred_splat(src)
+	if(kindred)
+		var/mob/living/carbon/carbon_self = src
+		var/age_text = istype(carbon_self) ? ", age [carbon_self.chronological_age]" : ""
+		parts += "clan [kindred.clan?.name || "none"], generation [kindred.generation][age_text]"
+
+	var/datum/splat/vampire/vampire = get_splat_with_discipline(src)
+	if(vampire)
+		var/list/discipline_text = list()
+		for(var/datum/discipline/discipline as anything in vampire.get_active_disciplines())
+			discipline_text += "[discipline.name] [discipline.level]"
+		parts += "disciplines: [length(discipline_text) ? discipline_text.Join(", ") : "none"]"
+
+	var/list/merits = list()
+	var/list/flaws = list()
+	for(var/datum/quirk/quirk as anything in quirks)
+		if(quirk.value < 0)
+			flaws += quirk.name
+		else
+			merits += quirk.name
+	parts += "merits: [length(merits) ? merits.Join(", ") : "none"]"
+	parts += "flaws: [length(flaws) ? flaws.Join(", ") : "none"]"
+
+	log_message("joined with sheet: [parts.Join("; ")]", LOG_STATS)
+
+/// Non-zero dots grouped by category, with the category total first.
+/mob/living/proc/get_sheet_score_text()
+	var/list/dots_by_category = list()
+	var/list/totals = list()
+	for(var/stat_path in storyteller_stats)
+		var/datum/st_stat/stat = storyteller_stats[stat_path]
+		if(stat.type == stat.abstract_type)
+			continue
+		var/score = stat.get_pure_score()
+		if(!score)
+			continue
+		LAZYADD(dots_by_category[stat.category], "[stat.name] [score]")
+		totals[stat.category] += score
+	var/list/category_text = list()
+	for(var/category in dots_by_category)
+		var/list/dots = dots_by_category[category]
+		category_text += "[category] [totals[category]] ([dots.Join(", ")])"
+	return category_text
