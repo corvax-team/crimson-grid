@@ -340,6 +340,7 @@
 		user.visible_message(span_warning("[capitalize(user.declent_ru(NOMINATIVE))] вытаскивает [occupent.declent_ru(ACCUSATIVE)] из [declent_ru(GENITIVE)]."), \
 			span_warning("Вы вытаскиваете [occupent.declent_ru(ACCUSATIVE)] из [declent_ru(GENITIVE)]."))
 		empty_occupant(occupent)
+		log_combat(user, occupent, "pulled out of", src) // CORVAX EDIT ADD
 		return CLICK_ACTION_SUCCESS
 	else
 		to_chat(user, span_warning("Вытащить [occupent.declent_ru(ACCUSATIVE)] из [declent_ru(GENITIVE)] не удалось."))
@@ -395,7 +396,7 @@
 		return
 	for(var/mob/living/carbon/human/npc/police/P in oviewers(DEFAULT_SIGHT_DISTANCE, src))
 		P.Aggro(user)
-	log_game("[user] tried lockpicking [src]")
+	user.log_message("tried lockpicking [src]", LOG_GAME) // CORVAX EDIT CHANGE
 	var/total_lockpicking = user.st_get_stat(STAT_LARCENY)
 	if(CONFIG_GET(flag/punishing_zero_dots) && total_lockpicking < 1)
 		to_chat(user, span_warning("И как это вообще делается...?"))
@@ -409,6 +410,7 @@
 				to_chat(user, span_notice("Вам удаётся вскрыть замок [declent_ru(GENITIVE)]."))
 				playsound(src, 'modular_darkpack/modules/cars/sounds/open.ogg', 50, TRUE)
 				locked = FALSE
+				user.log_message("lockpicked [src]", LOG_GAME) // CORVAX EDIT ADD
 				if(initial(access) == "none") //Stealing a car with no keys assigned to it is basically robbing a random person and not an organization
 					if(ishuman(user))
 						var/mob/living/carbon/human/H = user
@@ -534,6 +536,7 @@
 	if(broken)
 		if(!exploded && prob(50))
 			exploded = TRUE
+			log_game("[src] exploded[driver ? " with driver [key_name(driver)]" : ""] [loc_name(src)]") // CORVAX EDIT ADD
 			empty_car()
 			explosion(loc,0,1,3,4)
 
@@ -583,8 +586,12 @@
 		span_notice("Вы забираетесь в [declent_ru(ACCUSATIVE)]..."))
 	if(do_after(user, 1 SECONDS, dropped, interaction_key = DOAFTER_SOURCE_CAR))
 		if(pick == "Место водителя" && driver_enter(dropped))
+			if(user != dropped) // CORVAX EDIT ADD
+				log_combat(user, dropped, "put into", src) // CORVAX EDIT ADD
 			return
 		else if(pick == "Пассажирское место" && passenger_enter(dropped))
+			if(user != dropped) // CORVAX EDIT ADD
+				log_combat(user, dropped, "put into", src) // CORVAX EDIT ADD
 			return
 	to_chat(dropped, span_warning("Сесть в [declent_ru(ACCUSATIVE)] не получилось."))
 	return
@@ -593,6 +600,7 @@
 	if(driver)
 		return
 	driver = user
+	user.log_message("took the driver seat of [src]", LOG_GAME) // CORVAX EDIT ADD
 	for(var/car_action in subtypesof(/datum/action/darkpack_car))
 		var/datum/action/darkpack_car/new_action = new car_action()
 		new_action.Grant(user)

@@ -10,7 +10,7 @@
 	set_jitter_if_lower(1 SCENES)
 
 	message_admins("[ADMIN_LOOKUPFLW(src)] has entered frenzy[target ? " targeting [ADMIN_LOOKUPFLW(target)]": ""]. ([source])")
-	log_combat(src, (src || target), "has frenzied on because of \"[source]\" on")
+	log_combat(src, (target || src), "has frenzied on because of \"[source]\" on") // CORVAX EDIT CHANGE
 
 	if(fleeing)
 		to_chat(src, span_danger("БЕГИ."))
