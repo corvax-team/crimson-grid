@@ -392,7 +392,7 @@
 			to_chat(user, span_notice("Отперто."))
 		proc_unlock("key")
 		locked = FALSE
-	user?.log_message("[locked ? "locked" : "unlocked"] [src][lock_id ? " with a access of [lock_id]" : ""]", LOG_GAME) // CORVAX EDIT ADD
+	user?.log_message("[locked ? "locked" : "unlocked"] [src][lock_id ? " (lock [lock_id])" : ""]", LOG_GAME) // CORVAX EDIT ADD
 	return TRUE
 
 /obj/structure/vampdoor/proc/reset_transform()

@@ -17,7 +17,6 @@
 		return
 	// CORVAX EDIT END
 	make_ghoul(owner)
-	log_message("was ghouled by [key_name(owner)].", LOG_GAME) // CORVAX EDIT ADD
 	SEND_SIGNAL(src, COMSIG_ALL_MASQUERADE_REINFORCE)
 	if(!mind)
 		return

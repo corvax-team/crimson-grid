@@ -15,7 +15,7 @@
 /obj/item/molotov/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
 	if(active) // CORVAX EDIT ADD
-		log_bomber(throwingdatum?.get_thrower(), "threw a lit", src, "which burst on impact") // CORVAX EDIT ADD
+		log_bomber(throwingdatum?.get_thrower(), "threw a lit", src, "which burst on impact", message_admins = FALSE) // CORVAX EDIT ADD
 	explode()
 
 /obj/item/molotov/attackby(obj/item/I, mob/user, params)

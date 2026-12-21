@@ -85,6 +85,7 @@
 					if(HAS_TRAIT_FROM(sacrificed_human, TRAIT_AURA_OF_INFERNO, DAIMONION_TRAIT))
 						to_chat(sacrificed_human, span_userdanger("ВАШУ ДУШУ УТАСКИВАЮТ В ПРЕИСПОДНЮЮ!"))
 						log_combat(user, sacrificed_human, "sacrificed for the second time on the baali rune (dusted, sent to lobby)", addition = "favor +[gained_favor]") // CORVAX EDIT ADD
+						log_admin("[key_name(sacrificed_human)] has been sacrificed the second time on baali rune by [key_name(user)] and sent to the lobby.") // CORVAX EDIT ADD
 						sacrificed_human.dust(drop_items = TRUE)
 						var/mob/dead/new_player/player = new()
 						player.ckey = sacrificed_human.ckey
@@ -92,6 +93,7 @@
 						continue
 					to_chat(sacrificed_human, span_userdanger("ЧТО-ТО РВЁТ ВАШУ ДУШУ НА ЧАСТИ! КАКАЯ БОЛЬ!"))
 					log_combat(user, sacrificed_human, "sacrificed for the first time on the baali rune (sent to spawn)", addition = "favor +[gained_favor]") // CORVAX EDIT CHANGE - logged before the move
+					log_admin("[key_name(sacrificed_human)] has been sacrificed the first time on baali rune by [key_name(user)].") // CORVAX EDIT CHANGE - moved before the move
 					sacrificed_human.forceMove(spawn_point)
 					ADD_TRAIT(sacrificed_human, TRAIT_AURA_OF_INFERNO, DAIMONION_TRAIT)
 					ADD_TRAIT(sacrificed_human, TRAIT_BEACON_OF_THE_UNHOLY, DAIMONION_TRAIT)

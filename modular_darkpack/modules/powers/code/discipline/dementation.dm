@@ -987,9 +987,9 @@ Methuselah.”
 
 /datum/discipline_power/dementation/eyes_of_chaos/pre_activation_checks(mob/living/carbon/human/target)
 	var/mypower = SSroll.storyteller_roll_datum(owner, target, difficulty = 7, applic_stats = list(STAT_PERCEPTION, STAT_OCCULT), numerical = FALSE)
-	log_combat(owner, target, "rolled Dementation 'Eyes of Chaos' on", addition = "(difficulty 7, [mypower == ROLL_SUCCESS ? "success" : "failed, resisted"])") // CORVAX EDIT ADD
 	if (target == owner)
 		return TRUE
+	log_combat(owner, target, "rolled Dementation 'Eyes of Chaos' on", addition = "(difficulty 7, [mypower == ROLL_SUCCESS ? "success" : "failed, resisted"])") // CORVAX EDIT ADD
 	if (HAS_TRAIT_FROM(target, TRAIT_CHAOS_EYE_COOLDOWN, WEAKREF(owner)))
 		to_chat(owner, span_warning("Разум [target.declent_ru(GENITIVE)] всё ещё закрыт от вас!"))
 		return FALSE
