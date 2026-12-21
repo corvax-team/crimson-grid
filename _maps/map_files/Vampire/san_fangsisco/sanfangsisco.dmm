@@ -9622,7 +9622,7 @@
 /area/vtm/interior/giovanni)
 "bqE" = (
 /obj/structure/table/wood,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /obj/machinery/sprinkler/area_managed,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry)
@@ -10523,7 +10523,7 @@
 	pixel_y = 8
 	},
 /obj/item/pen,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
@@ -17645,7 +17645,7 @@
 /area/vtm/interior/bianchiBank)
 "cSb" = (
 /obj/structure/table/wood,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /turf/open/floor/city/church,
 /area/vtm/interior/church/haven)
 "cSd" = (
@@ -46783,7 +46783,7 @@
 "iIY" = (
 /obj/structure/table/wood,
 /obj/item/card/hunter,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/staff)
 "iJc" = (
@@ -49481,7 +49481,7 @@
 /area/vtm/interior/chantry)
 "jkA" = (
 /obj/structure/table/wood/fancy/black,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /turf/open/floor/city/saint,
 /area/vtm/interior/church)
 "jkD" = (
@@ -53653,7 +53653,7 @@
 "kbW" = (
 /obj/structure/table/wood,
 /obj/item/card/hunter,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /obj/structure/coclock,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/staff)
@@ -56721,7 +56721,7 @@
 /area/vtm/interior/house/sanfran/fh_10)
 "kJd" = (
 /obj/structure/table/wood/fancy/black,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/haven)
 "kJr" = (
@@ -75227,7 +75227,7 @@
 /area/vtm/interior/giovanni)
 "oqL" = (
 /obj/structure/table/wood,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
 /turf/open/floor/city/church,
 /area/vtm/interior/church/staff)
 "oqQ" = (
@@ -107353,7 +107353,7 @@
 /area/vtm/interior/strip)
 "uJM" = (
 /obj/structure/chair/sofa/city_bench/wood/left,
-/obj/item/book/bible{
+/obj/item/vampirebook/bible{
 	pixel_x = -11;
 	pixel_y = -10
 	},
@@ -121905,9 +121905,9 @@
 /area/vtm/interior/house/sanfran/gh_12)
 "xyl" = (
 /obj/structure/table/wood,
-/obj/item/book/bible,
-/obj/item/book/bible,
-/obj/item/book/bible,
+/obj/item/vampirebook/bible,
+/obj/item/vampirebook/bible,
+/obj/item/vampirebook/bible,
 /turf/open/floor/city/church,
 /area/vtm/interior/church/staff)
 "xym" = (
