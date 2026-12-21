@@ -10,10 +10,10 @@
 
 /datum/ert/darkpack/swat
 	leader_role = /datum/antagonist/ert/darkpack/swat/leader
-	roles = list(/datum/antagonist/ert/darkpack/swat/medic, /datum/antagonist/ert/darkpack/swat/rifleman, /datum/antagonist/ert/darkpack/swat/negotiations)
+	roles = list(/datum/antagonist/ert/darkpack/swat/rifleman)
 	rename_team = "Отряд SWAT"
-	mission = "Оцените обстановку и окажите содействие полицейскому департаменту. Добейтесь восстановления закона и порядка в городе."
-	polldesc = "городской отряд SWAT"
+	mission = "Перехватите командование над инцидентами повышенного риска и организуйте штурм. Золото в мире, железо в войне."
+	polldesc = "Отряд SWAT"
 
 /datum/ert/darkpack/national_guard
 	leader_role = /datum/antagonist/ert/darkpack/national_guard/leader

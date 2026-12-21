@@ -22,19 +22,6 @@
 		STAT_MEDICINE = 5,
 	)
 
-/datum/antagonist/ert/darkpack/swat/medic
-	name = "Полевой медик SWAT"
-	outfit = /datum/outfit/job/vampire/swat_medic
-	role = "Полевой медик SWAT"
-	bonus_skills = list(
-		STAT_FIREARMS = 4,
-		STAT_BRAWL = 4,
-		STAT_DEXTERITY = 4,
-		STAT_STRENGTH = 4,
-		STAT_ATHLETICS = 4,
-		STAT_MEDICINE = 5,
-	)
-
 /obj/item/radio/headset/darkpack/police/autolink/Initialize(mapload)
 	. = ..()
 	set_frequency(FREQ_POLICE)

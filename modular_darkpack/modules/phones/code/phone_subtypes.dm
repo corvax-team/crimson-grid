@@ -321,7 +321,7 @@
 
 /obj/item/smartphone/police_lieutenant
 	contact_networks_pre_init = list(
-		alist(NETWORK_ID = POLICE_NETWORK, OUR_ROLE = "Капитан SFPD", USE_JOB_TITLE = FALSE)
+		alist(NETWORK_ID = POLICE_NETWORK, OUR_ROLE = "Лейтенант SFPD", USE_JOB_TITLE = FALSE)
 		)
 
 /obj/item/smartphone/dispatch

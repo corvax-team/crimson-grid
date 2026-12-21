@@ -4488,9 +4488,6 @@
 /obj/effect/turf_decal/siding/brown{
 	color = "#50331a"
 	},
-/obj/item/clothing/head/costume/spacepolice{
-	name = "Police Lieutenant's cap"
-	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/police/upstairs)
 "ato" = (
@@ -5192,9 +5189,6 @@
 	},
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/jazzclub)
-"azl" = (
-/turf/open/floor/city/plating_mono,
-/area/vtm/interior/endron_facility/restricted)
 "azm" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -15678,9 +15672,10 @@
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/museum)
 "cxT" = (
-/obj/effect/decal/wallpaper/stone,
-/turf/closed/wall/vampwall/brick_old,
-/area/vtm/interior/hotel)
+/obj/machinery/light/directional/north,
+/obj/structure/chair/sofa/city_bench/metal/middle/yellow,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/police)
 "cxU" = (
 /obj/structure/vampdoor/simple{
 	dir = 4;
@@ -15798,9 +15793,27 @@
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/ammo_box/darkpack/c556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "cyK" = (
@@ -22398,8 +22411,8 @@
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/pacificheights/community)
 "dNw" = (
-/obj/structure/bed/maint,
 /obj/effect/decal/cleanable/cobweb,
+/mob/living/basic/mouse/brown/tom,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "dNz" = (
@@ -32580,10 +32593,6 @@
 /area/vtm/interior/banu/haven)
 "fOE" = (
 /obj/structure/table/reinforced,
-/obj/item/stack/sheet/mineral/sandbags,
-/obj/item/stack/sheet/mineral/sandbags,
-/obj/item/stack/sheet/mineral/sandbags,
-/obj/item/stack/sheet/mineral/sandbags,
 /obj/item/battering_ram,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
@@ -37270,11 +37279,6 @@
 /obj/item/smartphone/payphone,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
-"gON" = (
-/obj/machinery/light/directional/north,
-/obj/machinery/sprinkler/area_managed,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
 "gOP" = (
 /obj/effect/landmark/npcactivity,
 /obj/effect/landmark/npcbeacon/directed{
@@ -39976,22 +39980,14 @@
 /area/vtm/interior/banu)
 "hry" = (
 /obj/structure/closet,
-/obj/item/clothing/suit/vampire/eod{
-	desc = "SFPD Breacher equipment. Provides best protection against nearly everything.";
-	name = "SFPD EOD suit"
-	},
-/obj/item/clothing/suit/vampire/eod{
-	desc = "SFPD Breacher equipment. Provides best protection against nearly everything.";
-	name = "SFPD EOD suit"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "hrA" = (
@@ -42298,8 +42294,8 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/anarch)
 "hOl" = (
-/obj/structure/sign/flag/california{
-	pixel_y = 28
+/obj/structure/sign/flag/usa{
+	pixel_y = 32
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
@@ -42532,9 +42528,6 @@
 /obj/structure/roofstuff/vent_end,
 /turf/open/floor/plating/roofwalk,
 /area/vtm/outside/financialdistrict)
-"hQr" = (
-/turf/closed/wall/vampwall/rock,
-/area/vtm)
 "hQs" = (
 /obj/machinery/light/small/pink/directional/south,
 /turf/open/floor/plating/granite/black,
@@ -51278,12 +51271,6 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
-"jBA" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 5
-	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
 "jBB" = (
 /obj/structure/cable/layer1,
 /turf/open/floor/carpet/darkpack/old,
@@ -51940,13 +51927,6 @@
 /obj/structure/chair/wood/darkpack/red,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/us_6)
-"jJm" = (
-/obj/structure/vampipe{
-	icon_state = "piping32"
-	},
-/obj/machinery/light/small/directional/west,
-/turf/open/floor/plating/canal,
-/area/vtm/interior/sewer)
 "jJn" = (
 /obj/effect/mapping_helpers/networked/network_id/bianchi,
 /obj/machinery/camera/directional/north,
@@ -52663,11 +52643,7 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/setite/basement)
 "jQW" = (
-/obj/structure/bed/maint,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
-	},
-/obj/item/assembly/mousetrap/armed,
+/obj/structure/chair/sofa/city_bench/metal/right/yellow,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "jQY" = (
@@ -54879,6 +54855,8 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
+/obj/item/ammo_box/darkpack/c9mm,
+/obj/item/ammo_box/darkpack/c9mm,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "kpC" = (
@@ -58168,7 +58146,14 @@
 /turf/open/floor/plating/grate,
 /area/vtm/interior/endron_facility/plant)
 "kYe" = (
-/turf/open/water/vamp_sewer,
+/obj/effect/mapping_helpers/door/access/police,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/bash_difficulty/ten,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/structure/vampdoor/prison{
+	lockpick_difficulty = 11
+	},
+/turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "kYf" = (
 /obj/effect/turf_decal/bordur/corner{
@@ -62936,19 +62921,6 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/chinatown)
-"lUO" = (
-/obj/structure/vampdoor/prison{
-	lockpick_difficulty = 11
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/door/access/police,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/bash_difficulty/ten,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
 "lUR" = (
 /obj/structure/chair/comfy/darkpack/dark,
 /turf/open/floor/wood/smooth/old,
@@ -64171,13 +64143,6 @@
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
 /turf/open/floor/iron/small,
 /area/vtm/interior/endron_facility/restricted)
-"mgo" = (
-/obj/structure/mirror{
-	pixel_x = 0;
-	pixel_y = 29
-	},
-/turf/open/floor/city/toilet,
-/area/vtm/interior/endron_facility/restricted)
 "mgr" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -64919,23 +64884,13 @@
 /obj/structure/closet/crate{
 	name = "riot control crate"
 	},
-/obj/item/storage/box/flashbangs,
-/obj/item/storage/box/flashbangs,
-/obj/item/storage/box/teargas,
-/obj/item/storage/box/teargas,
-/obj/item/shield/riot,
-/obj/item/shield/riot,
 /obj/item/melee/baton/vamp,
 /obj/item/melee/baton/vamp,
-/obj/item/shield/riot,
 /obj/item/melee/baton/vamp,
 /obj/item/reagent_containers/spray/pepper,
 /obj/item/reagent_containers/spray/pepper,
 /obj/item/megaphone,
 /obj/item/reagent_containers/spray/pepper,
-/obj/item/gun/energy/taser/darkpack,
-/obj/item/gun/energy/taser/darkpack,
-/obj/item/gun/energy/taser/darkpack,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
@@ -69804,13 +69759,6 @@
 	},
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/setite)
-"nnp" = (
-/obj/structure/vampipe{
-	icon_state = "piping32"
-	},
-/obj/structure/lattice/grate,
-/turf/open/water/vamp_sewer/border,
-/area/vtm/interior/sewer)
 "nnv" = (
 /obj/effect/turf_decal/darkpack/grass{
 	dir = 1
@@ -74012,14 +73960,18 @@
 /obj/item/ammo_box/darkpack/c12g/incap,
 /obj/item/ammo_box/darkpack/c12g/incap,
 /obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
 /obj/item/ammo_box/darkpack/c12g/rubber,
 /obj/item/ammo_box/darkpack/c12g/rubber,
 /obj/item/ammo_box/darkpack/c12g/rubber,
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
+/obj/item/ammo_box/darkpack/c12g/rubber,
+/obj/item/ammo_box/darkpack/c12g/rubber,
+/obj/item/ammo_box/darkpack/c12g/rubber,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "oeV" = (
@@ -76447,13 +76399,6 @@
 /obj/effect/mapping_helpers/door/access/clerk,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/millennium_tower/f2)
-"oCM" = (
-/obj/structure/toilet{
-	dir = 8
-	},
-/obj/effect/turf_decal/weather/dirt,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
 "oCS" = (
 /obj/structure/hedge{
 	pixel_y = 6
@@ -79773,10 +79718,6 @@
 /obj/effect/landmark/npcability,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
-"ppb" = (
-/obj/effect/decal/wallpaper/light,
-/turf/closed/wall/vampwall/city,
-/area/vtm/interior/house/sanfran/us_3)
 "ppg" = (
 /obj/structure/table/wood/fancy/royalblack,
 /obj/item/folder/yellow,
@@ -80575,10 +80516,6 @@
 	},
 /turf/open/floor/iron/stairs,
 /area/vtm/interior/police)
-"pxA" = (
-/obj/item/kirbyplants/random,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/hotel)
 "pxB" = (
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/wood/smooth/old,
@@ -81058,12 +80995,14 @@
 /turf/open/floor/iron/small,
 /area/vtm/interior/endron_facility/restricted)
 "pBV" = (
-/obj/item/food/badrecipe{
-	pixel_x = -14;
-	pixel_y = -6
+/obj/effect/turf_decal/bordur{
+	dir = 8
 	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
+/obj/structure/sign/flag/california{
+	pixel_y = 28
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "pBX" = (
 /obj/structure/railing{
 	dir = 4
@@ -89293,8 +89232,8 @@
 /turf/open/misc/grass,
 /area/vtm/outside/pacificheights/forest)
 "rhX" = (
-/obj/structure/bed/maint,
-/mob/living/carbon/human/npc/hobo,
+/obj/machinery/light/directional/north,
+/obj/structure/chair/sofa/city_bench/metal/left/yellow,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "rid" = (
@@ -94285,8 +94224,14 @@
 /turf/open/floor/carpet/darkpack/hotel,
 /area/vtm/interior/hotel)
 "sdl" = (
-/turf/open/floor/city/plating_mono,
-/area/vtm/interior/endron_facility/restricted)
+/obj/effect/turf_decal/bordur{
+	dir = 4
+	},
+/obj/structure/sign/flag/usa{
+	pixel_y = 32
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "sdm" = (
 /obj/structure/closet/crate/bin,
 /turf/open/floor/plating/concrete,
@@ -97416,10 +97361,8 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_6)
 "sJl" = (
-/obj/structure/toilet{
-	dir = 8
-	},
 /obj/item/trash/vampirebar,
+/obj/structure/chair/sofa/city_bench/metal/middle/yellow,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "sJm" = (
@@ -99856,17 +99799,13 @@
 /area/vtm/interior/bianchiBank)
 "tjE" = (
 /obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/sniper,
-/obj/item/ammo_box/darkpack/c50,
-/obj/item/ammo_box/darkpack/c50,
-/obj/item/binoculars,
-/obj/item/gun/ballistic/automatic/darkpack/autosniper,
-/obj/item/ammo_box/darkpack/c762x51mm,
-/obj/item/ammo_box/darkpack/c762x51mm,
-/obj/item/ammo_box/magazine/vamp762x51PSG1,
-/obj/item/ammo_box/magazine/vamp762x51PSG1,
-/obj/item/ammo_box/magazine/vamp762x51PSG1,
 /obj/effect/turf_decal/siding/grey/inner_corner,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "tjJ" = (
@@ -103895,20 +103834,40 @@
 /area/vtm/interior/cog/caern)
 "tZu" = (
 /obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/mp7,
-/obj/item/gun/ballistic/automatic/darkpack/mp7,
-/obj/item/gun/ballistic/automatic/darkpack/mp7,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
+	},
+/obj/item/clothing/head/vampire/eod{
+	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
+	name = "SFPD EOD helmet"
 	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -108586,13 +108545,6 @@
 /obj/structure/dumpster,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
-"uWL" = (
-/obj/structure/toilet{
-	dir = 8
-	},
-/mob/living/basic/mouse/brown/tom,
-/turf/open/water/vamp_sewer,
-/area/vtm/interior/police)
 "uWN" = (
 /obj/effect/decal/cleanable/cardboard,
 /obj/structure/sign/flag/usa{
@@ -115011,18 +114963,42 @@
 /area/vtm/outside/fishermanswharf)
 "whB" = (
 /obj/structure/closet,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
-/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
-/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "whD" = (
@@ -141320,7 +141296,7 @@ ylR
 dVr
 tlY
 rUn
-nnp
+nwm
 jRf
 cwN
 dVr
@@ -155264,7 +155240,7 @@ dvN
 wTq
 tIh
 wTq
-hQr
+dvN
 dvN
 dvN
 dvN
@@ -164134,7 +164110,7 @@ rUn
 rUn
 rUn
 rUn
-nnp
+nwm
 rUn
 rdh
 iZV
@@ -164219,7 +164195,7 @@ rUn
 rUn
 rUn
 rUn
-nnp
+nwm
 rUn
 rUn
 rUn
@@ -164257,7 +164233,7 @@ ylR
 kEr
 nVD
 mFH
-jJm
+aaa
 kEr
 plS
 plS
@@ -232215,7 +232191,7 @@ kkr
 khc
 oqu
 pap
-ppb
+bhW
 qPK
 hjZ
 fWu
@@ -239179,7 +239155,7 @@ siX
 bJU
 pBs
 qTP
-fKQ
+sdl
 qjR
 rwQ
 mwS
@@ -240207,7 +240183,7 @@ siX
 bJU
 pBs
 bXU
-xFV
+pBV
 xFV
 cxc
 mwS
@@ -240252,13 +240228,13 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 hqy
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 hqy
 eFA
 eFA
@@ -240507,7 +240483,7 @@ dwi
 wjp
 dwi
 ibv
-cxT
+bcT
 taP
 aro
 myr
@@ -240764,7 +240740,7 @@ wBT
 dFh
 dwi
 dwi
-cxT
+bcT
 taP
 xyO
 iDa
@@ -241535,7 +241511,7 @@ xAR
 dwi
 dwi
 ifQ
-cxT
+bcT
 qlm
 pjf
 fQU
@@ -241792,16 +241768,16 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 oIh
 taP
-cxT
+bcT
 taP
 taP
-cxT
+bcT
 taP
 taP
-cxT
+bcT
 taP
 taP
 mvo
@@ -242049,7 +242025,7 @@ dwi
 wjp
 dwi
 ibv
-cxT
+bcT
 aNd
 taP
 pfv
@@ -242306,7 +242282,7 @@ bNc
 tQs
 dwi
 dwi
-cxT
+bcT
 taP
 taP
 aaY
@@ -242820,7 +242796,7 @@ vKV
 sru
 dwi
 dwi
-cxT
+bcT
 xRI
 taP
 aaY
@@ -243077,7 +243053,7 @@ xAR
 lcG
 dwi
 ifQ
-cxT
+bcT
 xRI
 taP
 pVt
@@ -243282,7 +243258,7 @@ yhf
 yhf
 yhf
 vQU
-rhX
+aEF
 mai
 qTP
 hOl
@@ -243334,16 +243310,16 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 bEw
 taP
-cxT
+bcT
 taP
 taP
-cxT
+bcT
 taP
 taP
-cxT
+bcT
 taP
 taP
 mvo
@@ -243531,16 +243507,16 @@ qnu
 avt
 mwS
 mwS
-mAt
-mai
-yhf
-vQU
-yhf
-yhf
-yhf
-vQU
+qTP
+rhX
 eyv
-pBV
+vQU
+yhf
+yhf
+yhf
+vQU
+yhf
+yhf
 qTP
 vDM
 yhf
@@ -243591,7 +243567,7 @@ dwi
 dwi
 dwi
 dwi
-cxT
+bcT
 txT
 nzZ
 bsr
@@ -243797,7 +243773,7 @@ oSd
 yhf
 bqa
 yhf
-oCM
+orh
 qTP
 fFg
 yhf
@@ -243848,7 +243824,7 @@ qSj
 vBB
 dwi
 dwi
-cxT
+bcT
 kaQ
 lYV
 iDa
@@ -244045,11 +244021,11 @@ jlv
 avt
 mwS
 mwS
-qTP
-qTP
-qTP
-qTP
-gON
+mAt
+cxT
+yhf
+vQU
+qyr
 qTP
 oao
 qTP
@@ -244305,7 +244281,7 @@ mwS
 qTP
 jQW
 yhf
-vQU
+kYe
 yhf
 ijJ
 yhf
@@ -244362,7 +244338,7 @@ mhK
 lpL
 pcy
 pcy
-cxT
+bcT
 rsj
 gfM
 jYO
@@ -244559,9 +244535,9 @@ jlv
 avt
 mwS
 mwS
-mAt
-kYe
-jBA
+qTP
+vDM
+mai
 vQU
 yhf
 yhf
@@ -244619,7 +244595,7 @@ vZY
 kaQ
 kaQ
 kaQ
-cxT
+bcT
 aTE
 jSg
 eqj
@@ -244817,9 +244793,9 @@ avt
 mwS
 mwS
 qTP
-uWL
-kYe
-lUO
+orh
+yhf
+vQU
 yhf
 yhf
 yhf
@@ -244878,13 +244854,13 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 dQM
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 dQM
 eFA
 eFA
@@ -245138,7 +245114,7 @@ uDw
 dwi
 dwi
 dwi
-pxA
+ibv
 gBf
 uDw
 dwi
@@ -305788,25 +305764,25 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 paN
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 hqy
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 hqy
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 hqy
 eFA
 eFA
@@ -306043,7 +306019,7 @@ dwi
 wjp
 dwi
 ibv
-cxT
+bcT
 taP
 vgI
 rwY
@@ -306300,7 +306276,7 @@ wBT
 dFh
 dwi
 dwi
-cxT
+bcT
 taP
 taP
 taP
@@ -306814,7 +306790,7 @@ oRW
 oAk
 dwi
 dwi
-cxT
+bcT
 taP
 taP
 saD
@@ -307071,7 +307047,7 @@ xAR
 dwi
 dwi
 ifQ
-cxT
+bcT
 xRI
 taP
 saD
@@ -307328,16 +307304,16 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 dDl
 taP
 saD
 myH
 myH
-cxT
+bcT
 myH
 myH
-cxT
+bcT
 myH
 myH
 whD
@@ -307585,7 +307561,7 @@ dwi
 wjp
 dwi
 ibv
-cxT
+bcT
 taP
 taP
 saD
@@ -307842,7 +307818,7 @@ bNc
 tQs
 dwi
 dwi
-cxT
+bcT
 taP
 taP
 saD
@@ -308356,7 +308332,7 @@ vKV
 sru
 dwi
 dwi
-cxT
+bcT
 taP
 taP
 saD
@@ -308613,7 +308589,7 @@ xAR
 lcG
 dwi
 ifQ
-cxT
+bcT
 aGO
 taP
 saD
@@ -308870,16 +308846,16 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 rlM
 taP
 saD
 myH
 myH
-cxT
+bcT
 myH
 myH
-cxT
+bcT
 myH
 myH
 whD
@@ -309127,7 +309103,7 @@ dwi
 dwi
 dwi
 ibv
-cxT
+bcT
 taP
 taP
 saD
@@ -309384,7 +309360,7 @@ qSj
 vBB
 dwi
 dwi
-cxT
+bcT
 taP
 taP
 saD
@@ -309898,7 +309874,7 @@ mhK
 lpL
 dwi
 dwi
-cxT
+bcT
 taP
 taP
 taP
@@ -310155,7 +310131,7 @@ wFs
 dwi
 trH
 bRZ
-cxT
+bcT
 xRI
 vgI
 taP
@@ -310414,25 +310390,25 @@ eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 dQM
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 dQM
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 dQM
 eFA
 eFA
 eFA
 eFA
-cxT
+bcT
 dQM
 eFA
 eFA
@@ -389209,10 +389185,10 @@ dLJ
 dLJ
 mao
 xim
-azl
-azl
+hTd
+hTd
 bUv
-azl
+hTd
 dkH
 hJi
 mao
@@ -389469,8 +389445,8 @@ pEk
 dkH
 oKK
 bes
-azl
-azl
+hTd
+hTd
 tPN
 mao
 mao
@@ -389723,11 +389699,11 @@ dLJ
 dLJ
 mao
 nIe
-azl
-azl
+hTd
+hTd
 fDs
 nLk
-azl
+hTd
 xYa
 mao
 lIg
@@ -389980,11 +389956,11 @@ mao
 mao
 mao
 aun
-azl
-azl
-azl
+hTd
+hTd
+hTd
 dkH
-azl
+hTd
 mlu
 mao
 kjG
@@ -391020,8 +390996,8 @@ qul
 dAv
 tZR
 kXW
-azl
-azl
+hTd
+hTd
 qTc
 tZR
 dLJ
@@ -391277,8 +391253,8 @@ dDn
 dAv
 stk
 dAv
-azl
-azl
+hTd
+hTd
 lbo
 tZR
 dLJ
@@ -391534,8 +391510,8 @@ dDn
 dAv
 tZR
 ftd
-azl
-azl
+hTd
+hTd
 dAv
 tZR
 dLJ
@@ -392562,8 +392538,8 @@ dDn
 dAv
 tZR
 hxX
-azl
-azl
+hTd
+hTd
 qUX
 tZR
 dLJ
@@ -394360,7 +394336,7 @@ dAv
 dDn
 dAv
 tZR
-mgo
+dUY
 egS
 egS
 vaF
@@ -395625,8 +395601,8 @@ mao
 hEU
 dAv
 xJa
-azl
-azl
+hTd
+hTd
 nXG
 mao
 mao
@@ -395881,10 +395857,10 @@ dLJ
 mao
 mao
 xOT
-azl
+hTd
 eMY
 eMY
-azl
+hTd
 mao
 tBZ
 dAv
@@ -396407,13 +396383,13 @@ mao
 nim
 iqf
 xJa
-azl
+hTd
 nXG
 msA
 heV
 hEt
 pgO
-azl
+hTd
 dAv
 mao
 dAv
@@ -396663,14 +396639,14 @@ dAv
 sTL
 dAv
 nNR
-azl
+hTd
 kVY
-azl
+hTd
 nNR
 qHQ
 rbc
 uCT
-azl
+hTd
 wRT
 mao
 eYN
@@ -396921,13 +396897,13 @@ mao
 dAv
 iqf
 ikB
-azl
+hTd
 dtj
 msA
 noq
 mao
 hwK
-azl
+hTd
 hwi
 mao
 eMj
@@ -416469,10 +416445,10 @@ niw
 niw
 sBF
 bSn
-azl
+hTd
 sBF
 rTH
-azl
+hTd
 tZR
 tZR
 niP
@@ -416711,25 +416687,25 @@ tZR
 tZR
 sBF
 niw
-azl
-azl
-azl
+hTd
+hTd
+hTd
 sBF
-azl
-azl
+hTd
+hTd
 oOI
-azl
-azl
+hTd
+hTd
 sBF
 vyY
-azl
-azl
+hTd
+hTd
 sBF
-azl
-azl
+hTd
+hTd
 vuR
-azl
-azl
+hTd
+hTd
 tZR
 tZR
 niP
@@ -416968,7 +416944,7 @@ tZR
 tZR
 sBF
 thB
-azl
+hTd
 fbB
 nhZ
 nLR
@@ -416986,7 +416962,7 @@ ups
 ups
 ups
 oCj
-azl
+hTd
 tZR
 tZR
 niP
@@ -417225,25 +417201,25 @@ tZR
 tZR
 sBF
 niw
-azl
-azl
+hTd
+hTd
 vNy
 sBF
-azl
-azl
+hTd
+hTd
 kDk
-azl
-azl
+hTd
+hTd
 sBF
 vyY
 vwM
-azl
+hTd
 sBF
 eXX
-azl
+hTd
 sBF
 mJK
-azl
+hTd
 tZR
 tZR
 niP
@@ -417492,15 +417468,15 @@ tZR
 tZR
 tZR
 sBF
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 tVz
-azl
+hTd
 sBF
 lwj
-azl
+hTd
 tZR
 tZR
 niP
@@ -417751,7 +417727,7 @@ tZR
 sBF
 itU
 vwM
-azl
+hTd
 tZR
 tZR
 tZR
@@ -418006,9 +417982,9 @@ hZP
 rQV
 tZR
 sBF
-azl
+hTd
 vwM
-azl
+hTd
 tZR
 tZR
 tZR
@@ -418263,7 +418239,7 @@ jjv
 rUR
 sBF
 niw
-azl
+hTd
 vwM
 rAs
 sBF
@@ -418520,9 +418496,9 @@ rUQ
 tZR
 sBF
 niw
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 kkT
 voS
@@ -418777,7 +418753,7 @@ hpJ
 bjA
 sBF
 niw
-azl
+hTd
 ycC
 oCj
 wKN
@@ -419034,9 +419010,9 @@ dcT
 lsr
 sBF
 niw
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 sjb
 voS
@@ -419291,7 +419267,7 @@ dcT
 pcR
 tZR
 sBF
-azl
+hTd
 vwM
 rAs
 sBF
@@ -419548,9 +419524,9 @@ dcT
 lsr
 tZR
 sBF
-azl
+hTd
 vwM
-azl
+hTd
 tZR
 tZR
 tZR
@@ -419805,9 +419781,9 @@ kEI
 kGT
 tZR
 sBF
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 vuv
 vuv
@@ -420062,13 +420038,13 @@ rUQ
 tZR
 tZR
 sBF
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 hxX
-azl
-azl
+hTd
+hTd
 qUX
 tZR
 tZR
@@ -420321,7 +420297,7 @@ tZR
 sBF
 vyY
 vwM
-azl
+hTd
 dWx
 bQo
 bQo
@@ -420576,9 +420552,9 @@ dcT
 lsr
 lsr
 wyS
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 tqT
 nVh
@@ -420833,9 +420809,9 @@ dcT
 lsr
 lsr
 wyS
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 bCO
 bCO
@@ -421092,7 +421068,7 @@ dcT
 enz
 fbB
 ntU
-azl
+hTd
 tZR
 tZR
 tZR
@@ -421347,9 +421323,9 @@ fUb
 eIZ
 brw
 wyS
-azl
+hTd
 vwM
-azl
+hTd
 sBF
 qys
 vaF
@@ -421604,9 +421580,9 @@ veB
 qwv
 oYS
 wyS
-azl
+hTd
 vwM
-azl
+hTd
 nlb
 vaF
 vaF
@@ -421863,7 +421839,7 @@ oYS
 sBF
 vyY
 vwM
-azl
+hTd
 sBF
 dUY
 egS
@@ -422120,7 +422096,7 @@ tZR
 sBF
 eJs
 oOI
-azl
+hTd
 tZR
 tZR
 tZR
@@ -422384,7 +422360,7 @@ sBF
 pUV
 qcZ
 vuR
-azl
+hTd
 pUV
 qcZ
 tZR
@@ -422624,19 +422600,19 @@ sjb
 sjb
 sBF
 eJs
-azl
-azl
+hTd
+hTd
 bOf
-azl
-azl
-azl
-azl
+hTd
+hTd
+hTd
+hTd
 bOf
-azl
+hTd
 oOI
-azl
+hTd
 bOf
-azl
+hTd
 sBF
 drn
 vPr
@@ -422880,7 +422856,7 @@ sjb
 sjb
 sjb
 whb
-azl
+hTd
 muW
 ups
 ups
@@ -422893,14 +422869,14 @@ ups
 lph
 ups
 oCj
-azl
+hTd
 xUh
-azl
+hTd
 qlx
 dAv
 dAv
 bVL
-azl
+hTd
 tZR
 tZR
 niP
@@ -423139,16 +423115,16 @@ sjb
 sBF
 eJs
 lKK
-azl
+hTd
 kDk
-azl
+hTd
 vNy
-azl
-azl
+hTd
+hTd
 kDk
-azl
-azl
-azl
+hTd
+hTd
+hTd
 kDk
 eJs
 sBF
@@ -423404,8 +423380,8 @@ tZR
 tZR
 tZR
 sBF
-azl
-azl
+hTd
+hTd
 tZR
 tZR
 sBF
@@ -423657,21 +423633,21 @@ tYf
 tZR
 tZR
 tZR
-azl
-azl
-azl
+hTd
+hTd
+hTd
 lIZ
-azl
-azl
+hTd
+hTd
 tZR
 tZR
 sBF
-azl
+hTd
 qlx
 dAv
 dAv
 bVL
-azl
+hTd
 tZR
 tZR
 niP
@@ -423915,11 +423891,11 @@ sjb
 tZR
 tZR
 hTd
-azl
-azl
+hTd
+hTd
 pwq
-azl
-azl
+hTd
+hTd
 tZR
 tZR
 sBF
@@ -424175,7 +424151,7 @@ tZR
 tZR
 tZR
 sBF
-sdl
+hTd
 rAs
 tZR
 tZR
@@ -424428,21 +424404,21 @@ oXM
 sjb
 tZR
 tZR
-azl
-azl
-azl
+hTd
+hTd
+hTd
 sus
-azl
-azl
+hTd
+hTd
 tZR
 tZR
 sBF
-azl
+hTd
 qlx
 dAv
 dAv
 bVL
-azl
+hTd
 tZR
 tZR
 niP
@@ -424686,11 +424662,11 @@ sjb
 tZR
 tZR
 hTd
-azl
-azl
-azl
-azl
-azl
+hTd
+hTd
+hTd
+hTd
+hTd
 tZR
 tZR
 sBF
@@ -424953,8 +424929,8 @@ tZR
 sBF
 jaB
 uXm
-azl
-azl
+hTd
+hTd
 khG
 rAs
 tZR

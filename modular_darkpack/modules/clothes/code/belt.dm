@@ -53,20 +53,29 @@
 /obj/item/storage/belt/security/police
 	name = "duty belt"
 	desc = "Чёрный кожаный ремень для патрульного снаряжения."
-	storage_type = /datum/storage/security_belt/darkpack
+	storage_type = /datum/storage/security_belt/darkpack/police
 	custom_price = 50
+	icon = 'modular_darkpack/modules/jobs/icons/clothes/belts/belt.dmi'
+	icon_state = "police"
+	worn_icon = 'modular_darkpack/modules/jobs/icons/clothes/belts/belt_worn.dmi'
+	worn_icon_state = "police"
+	lefthand_file = 'modular_darkpack/modules/jobs/icons/clothes/belts/belt_lefthand.dmi'
+	righthand_file = 'modular_darkpack/modules/jobs/icons/clothes/belts/belt_righthand.dmi'
+	inhand_icon_state = "police"
 
 /obj/item/storage/belt/security/police/PopulateContents()
-	new /obj/item/gun/energy/taser/darkpack(src)
 	new /obj/item/restraints/handcuffs(src)
 	new /obj/item/reagent_containers/spray/pepper(src)
 	new /obj/item/melee/baton/vamp(src)
+	new /obj/item/clothing/mask/whistle(src)
 	new /obj/item/gun/ballistic/automatic/pistol/darkpack/glock19(src)
+	new /obj/item/ammo_box/magazine/glock9mm(src)
+	new /obj/item/ammo_box/magazine/glock9mm(src)
+	new /obj/item/flashlight/seclite(src)
 
 /obj/item/storage/belt/security/police/swat
 
 /obj/item/storage/belt/security/police/swat/full/PopulateContents()
-	new /obj/item/gun/energy/taser/darkpack(src)
 	new /obj/item/reagent_containers/spray/pepper(src)
 	new /obj/item/restraints/handcuffs(src)
 	new /obj/item/ammo_box/magazine/darkpack556(src)
@@ -92,4 +101,31 @@
 		/obj/item/restraints/legcuffs/bola,
 		/obj/item/gun/energy/taser,
 		/obj/item/gun/ballistic/automatic/pistol,
+		/obj/item/clothing/mask/whistle
+	))
+
+/datum/storage/security_belt/darkpack/police
+	max_slots = 9
+	max_total_storage = 35
+
+/datum/storage/security_belt/darkpack/police/New(atom/parent, max_slots, max_specific_storage, max_total_storage, rustle_sound, remove_rustle_sound)
+	. = ..()
+	set_holdable(list(
+		/obj/item/ammo_box,
+		/obj/item/ammo_casing,
+		/obj/item/assembly/flash/handheld,
+		/obj/item/clothing/glasses,
+		/obj/item/clothing/gloves,
+		/obj/item/flashlight/seclite,
+		/obj/item/food/donut,
+		/obj/item/grenade,
+		/obj/item/holosign_creator/police_tape, // DARKPACK EDIT - Original: /obj/item/holosign_creator/security
+		/obj/item/knife/combat,
+		/obj/item/melee/baton,
+		/obj/item/radio,
+		/obj/item/reagent_containers/spray/pepper,
+		/obj/item/restraints/handcuffs,
+		/obj/item/restraints/legcuffs/bola,
+		/obj/item/gun/ballistic/automatic/pistol,
+		/obj/item/clothing/mask/whistle
 	))
