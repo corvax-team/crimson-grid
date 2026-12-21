@@ -74,6 +74,14 @@
 	value_before_set = preferences.read_preference(entry.type)
 	return FALSE
 
+/// Random writes skip the reset above and reroll for every body and preview.
+/// The saved clan could then differ from the body, and old dots and quirks would stay.
+/datum/preferences/should_randomize(datum/preference/preference, is_antag)
+	var/datum/preference_middleware/disciplines/sheet = locate() in middleware
+	if(preference.savefile_key in sheet?.reset_preferences)
+		return FALSE
+	return ..()
+
 /// Reset once after a successful change. Cancelled or repeated choices keep their dots.
 /datum/preference_middleware/disciplines/post_set_preference(mob/user, preference, value)
 	if(!(preference in reset_preferences))

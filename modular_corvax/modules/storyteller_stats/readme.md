@@ -12,6 +12,8 @@ Stats use category points first. Quirks and stats share the same freebie balance
 
 Changing splat, clan, generation or immortal age resets the disciplines to the clan defaults on the server. Repeating the same value does not reset them. A character already played this round cannot change these four preferences outside the lobby.
 
+These four preferences are never randomized by the randomize button or the random body setting. Such writes skip the reset and are rolled again for every body and preview. A new slot still gets random starting values.
+
 The OOC slot selector refreshes the open sheet. Only disciplines already listed on the active sheet can be assigned dots. A zero-dot entry can represent a taught discipline. Existing disciplines and scores are not reset. No offline migration is required.
 
 ### TG Proc/File Changes:
