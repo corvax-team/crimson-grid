@@ -5,7 +5,7 @@
 
 	H.apply_status_effect(/datum/status_effect/blood_bond, "Лорд Тремер Пирамиды")
 	to_chat(H, span_phobia("Вы чувствуете узы крови, связывающие вас с Пирамидой клана Тремер."))
-	log_game("[key_name(H)] spawned as Regent and was blood-bonded to the Pyramid.")
+	H.log_message("spawned as Regent and was blood-bonded to the Pyramid", LOG_GAME)
 
 	for(var/mob/living/carbon/human/possible in GLOB.player_list)
 		if(possible == H || !possible.mind)
@@ -20,4 +20,4 @@
 			possible.remove_status_effect(/datum/status_effect/blood_bond)
 			possible.apply_status_effect(/datum/status_effect/blood_bond, H)
 			to_chat(possible, span_phobia("Вы чувствуете, как узы крови усиливаются, ваш Регнант в городе."))
-			log_game("[key_name(possible)] blood bond updated to new Regent [key_name(H)].")
+			possible.log_message("blood bond updated to new Regent [key_name(H)]", LOG_GAME)
