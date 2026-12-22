@@ -13,6 +13,8 @@
 	pressure_resistance = 2
 	attack_verb_continuous = list("stamps")
 	attack_verb_simple = list("stamp")
+	/// Optional override for the paper overlay icon_state (uses icon_state if null)
+	var/stamp_overlay
 
 /obj/item/stamp/suicide_act(mob/living/user)
 	user.visible_message(span_suicide("[user] stamps 'VOID' on [user.p_their()] forehead, then promptly falls over, dead."))
@@ -23,7 +25,7 @@
 	var/datum/asset/spritesheet_batched/sheet = get_asset_datum(/datum/asset/spritesheet/simple/stamps)
 	return list(
 		interaction_mode = MODE_STAMPING,
-		stamp_icon_state = icon_state,
+		stamp_icon_state = stamp_overlay || icon_state,
 		stamp_icon = icon,
 		stamp_class = sheet.icon_class_name(icon_state)
 	)
@@ -120,6 +122,72 @@
 /obj/item/stamp/syndicate
 	name = "Syndicate rubber stamp"
 	icon_state = "stamp-syndicate"
+	dye_color = DYE_SYNDICATE
+
+/obj/item/stamp/federal
+	name = "Federal Government rubber stamp"
+	icon_state = "stamp-federal"
+	stamp_overlay = "stamp-cap"
+	dye_color = DYE_CAPTAIN
+
+/obj/item/stamp/fbi
+	name = "FBI rubber stamp"
+	icon_state = "stamp-fbi"
+	stamp_overlay = "stamp-law"
+	dye_color = DYE_HOS
+
+/obj/item/stamp/pentex
+	name = "Pentex Corporation rubber stamp"
+	icon_state = "stamp-pentex"
+	stamp_overlay = "stamp-centcom"
+	dye_color = DYE_GREEN
+
+/obj/item/stamp/police
+	name = "Police Department rubber stamp"
+	icon_state = "stamp-police"
+	stamp_overlay = "stamp-hop"
+	dye_color = DYE_LAW
+
+/obj/item/stamp/trans
+	name = "Transamerica Tower rubber stamp"
+	icon_state = "stamp-trans"
+	stamp_overlay = "stamp-hos"
+	dye_color = DYE_SYNDICATE
+
+/obj/item/stamp/giovanni
+	name = "Giovanni Financial House rubber stamp"
+	icon_state = "stamp-giovanni"
+	stamp_overlay = "stamp-ce"
+	dye_color = DYE_QM
+
+/obj/item/stamp/helios
+	name = "Helios Supply Service rubber stamp"
+	icon_state = "stamp-helios"
+	stamp_overlay = "stamp-pc"
+	dye_color = DYE_MIME
+
+/obj/item/stamp/clinic
+	name = "San Francisco Clinic rubber stamp"
+	icon_state = "stamp-clinic"
+	stamp_overlay = "stamp-cmo"
+	dye_color = DYE_CMO
+
+/obj/item/stamp/regent
+	name = "Chantry Regent's rubber stamp"
+	icon_state = "stamp-regent"
+	stamp_overlay = "stamp-rd"
+	dye_color = DYE_RD
+
+/obj/item/stamp/baron
+	name = "Anarch Baron's rubber stamp"
+	icon_state = "stamp-baron"
+	stamp_overlay = "stamp-ce"
+	dye_color = DYE_CE
+
+/obj/item/stamp/triad
+	name = "Triad Mountain Master's rubber stamp"
+	icon_state = "stamp-triad"
+	stamp_overlay = "stamp-hos"
 	dye_color = DYE_SYNDICATE
 
 /obj/item/stamp/attack_paw(mob/user, list/modifiers)
