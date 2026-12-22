@@ -54,7 +54,7 @@
 	stat_path.increase_score(1) // By this point we know we have spend either a point, or the appropriate freebie cost for this stat, and it is not max_score. So increase it by one.
 
 	if(stat_path.stat_flags & AFFECTS_STATS)
-		update_middleware_stats(preferences.preference_storyteller_stats)
+		preferences.update_derived_stats() // CORVAX EDIT CHANGE ORIGINAL: update_middleware_stats(preferences.preference_storyteller_stats)
 
 
 	var/new_value = stat_path.get_pure_score()
@@ -86,7 +86,7 @@
 	stat_path.decrease_score(1) // By this point we know we have regained either a point, or the appropriate freebie cost for this stat, and it is not min_score. So decrease it by one.
 
 	if(stat_path.stat_flags & AFFECTS_STATS)
-		update_middleware_stats(preferences.preference_storyteller_stats)
+		preferences.update_derived_stats() // CORVAX EDIT CHANGE ORIGINAL: update_middleware_stats(preferences.preference_storyteller_stats)
 
 	var/new_value = stat_path.get_pure_score()
 	var/real_name = user.client.prefs.read_preference(/datum/preference/name/real_name)
@@ -117,5 +117,6 @@
 			quirk_balance -= initial(quirk_type.value)
 		freebie_stat.set_points(freebie_stat.get_points() + quirk_balance)
 	// CORVAX EDIT END
+	preferences.update_derived_stats() // CORVAX EDIT
 
 	return TRUE
