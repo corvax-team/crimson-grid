@@ -5,7 +5,6 @@
 		/obj/item/clothing/under/vampire/police/turtleneck,
 		/obj/item/clothing/under/vampire/police/pants,
 		/obj/item/clothing/under/vampire/police/utility,
-		/obj/item/clothing/gloves/tackler/combat/insulated,
 		/obj/item/clothing/head/vampire/police,
 		/obj/item/clothing/head/vampire/helmet,
 		/obj/item/clothing/suit/vampire/vest/police,
