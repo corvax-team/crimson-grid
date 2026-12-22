@@ -117,6 +117,6 @@
 	var/datum/st_stat/freebie/budget = preferences.preference_storyteller_stats[STAT_FREEBIE_POINTS]
 	budget?.increase_points(preferences.GetQuirkBalance() - SSquirks.default_quirk_points)
 	// CORVAX EDIT CHANGE END
-  preferences.update_derived_stats() // CORVAX EDIT
-  
+	preferences.update_derived_stats() // CORVAX EDIT
+
 	return TRUE
