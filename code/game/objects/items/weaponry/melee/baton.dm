@@ -22,13 +22,13 @@
 	/// Default wait time until can stun again.
 	var/cooldown = (4 SECONDS)
 	/// The length of the knockdown applied to a struck living, non-cyborg mob.
-	var/knockdown_time = (1.5 SECONDS)
+	var/knockdown_time = (0 SECONDS)
 	/// If affect_cyborg is TRUE, this is how long we stun cyborgs for on a hit.
 	var/stun_time_cyborg = (5 SECONDS)
 	/// The length of the knockdown applied to the user on clumsy_check()
 	var/clumsy_knockdown_time = 18 SECONDS
 	/// How much stamina damage we deal on a successful hit against a living, non-cyborg mob.
-	var/stamina_damage = 55
+	var/stamina_damage = 40
 	/// How much armor does our baton ignore? This operates as armour penetration, but only applies to the stun attack.
 	var/stun_armour_penetration = 15 // pens very light / cosmetic armor
 	/// What armor does our stun attack check before delivering the attack?
@@ -286,8 +286,9 @@
 				human_target.force_say()
 		var/armour_block = target.run_armor_check(BODY_ZONE_CHEST, armour_type_against_stun, null, null, stun_armour_penetration)
 		target.apply_damage(stamina_damage, STAMINA, blocked = armour_block)
-		if(!trait_check)
-			target.Knockdown((isnull(stun_override) ? knockdown_time : stun_override))
+		var/knockdown_duration = isnull(stun_override) ? knockdown_time : stun_override
+		if(!trait_check && knockdown_duration > 0)
+			target.Knockdown(knockdown_duration)
 		additional_effects_non_cyborg(target, user)
 	SEND_SIGNAL(target, COMSIG_MOB_BATONED, user, src)
 	return TRUE
@@ -344,6 +345,8 @@
 	desc_controls = "ЛКМ для оглушения, ПКМ для вреда."
 	damage_on_stun = FALSE
 	knockback_distance = 0
+	knockdown_time = 1.5 SECONDS
+	stamina_damage = 55
 	desc = "Компактное, но надежное оружие личной защиты. В сложенном виде его можно спрятать."
 	icon = 'icons/obj/weapons/baton.dmi'
 	icon_state = "telebaton"

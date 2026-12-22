@@ -8045,13 +8045,6 @@
 /area/vtm/interior/sewer)
 "bbX" = (
 /obj/structure/table/reinforced,
-/obj/item/melee/baton/vamp{
-	pixel_y = 5
-	},
-/obj/item/melee/baton/vamp{
-	pixel_y = 10
-	},
-/obj/item/melee/baton/vamp,
 /obj/item/flashlight/seclite{
 	pixel_y = 5
 	},
@@ -15785,34 +15778,11 @@
 	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
 	name = "Police Issue CAR-15"
 	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
+/obj/item/storage/fancy/hardcase/mag_556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "cyK" = (
@@ -16943,11 +16913,10 @@
 /obj/item/radio/headset/darkpack/police,
 /obj/item/radio/headset/darkpack/police,
 /obj/item/radio/headset/darkpack/police,
-/obj/item/radio/headset/darkpack/police,
-/obj/item/radio/headset/darkpack/police,
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
 	},
+/obj/item/radio/headset/darkpack/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "cJa" = (
@@ -29613,8 +29582,11 @@
 /area/vtm/interior/wyld/caern)
 "fiQ" = (
 /obj/structure/table,
-/obj/structure/reagent_dispensers/wall/peppertank{
-	pixel_y = 5
+/obj/structure/sign/flag/usa{
+	pixel_y = 32
+	},
+/obj/item/paper/fluff{
+	default_raw_text = "Я беру дробовик. Знаете почему? Потому что дробовик не промахивается и, в отличие от сраного тазера, укладывает преступника на месте с двух выстрелов. Бах, бах, и ему пиздец. Я делаю четыре, чтоб уж наверняка, потому что я здесь не затем, чтобы нянчиться с криминальной мразью и прочими отбросами. Я здесь затем, чтобы блюсти ЗАКОН, мать её, Калифорнии. Дробовик - лучшее оружие полицейского, потому что он останавливает преступность. А останавливает он её просто: преступников, которые шляются по этим ёбаным улицам, становится меньше."
 	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -31025,19 +30997,19 @@
 /area/vtm/outside/fishermanswharf/lower)
 "fxT" = (
 /obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/mp5,
-/obj/item/gun/ballistic/automatic/darkpack/mp5,
-/obj/item/gun/ballistic/automatic/darkpack/mp5,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
 /obj/item/ammo_box/darkpack/c9mm,
 /obj/machinery/light/red/directional/north,
-/obj/item/storage/fancy/hardcase/mag_mp5,
-/obj/item/storage/fancy/hardcase/mag_mp5,
-/obj/item/storage/fancy/hardcase/mag_mp5,
 /obj/effect/turf_decal/siding/grey/inner_corner{
 	dir = 8
 	},
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/ammo_box/magazine/glock9mm,
+/obj/item/ammo_box/magazine/glock9mm,
+/obj/item/ammo_box/magazine/glock9mm,
+/obj/item/ammo_box/magazine/glock9mm,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "fxW" = (
@@ -32597,9 +32569,11 @@
 /area/vtm/interior/banu/haven)
 "fOE" = (
 /obj/structure/table/reinforced,
-/obj/item/battering_ram,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
+	},
+/obj/structure/reagent_dispensers/wall/peppertank{
+	pixel_y = 5
 	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -34316,26 +34290,13 @@
 /area/vtm/outside/pacificheights/forest)
 "gil" = (
 /obj/structure/closet/crate,
-/obj/item/clothing/head/vampire/helmet,
-/obj/item/clothing/suit/vampire/vest/police,
-/obj/item/clothing/suit/vampire/vest/police,
-/obj/item/clothing/head/vampire/helmet,
-/obj/item/clothing/head/vampire/helmet,
-/obj/item/clothing/suit/vampire/vest/police,
-/obj/item/clothing/suit/vampire/vest/police,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/storage/box/handcuffs,
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
 	},
-/obj/item/storage/belt/security/police,
-/obj/item/storage/belt/security/police,
-/obj/item/storage/belt/security/police,
-/obj/item/storage/belt/security/police,
+/obj/item/clothing/suit/vampire/vest/police,
+/obj/item/clothing/suit/vampire/vest/police,
+/obj/item/clothing/suit/vampire/vest/police,
+/obj/item/clothing/suit/vampire/vest/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "gip" = (
@@ -39985,13 +39946,18 @@
 "hry" = (
 /obj/structure/closet,
 /obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "hrA" = (
@@ -42040,6 +42006,10 @@
 	},
 /obj/effect/turf_decal/siding/grey/corner{
 	dir = 4
+	},
+/obj/item/storage/medkit/darkpack/ifak{
+	pixel_x = 2;
+	pixel_y = 2
 	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -49767,11 +49737,11 @@
 /obj/structure/closet,
 /obj/item/clothing/under/vampire/police,
 /obj/item/clothing/under/vampire/police,
-/obj/item/clothing/shoes/vampire/jackboots,
-/obj/item/clothing/shoes/vampire/jackboots,
 /obj/item/clothing/head/vampire/police,
 /obj/item/clothing/head/vampire/police,
 /obj/item/storage/crayons,
+/obj/item/clothing/shoes/laceup,
+/obj/item/clothing/shoes/laceup,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/upstairs)
 "jmQ" = (
@@ -50348,12 +50318,12 @@
 /obj/structure/closet,
 /obj/item/clothing/under/vampire/police,
 /obj/item/clothing/under/vampire/police,
-/obj/item/clothing/shoes/vampire/jackboots,
-/obj/item/clothing/shoes/vampire/jackboots,
 /obj/item/clothing/head/vampire/police,
 /obj/item/clothing/head/vampire/police,
 /obj/item/storage/fancy/cigarettes/cigpack_robust,
 /obj/item/lighter/greyscale,
+/obj/item/clothing/shoes/laceup,
+/obj/item/clothing/shoes/laceup,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/upstairs)
 "jsZ" = (
@@ -54843,17 +54813,13 @@
 /area/vtm/outside/pacificheights)
 "kpm" = (
 /obj/structure/table/reinforced,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c44,
-/obj/item/ammo_box/darkpack/c44,
-/obj/item/ammo_box/darkpack/c45acp,
-/obj/item/ammo_box/darkpack/c45acp,
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
+/obj/item/storage/belt/security/police,
+/obj/item/storage/belt/security/police,
+/obj/item/storage/belt/security/police,
+/obj/item/storage/belt/security/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "kpC" = (
@@ -55497,13 +55463,6 @@
 /area/vtm/interior)
 "kwa" = (
 /obj/structure/table,
-/obj/item/gun/ballistic/shotgun/vampire{
-	pixel_y = 4
-	},
-/obj/item/ammo_box/darkpack/c12g/buck,
-/obj/item/paper/fluff{
-	default_raw_text = "Я беру дробовик. Знаете почему? Потому что дробовик не промахивается и, в отличие от сраного тазера, укладывает преступника на месте с двух выстрелов. Бах, бах, и ему пиздец. Я делаю четыре, чтоб уж наверняка, потому что я здесь не затем, чтобы нянчиться с криминальной мразью и прочими отбросами. Я здесь затем, чтобы блюсти ЗАКОН, мать её, Калифорнии. Дробовик - лучшее оружие полицейского, потому что он останавливает преступность. А останавливает он её просто: преступников, которые шляются по этим ёбаным улицам, становится меньше."
-	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "kwf" = (
@@ -62348,13 +62307,6 @@
 	},
 /turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/salubri)
-"lOR" = (
-/obj/structure/reagent_dispensers/water_cooler{
-	pixel_y = 20;
-	density = 0
-	},
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/police/upstairs)
 "lOS" = (
 /obj/structure/chair/sofa/right/brown{
 	dir = 8
@@ -64891,8 +64843,12 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
+/obj/item/storage/box/handcuffs,
 /turf/open/floor/city/factory,
-/area/vtm/interior/police/upstairs)
+/area/vtm/interior/police/upstairs{
+	pixel_x = 0;
+	pixel_y = 0
+	})
 "mnU" = (
 /obj/structure/table/wood,
 /obj/structure/platform/lowwall/painted,
@@ -72674,10 +72630,10 @@
 /obj/structure/closet,
 /obj/item/clothing/under/vampire/police,
 /obj/item/clothing/under/vampire/police,
-/obj/item/clothing/shoes/vampire/jackboots,
-/obj/item/clothing/shoes/vampire/jackboots,
 /obj/item/clothing/head/vampire/police,
 /obj/item/clothing/head/vampire/police,
+/obj/item/clothing/shoes/laceup,
+/obj/item/clothing/shoes/laceup,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/upstairs)
 "nRc" = (
@@ -73954,21 +73910,17 @@
 "oeT" = (
 /obj/machinery/light/red/directional/north,
 /obj/structure/closet,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g,
+/obj/item/ammo_box/darkpack/c12g,
+/obj/item/ammo_box/darkpack/c12g,
+/obj/item/ammo_box/darkpack/c12g,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "oeV" = (
@@ -74698,11 +74650,11 @@
 /obj/structure/closet,
 /obj/item/clothing/under/vampire/police,
 /obj/item/clothing/under/vampire/police,
-/obj/item/clothing/shoes/vampire/jackboots,
-/obj/item/clothing/shoes/vampire/jackboots,
 /obj/item/clothing/head/vampire/police,
 /obj/item/clothing/head/vampire/police,
 /obj/item/clothing/suit/costume/wellworn_shirt/graphic/ian,
+/obj/item/clothing/shoes/laceup,
+/obj/item/clothing/shoes/laceup,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/upstairs)
 "omw" = (
@@ -79901,14 +79853,6 @@
 /area/vtm/interior/millennium_tower/f5)
 "prm" = (
 /obj/structure/table,
-/obj/machinery/recharger{
-	pixel_y = 5;
-	pixel_x = -5
-	},
-/obj/machinery/recharger{
-	pixel_y = 5;
-	pixel_x = 6
-	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/upstairs)
 "prn" = (
@@ -85355,10 +85299,6 @@
 /obj/structure/chair/darkpack{
 	dir = 4
 	},
-/obj/item/clothing/shoes/vampire/jackboots{
-	pixel_x = 6;
-	pixel_y = -21
-	},
 /obj/machinery/light/directional/west,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/upstairs)
@@ -85944,6 +85884,10 @@
 /turf/open/misc/grass,
 /area/vtm/interior/cog/caern)
 "qzv" = (
+/obj/structure/reagent_dispensers/water_cooler{
+	pixel_y = 20;
+	density = 0
+	},
 /obj/item/kirbyplants/darkpack/plant5{
 	pixel_y = 17;
 	pixel_x = 19
@@ -99801,8 +99745,10 @@
 /obj/item/gun/ballistic/shotgun/vampire,
 /obj/item/gun/ballistic/shotgun/vampire,
 /obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/ammo_box/darkpack/c12g/rubber,
+/obj/item/ammo_box/darkpack/c12g/rubber,
+/obj/item/ammo_box/darkpack/c12g/rubber,
+/obj/item/ammo_box/darkpack/c12g/rubber,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "tjJ" = (
@@ -103834,38 +103780,12 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
+/obj/item/clothing/head/vampire/helmet,
+/obj/item/clothing/head/vampire/helmet,
+/obj/item/clothing/head/vampire/helmet,
+/obj/item/clothing/head/vampire/helmet,
+/obj/item/clothing/head/vampire/helmet,
+/obj/item/clothing/head/vampire/helmet,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "tZv" = (
@@ -107848,9 +107768,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/setite)
 "uPH" = (
-/obj/structure/sign/flag/usa{
-	pixel_y = 32
-	},
+/obj/item/ammo_casing/vampire/c12g/rubber,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police/upstairs)
 "uPI" = (
@@ -108562,9 +108480,6 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_14)
 "uWX" = (
-/obj/structure/fluff/paper/stack{
-	dir = 1
-	},
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
@@ -114959,44 +114874,8 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/fishermanswharf)
 "whB" = (
-/obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/turf/open/floor/city/factory,
+/obj/item/gun/ballistic/revolver/syndicate/cowboy/nuclear,
+/turf/closed/wall/vampwall/market,
 /area/vtm/interior/police/upstairs)
 "whD" = (
 /obj/structure/railing{
@@ -309310,7 +309189,7 @@ gog
 fwd
 fwd
 lLc
-qzv
+dZF
 dZF
 pXg
 atT
@@ -309567,7 +309446,7 @@ kfS
 gog
 fwd
 hJo
-lOR
+dZF
 pjl
 pXg
 atT
@@ -309824,9 +309703,9 @@ kfS
 amI
 fwd
 hJo
-dZF
+qzv
 eFE
-nPz
+whB
 nPz
 nPz
 nPz
@@ -310081,7 +309960,7 @@ fEz
 hJo
 hJo
 hJo
-uPH
+dZF
 rOz
 dZF
 nPz
@@ -310339,7 +310218,7 @@ ftX
 qir
 hJo
 dZF
-dZF
+uPH
 dZF
 gNP
 dcO
@@ -311116,7 +310995,7 @@ oeT
 tjE
 dcO
 lno
-whB
+cyJ
 nPz
 ujV
 ujV
