@@ -47,14 +47,6 @@
 		return
 
 	stat_morality.morality_path = new value(target)
-	// CORVAX EDIT START
-	if(preferences)
-		var/datum/st_stat/morality_path/morality/pref_morality = preferences.preference_storyteller_stats[STAT_MORALITY]
-		if(pref_morality)
-			pref_morality.morality_path = stat_morality.morality_path
-			update_middleware_stats(preferences.preference_storyteller_stats)
-	update_middleware_stats(target.storyteller_stats)
-	// CORVAX EDIT END
 
 /datum/preference/choiced/vtm_morality/post_set_preference(mob/user, value)
 	. = ..()
