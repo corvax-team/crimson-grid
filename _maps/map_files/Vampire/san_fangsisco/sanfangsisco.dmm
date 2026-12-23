@@ -15778,11 +15778,12 @@
 	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
 	name = "Police Issue CAR-15"
 	},
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
 /obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "cyK" = (
@@ -39945,19 +39946,20 @@
 /area/vtm/interior/banu)
 "hry" = (
 /obj/structure/closet,
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
 /obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
-/obj/item/ammo_box/darkpack/c556,
+/obj/item/storage/fancy/hardcase/mag_556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "hrA" = (
@@ -61963,6 +61965,24 @@
 	},
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/shop/sanfran/ph_camp)
+"lLl" = (
+/obj/structure/closet,
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/ammo_box/magazine/darkpack556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
+	name = "Police Issue CAR-15"
+	},
+/turf/open/floor/city/factory,
+/area/vtm/interior/police/upstairs)
 "lLv" = (
 /turf/closed/wall/vampwall/brick,
 /area/vtm/interior/shop/sanfran/fh_bakery)
@@ -64833,9 +64853,6 @@
 /obj/structure/closet/crate{
 	name = "riot control crate"
 	},
-/obj/item/melee/baton/vamp,
-/obj/item/melee/baton/vamp,
-/obj/item/melee/baton/vamp,
 /obj/item/reagent_containers/spray/pepper,
 /obj/item/reagent_containers/spray/pepper,
 /obj/item/megaphone,
@@ -64844,6 +64861,9 @@
 	dir = 8
 	},
 /obj/item/storage/box/handcuffs,
+/obj/item/reagent_containers/spray/pepper,
+/obj/item/reagent_containers/spray/pepper,
+/obj/item/reagent_containers/spray/pepper,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs{
 	pixel_x = 0;
@@ -73913,14 +73933,12 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "oeV" = (
@@ -99741,14 +99759,12 @@
 "tjE" = (
 /obj/structure/closet,
 /obj/effect/turf_decal/siding/grey/inner_corner,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "tjJ" = (
@@ -311252,7 +311268,7 @@ dcO
 ksf
 dcO
 iim
-cyJ
+lLl
 nPz
 ujV
 ujV
