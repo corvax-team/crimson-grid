@@ -7941,6 +7941,13 @@
 	},
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/jazzclub)
+"baU" = (
+/obj/effect/turf_decal/bordur{
+	dir = 8
+	},
+/obj/structure/ladder/manhole/down,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/fishermanswharf/lower)
 "baZ" = (
 /obj/effect/turf_decal/bordur{
 	dir = 5
@@ -50153,6 +50160,7 @@
 	pixel_y = 7
 	},
 /obj/machinery/light/directional/north,
+/obj/item/vamp/keys/camarilla,
 /turf/open/floor/cult,
 /area/vtm/interior/chantry/basement)
 "jqa" = (
@@ -209199,7 +209207,7 @@ set
 kDK
 cKJ
 cNc
-cNc
+baU
 cNc
 cam
 elu
