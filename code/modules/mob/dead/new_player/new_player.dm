@@ -331,9 +331,11 @@
 	// If we don't have an assigned cap yet, check if this person qualifies for some from of captaincy.
 	else if(!SSjob.assigned_captain && ishuman(character) && SSjob.chain_of_command[rank] && !is_banned_from(character.ckey, list(JOB_CAPTAIN)))
 		is_captain = IS_ACTING_CAPTAIN
+	/* CORVAX EDIT REMOVE
 	if(is_captain != IS_NOT_CAPTAIN)
 		minor_announce(job.get_captaincy_announcement(character), sound_override = captain_sound)
 		SSjob.promote_to_captain(character, is_captain == IS_ACTING_CAPTAIN)
+	*/
 	#undef IS_NOT_CAPTAIN
 	#undef IS_ACTING_CAPTAIN
 	#undef IS_FULL_CAPTAIN
