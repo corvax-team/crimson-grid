@@ -391,7 +391,7 @@ GLOBAL_LIST_INIT(v20_job_tiers, list(
 		maximum_immortal_age = null
 	if(type == /datum/job/vampire/hound)
 		minimal_generation = 11
-		maximal_generation = 6
+		maximal_generation = 8
 		minimum_immortal_age = 101
 		maximum_immortal_age = null
 // CORVAX EDIT END
