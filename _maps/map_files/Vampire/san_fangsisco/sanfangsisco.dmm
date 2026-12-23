@@ -27351,8 +27351,8 @@
 /turf/open/floor/city/toilet,
 /area/vtm/interior/giovanni)
 "eKX" = (
-/obj/effect/spawner/random/occult/artifact/holy_only,
 /obj/structure/table/reinforced/ctf,
+/obj/item/occult_artifact/holy/crusader_sword,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/oldchurch)
 "eLa" = (
@@ -30324,7 +30324,6 @@
 /area/vtm/interior/cog/caern)
 "fqg" = (
 /obj/structure/statue/bone/rib,
-/obj/effect/landmark/start/darkpack/chantry/regent,
 /turf/open/water/bloodwave,
 /area/vtm/interior/sewer)
 "fqn" = (
