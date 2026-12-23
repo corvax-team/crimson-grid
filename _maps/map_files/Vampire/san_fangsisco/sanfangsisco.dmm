@@ -10222,10 +10222,6 @@
 /obj/effect/mapping_helpers/door/autoname,
 /turf/open/floor/city/industrial/large,
 /area/vtm/interior/shop/sanfran/cn_hardware)
-"bwo" = (
-/turf/closed/wall/vampwall/metal,
-/turf/closed/wall/vampwall/metal,
-/area/vtm/interior/endron_facility/restricted)
 "bwt" = (
 /obj/effect/decal/cleanable/trash,
 /obj/effect/landmark/npcwall,
@@ -21526,10 +21522,6 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry/basement)
-"dEf" = (
-/turf/open/floor/iron/dark/textured,
-/turf/open/floor/iron/dark/textured,
-/area/vtm/interior/endron_facility/restricted)
 "dEi" = (
 /turf/open/floor/carpet/royalblue,
 /area/vtm/interior/tzimisce_manor)
@@ -35796,6 +35788,13 @@
 /obj/structure/table,
 /turf/open/floor/city/circled/large,
 /area/vtm/interior/salubri)
+"gyd" = (
+/obj/structure/table,
+/obj/machinery/button/door{
+	id = 11
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/millennium_tower/f5)
 "gye" = (
 /obj/effect/decal/wallpaper/paper/stripe,
 /turf/closed/wall/vampwall/old,
@@ -49898,10 +49897,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/fishermanswharf/ghetto)
-"jmY" = (
-/turf/open/floor/wood/smooth/old,
-/turf/closed/wall/vampwall/metal,
-/area/vtm/interior/endron_facility/restricted)
 "jna" = (
 /turf/open/floor/plating/concrete,
 /area/vtm/outside/pacificheights/community)
@@ -56526,11 +56521,6 @@
 /obj/effect/decal/wallpaper/red,
 /turf/closed/wall/vampwall/bar,
 /area/vtm/interior/anarch)
-"kGi" = (
-/obj/effect/decal/wallpaper/stone,
-/turf/closed/wall/vampwall/rich,
-/turf/closed/wall/vampwall/rich,
-/area/vtm/interior/millennium_tower/f5)
 "kGl" = (
 /turf/open/water/beach/vamp/deep,
 /area/vtm/interior/cog/caern)
@@ -89603,10 +89593,6 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower/f3)
-"rkr" = (
-/turf/closed/wall/vampwall/rich,
-/turf/closed/wall/vampwall/rich,
-/area/vtm/interior/millennium_tower/f5)
 "rkx" = (
 /obj/item/food/grown/flower/poppy/lily,
 /turf/open/water/hot_spring,
@@ -113325,7 +113311,6 @@
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/glasswalker)
 "vRc" = (
-/obj/structure/closet/cabinet,
 /obj/item/clothing/suit/vampire/bogatyr/captain,
 /obj/item/clothing/head/vampire/bogatyr/captain,
 /obj/structure/closet/cabinet,
@@ -418089,8 +418074,8 @@ tZR
 tZR
 tZR
 tZR
-bwo
-bwo
+tZR
+tZR
 niP
 niP
 niP
@@ -418346,8 +418331,8 @@ cDO
 hCr
 cDO
 jCW
-jmY
-bwo
+tZR
+tZR
 niP
 niP
 niP
@@ -418603,8 +418588,8 @@ voS
 voS
 voS
 sjb
-jmY
-bwo
+tZR
+tZR
 niP
 niP
 niP
@@ -418860,8 +418845,8 @@ voS
 voS
 voS
 sjb
-jmY
-bwo
+tZR
+tZR
 niP
 niP
 niP
@@ -419117,8 +419102,8 @@ voS
 voS
 voS
 sjb
-jmY
-bwo
+tZR
+tZR
 niP
 niP
 niP
@@ -419198,7 +419183,7 @@ atC
 cYF
 glJ
 rVQ
-pfM
+gyd
 mxE
 iZS
 kEp
@@ -419374,8 +419359,8 @@ cDO
 qlc
 cDO
 jCW
-jmY
-bwo
+tZR
+tZR
 niP
 niP
 niP
@@ -420747,7 +420732,7 @@ oTv
 oTv
 oTv
 oTv
-kGi
+oyM
 tbe
 tTx
 cOc
@@ -421004,7 +420989,7 @@ oTv
 oTv
 oTv
 oTv
-rkr
+oTv
 oTv
 oTv
 oTv
@@ -421928,7 +421913,7 @@ qiN
 daF
 lsr
 iUu
-dEf
+oYS
 oYS
 sBF
 vyY
@@ -423826,7 +423811,7 @@ tFB
 oTv
 oTv
 oTv
-rkr
+oTv
 oTv
 oTv
 oTv
@@ -424083,12 +424068,12 @@ tFB
 tFB
 tFB
 tFB
-rkr
-rkr
-rkr
-rkr
-rkr
-rkr
+oTv
+oTv
+oTv
+oTv
+oTv
+oTv
 oTv
 vdP
 ify
