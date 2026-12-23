@@ -1916,6 +1916,14 @@
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/fishermanswharf/lower)
+"agI" = (
+/obj/structure/table/wood,
+/obj/item/paper_bin{
+	pixel_y = 6
+	},
+/obj/item/pen,
+/turf/open/floor/carpet/darkpack/redsilver,
+/area/vtm/interior/hos)
 "agJ" = (
 /obj/effect/landmark/start/darkpack/hos/hos_executive,
 /obj/structure/chair/comfy/darkpack/darkblue{
@@ -4258,11 +4266,6 @@
 /obj/effect/landmark/start/darkpack/forest_wolves/catcher,
 /turf/open/floor/wood/old,
 /area/vtm/interior/house/sanfran/ph_7)
-"ars" = (
-/obj/effect/decal/graffiti,
-/obj/effect/decal/cleanable/molten_object,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "arC" = (
 /obj/item/organ/heart,
 /obj/item/organ/heart,
@@ -5652,6 +5655,10 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/fishermanswharf)
+"aDr" = (
+/obj/machinery/photocopier/prebuilt,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/chantry)
 "aDy" = (
 /obj/structure/roadsign,
 /obj/effect/turf_decal/bordur/corner{
@@ -5682,10 +5689,6 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/financialdistrict)
-"aDG" = (
-/obj/effect/decal/cleanable/trash,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "aDR" = (
 /obj/structure/chair/darkpack{
 	dir = 4
@@ -6217,10 +6220,6 @@
 /obj/structure/food_cart,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
-"aIz" = (
-/obj/effect/turf_decal/darkpack/endron,
-/turf/open/floor/plating/concrete,
-/area/vtm/outside/pacificheights/forest)
 "aIA" = (
 /mob/living/carbon/human/npc/bandit,
 /turf/open/floor/plating/sidewalk,
@@ -7773,6 +7772,10 @@
 /obj/structure/table/wood,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/house/sanfran/fh_2)
+"aYk" = (
+/obj/effect/decal/cleanable/glass,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "aYp" = (
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/plating/granite/black,
@@ -8494,6 +8497,11 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/millennium_tower/f2)
+"bgA" = (
+/obj/effect/landmark/npcwall,
+/obj/effect/decal/cleanable/garbage,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "bgB" = (
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/plating/rough,
@@ -8763,10 +8771,6 @@
 "bjf" = (
 /turf/open/floor/carpet/blue,
 /area/vtm/interior/house/sanfran/ph_16)
-"bjg" = (
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/ghetto)
 "bjj" = (
 /obj/structure/roofstuff,
 /turf/open/floor/plating/sidewalk/poor,
@@ -8891,6 +8895,14 @@
 /obj/effect/landmark/npcactivity,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/fishermanswharf)
+"bjN" = (
+/obj/structure/vampdoor/simple{
+	dir = 4;
+	lock_id = "church"
+	},
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/plating/sidewalkalt,
+/area/vtm/interior/church)
 "bjO" = (
 /obj/structure/coclock,
 /obj/structure/table/wood,
@@ -9019,11 +9031,6 @@
 	},
 /turf/open/floor/carpet/green,
 /area/vtm/interior/shop/sanfran/fh_bakery)
-"blt" = (
-/obj/effect/decal/graffiti,
-/obj/effect/decal/cleanable/plastic,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "bly" = (
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/wood/smooth,
@@ -9119,12 +9126,6 @@
 /obj/structure/flora/tree/palm/style_random,
 /turf/open/misc/beach/vamp,
 /area/vtm)
-"bmM" = (
-/obj/structure/chair/office/darkpack/black{
-	dir = 8
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/chantry)
 "bmP" = (
 /obj/effect/turf_decal/trimline/dark_green/filled/line,
 /turf/open/floor/city/plating_mono,
@@ -9200,6 +9201,14 @@
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/city/toilet/large,
 /area/vtm/interior/shop/sanfran/gh_bubway)
+"bnx" = (
+/obj/effect/decal/fakelattice{
+	density = 0
+	},
+/turf/open/floor/plating/concrete{
+	color = "#bfbfbf"
+	},
+/area/vtm/interior/sewer)
 "bnz" = (
 /obj/structure/bed/maint,
 /turf/open/floor/plating/rough,
@@ -10236,10 +10245,6 @@
 /obj/effect/landmark/navigate_destination,
 /turf/open/floor/city/industrial/large,
 /area/vtm/interior/shop/sanfran/cn_hardware)
-"bwo" = (
-/turf/closed/wall/vampwall/metal,
-/turf/closed/wall/vampwall/metal,
-/area/vtm/interior/endron_facility/restricted)
 "bwt" = (
 /obj/effect/decal/cleanable/trash,
 /obj/effect/landmark/npcwall,
@@ -11241,10 +11246,6 @@
 	},
 /turf/open/floor/carpet/red,
 /area/vtm/interior/tzimisce_manor)
-"bGp" = (
-/obj/effect/decal/cleanable/vomit,
-/turf/open/misc/grass,
-/area/vtm/outside/ghetto)
 "bGr" = (
 /obj/structure/rack/clothing_hanger,
 /turf/open/floor/wood/smooth/old,
@@ -11256,6 +11257,10 @@
 /obj/item/cigarette/rollie,
 /turf/open/floor/wood/old,
 /area/vtm/interior/house/sanfran/ph_7)
+"bGv" = (
+/obj/effect/decal/cleanable/trash/books,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "bGB" = (
 /obj/item/clothing/gloves/vampire/cleaning,
 /obj/effect/turf_decal/darkpack/rough{
@@ -11439,6 +11444,22 @@
 /obj/effect/mapping_helpers/door/autoname,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/shop/sanfran/ph_camp)
+"bIl" = (
+/obj/structure/railing,
+/obj/effect/turf_decal/bordur,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
+"bIq" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/railing/corner/end{
+	dir = 4
+	},
+/obj/effect/turf_decal/bordur/corner,
+/obj/effect/decal/cleanable/trash,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "bIr" = (
 /obj/structure/table,
 /obj/item/wirecutters,
@@ -12048,6 +12069,20 @@
 /obj/structure/closet/cabinet,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_5)
+"bNx" = (
+/obj/structure/closet/crate/large{
+	pixel_y = -21;
+	pixel_x = 17;
+	anchored = 1;
+	density = 0
+	},
+/obj/effect/decal/fakelattice{
+	density = 0
+	},
+/turf/open/floor/plating/concrete{
+	color = "#bfbfbf"
+	},
+/area/vtm/interior/millennium_tower)
 "bNy" = (
 /obj/structure/table,
 /turf/open/floor/plating/rough,
@@ -13428,19 +13463,6 @@
 	},
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/oldchurch)
-"bZR" = (
-/obj/structure/table/wood,
-/obj/machinery/computer/pc/bank/etf{
-	pixel_x = -7;
-	pixel_y = 10
-	},
-/obj/item/paper_bin{
-	pixel_y = 7;
-	pixel_x = 10
-	},
-/obj/effect/mapping_helpers/pc/network_id/bianchi,
-/turf/open/floor/carpet/darkpack/old,
-/area/vtm/interior/bianchiBank)
 "bZW" = (
 /obj/effect/decal/cleanable/litter,
 /obj/item/cigbutt,
@@ -13543,6 +13565,10 @@
 /obj/structure/flora/bush/flowers_br/style_random,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
+"caA" = (
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/financialdistrict)
 "caD" = (
 /obj/structure/table,
 /turf/open/floor/city/plating,
@@ -13855,6 +13881,12 @@
 /obj/fusebox,
 /turf/open/floor/city/industrial/large,
 /area/vtm/interior/clinic/haven)
+"cdV" = (
+/obj/structure/chair/office/darkpack/black{
+	dir = 8
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/chantry)
 "cdW" = (
 /obj/machinery/light/directional/north,
 /obj/structure/closet/crate/bin,
@@ -13876,11 +13908,6 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/vtm/interior/tzimisce_manor)
-"cei" = (
-/obj/effect/decal/cleanable/vomit,
-/obj/effect/decal/cleanable/garbage,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "cel" = (
 /obj/effect/turf_decal/darkpack/rough{
 	dir = 9
@@ -15753,13 +15780,6 @@
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/pacificheights)
-"cyk" = (
-/obj/structure/table/wood,
-/obj/machinery/computer/libraryconsole/bookmanagement/corax{
-	pixel_y = 10
-	},
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/hos)
 "cyl" = (
 /obj/effect/turf_decal/siding/white,
 /obj/effect/decal/shadow{
@@ -16078,6 +16098,18 @@
 /obj/item/flashlight/lantern,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/graveyard)
+"cAo" = (
+/obj/structure/vampdoor/simple{
+	locked = 0;
+	lockpick_difficulty = 18
+	},
+/obj/effect/mapping_helpers/door/access/police,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/police)
 "cAp" = (
 /obj/effect/turf_decal/siding/white/corner{
 	dir = 4
@@ -16921,11 +16953,6 @@
 /obj/structure/flora/bush/leafy,
 /turf/open/misc/grass/nosmooth,
 /area/vtm/interior/laundromat/basement)
-"cIv" = (
-/obj/effect/landmark/npcwall,
-/obj/effect/decal/cleanable/garbage,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "cIC" = (
 /obj/structure/hedge,
 /obj/effect/turf_decal/bordur{
@@ -17108,16 +17135,6 @@
 /obj/effect/decal/rugs,
 /turf/open/floor/city/plating,
 /area/vtm/interior/shop/sanfran/gh_guns)
-"cKA" = (
-/obj/structure/vampdoor/glass,
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/door/unlock,
-/obj/effect/mapping_helpers/door/autoname,
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/wood/smooth,
-/area/vtm/interior/shop/sanfran/ph_camp)
 "cKB" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -17412,12 +17429,6 @@
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/millennium_tower/f2)
-"cOq" = (
-/obj/effect/turf_decal/darkpack/endron/seven,
-/turf/open/floor/iron/textured_half{
-	dir = 1
-	},
-/area/vtm/interior/endron_facility/restricted)
 "cOt" = (
 /obj/structure/mirror{
 	pixel_y = 32
@@ -17487,6 +17498,11 @@
 /obj/structure/chair/wood/darkpack/red,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/clinic/haven)
+"cPf" = (
+/obj/effect/turf_decal/bordur,
+/obj/structure/railing,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "cPo" = (
 /obj/structure/table/wood,
 /obj/machinery/light/small/directional/north,
@@ -19199,22 +19215,6 @@
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/museum)
-"dig" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
-	},
-/obj/structure/vampdoor/wood{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/door/access/pentex,
-/obj/effect/mapping_helpers/door/lock_difficulty/seven,
-/obj/effect/mapping_helpers/door/bash_difficulty/six,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/vip_barrier/endron{
-	dir = 4
-	},
-/turf/open/floor/city/plating,
-/area/vtm/interior/endron_facility)
 "dih" = (
 /obj/effect/turf_decal/bordur{
 	dir = 8
@@ -19763,6 +19763,10 @@
 	},
 /turf/open/floor/carpet/darkpack/redsilver,
 /area/vtm/interior/chantry)
+"dnf" = (
+/obj/structure/dumpster,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "dng" = (
 /obj/machinery/computer/security{
 	dir = 8
@@ -20814,6 +20818,15 @@
 /obj/item/kirbyplants/random,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/cog/caern)
+"dwJ" = (
+/obj/effect/turf_decal/bordur{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "dwO" = (
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/plating/asphalt,
@@ -21553,10 +21566,6 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry/basement)
-"dEf" = (
-/turf/open/floor/iron/dark/textured,
-/turf/open/floor/iron/dark/textured,
-/area/vtm/interior/endron_facility/restricted)
 "dEi" = (
 /turf/open/floor/carpet/royalblue,
 /area/vtm/interior/tzimisce_manor)
@@ -24525,6 +24534,10 @@
 /obj/structure/dresser,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_5)
+"eid" = (
+/obj/darkpack_car/scooter,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/fishermanswharf/lower)
 "eie" = (
 /obj/effect/turf_decal/darkpack/rough{
 	dir = 5
@@ -24940,6 +24953,10 @@
 /obj/structure/coclock,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/us_4)
+"emU" = (
+/obj/effect/decal/cleanable/trash,
+/turf/open/misc/grass,
+/area/vtm/outside/ghetto)
 "emW" = (
 /mob/living/carbon/human/npc/business,
 /turf/open/floor/plating/rough/cave,
@@ -25207,6 +25224,10 @@
 /obj/effect/decal/cleanable/blood/oil/slippery,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/financialdistrict)
+"epg" = (
+/obj/effect/decal/cleanable/trash/big,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "epm" = (
 /mob/living/carbon/human/npc/gunstore,
 /obj/effect/decal/rugs,
@@ -26434,15 +26455,6 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f5)
-"eBH" = (
-/obj/structure/railing{
-	dir = 6
-	},
-/obj/effect/turf_decal/bordur/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "eBM" = (
 /obj/structure/chair/sofa/corp/left{
 	alpha = 225;
@@ -26471,6 +26483,15 @@
 	},
 /turf/open/floor/wood/herring,
 /area/vtm/interior/laundromat/basement)
+"eCd" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/effect/turf_decal/bordur{
+	dir = 8
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "eCe" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -26574,16 +26595,6 @@
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/interior/millennium_tower/f2)
-"eDa" = (
-/obj/structure/vampdoor/simple{
-	dir = 4
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
-	},
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/cog/pantry)
 "eDb" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
@@ -26607,11 +26618,6 @@
 "eDf" = (
 /turf/closed/wall/vampwall/painted,
 /area/vtm/interior/clinic/haven)
-"eDw" = (
-/obj/structure/dumpster,
-/obj/effect/spawner/random/maintenance/dumpster,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "eDx" = (
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
@@ -26760,10 +26766,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/setite)
-"eFj" = (
-/obj/effect/decal/cleanable/trash/big,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "eFl" = (
 /obj/structure/stairs/west,
 /turf/open/floor/carpet/darkpack/bluegold,
@@ -27644,13 +27646,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/financialdistrict)
-"eNl" = (
-/obj/structure/table/wood,
-/obj/machinery/computer/pc{
-	dir = 4
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/chantry)
 "eNn" = (
 /obj/structure/flora/grass/tall/style_random,
 /turf/open/misc/grass,
@@ -30420,6 +30415,12 @@
 	density = 0
 	},
 /area/vtm)
+"fqD" = (
+/obj/structure/chair/office{
+	dir = 4
+	},
+/turf/open/floor/carpet/darkpack/greengold,
+/area/vtm/interior/endron_facility)
 "fqG" = (
 /obj/effect/turf_decal/bordur{
 	dir = 5
@@ -30796,26 +30797,6 @@
 "fuM" = (
 /turf/closed/indestructible/the_matrix,
 /area/vtm/outside/supply)
-"fuN" = (
-/obj/effect/mapping_helpers/door/access/kiasyd,
-/obj/structure/vampdoor/woodglass{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/door/autoname,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/lock_difficulty/six,
-/obj/effect/mapping_helpers/door/bash_difficulty/six,
-/obj/effect/turf_decal/siding/grey{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/grey{
-	dir = 8
-	},
-/obj/effect/landmark/navigate_destination{
-	location = "Historical Museum - West"
-	},
-/turf/open/floor/plating/rough,
-/area/vtm/interior/museum)
 "fuO" = (
 /obj/structure/hedge,
 /turf/open/floor/wood/smooth/old,
@@ -31102,15 +31083,6 @@
 	},
 /obj/effect/landmark/npcability,
 /turf/open/floor/plating/sidewalk,
-/area/vtm/outside/fishermanswharf/lower)
-"fxR" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/structure/railing{
-	dir = 8
-	},
-/turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/fishermanswharf/lower)
 "fxT" = (
 /obj/structure/closet,
@@ -32992,15 +32964,6 @@
 /obj/structure/vampdoor/reinf,
 /turf/open/floor/mineral/plastitanium,
 /area/vtm/interior/millennium_tower/f5)
-"fSo" = (
-/obj/structure/railing{
-	dir = 5
-	},
-/obj/effect/turf_decal/bordur/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "fSt" = (
 /obj/structure/chair/sofa/bench/tram,
 /turf/open/floor/city/circled/large,
@@ -33649,11 +33612,6 @@
 /obj/machinery/light/prince/directional/west,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
-"fYB" = (
-/obj/effect/turf_decal/bordur,
-/obj/effect/decal/cleanable/glass,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "fYD" = (
 /obj/structure/railing{
 	pixel_y = -2
@@ -33785,6 +33743,10 @@
 /obj/structure/chair/office/darkpack/black,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/clinic)
+"gae" = (
+/obj/effect/turf_decal/darkpack/endron/four,
+/turf/open/floor/iron/small,
+/area/vtm/interior/endron_facility/restricted)
 "gah" = (
 /obj/structure/roadsign/warningpedestrian,
 /turf/open/floor/plating/sidewalk/poor,
@@ -35909,6 +35871,15 @@
 	color = "#bfbfbf"
 	},
 /area/vtm/interior/millennium_tower)
+"gyE" = (
+/obj/structure/railing{
+	dir = 5
+	},
+/obj/effect/turf_decal/bordur/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "gyJ" = (
 /turf/open/floor/city/factory,
 /area/vtm/interior/jazzclub)
@@ -35919,6 +35890,18 @@
 	pixel_y = 6
 	},
 /turf/open/floor/wood/smooth/old,
+/area/vtm/interior/endron_facility/restricted)
+"gyY" = (
+/obj/structure/platform/lowwall/rich/window/reinforced,
+/obj/effect/decal/wallpaper/paper/fancy/red/low,
+/obj/structure/curtain/cloth/fancy{
+	pixel_y = 8
+	},
+/turf/closed/wall/vampwall/junk,
+/area/vtm/interior/shop/sanfran/cn_restaurant)
+"gze" = (
+/obj/effect/turf_decal/darkpack/endron/two,
+/turf/open/floor/iron/textured_edge,
 /area/vtm/interior/endron_facility/restricted)
 "gzg" = (
 /obj/structure/vampdoor/wood{
@@ -36811,18 +36794,6 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/penumbra/enoch)
-"gIP" = (
-/obj/structure/vampdoor/simple{
-	locked = 0;
-	lockpick_difficulty = 18
-	},
-/obj/effect/mapping_helpers/door/access/police,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
 "gIR" = (
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/sanfran/ph_gas)
@@ -37632,15 +37603,6 @@
 	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/tzimisce_manor)
-"gQX" = (
-/obj/effect/decal/fakelattice{
-	density = 0
-	},
-/turf/open/floor/plating/concrete{
-	color = "#bfbfbf"
-	},
-/turf/open/misc/dirt,
-/area/vtm/interior/sewer)
 "gQZ" = (
 /obj/effect/turf_decal/bordur{
 	dir = 8
@@ -38142,6 +38104,10 @@
 	},
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/tzimisce_manor)
+"gVH" = (
+/obj/effect/spawner/random/maintenance/dumpster,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "gVL" = (
 /obj/effect/landmark/npcwall,
 /turf/open/floor/plating/asphalt,
@@ -39016,14 +38982,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights/forest)
-"hfe" = (
-/obj/structure/table/wood,
-/obj/item/paper_bin{
-	pixel_y = 6
-	},
-/obj/item/pen,
-/turf/open/floor/carpet/darkpack/redsilver,
-/area/vtm/interior/hos)
 "hfg" = (
 /obj/structure/table,
 /obj/item/reagent_containers/cup/glass/bottle/beer/vampire,
@@ -39268,6 +39226,11 @@
 "hiv" = (
 /turf/open/openspace,
 /area/vtm/outside/fishermanswharf)
+"hix" = (
+/obj/effect/turf_decal/bordur,
+/obj/effect/decal/cleanable/glass,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "hiA" = (
 /obj/effect/turf_decal/bordur,
 /obj/effect/turf_decal/bordur{
@@ -41931,16 +41894,6 @@
 /obj/machinery/light/cold/directional/east,
 /turf/open/floor/wood/old,
 /area/vtm/interior/clinic/haven)
-"hJN" = (
-/obj/effect/decal/pallet,
-/obj/structure/closet/crate/large{
-	anchored = 1
-	},
-/turf/open/floor/plating/concrete{
-	color = "#bfbfbf"
-	},
-/turf/open/misc/dirt,
-/area/vtm/interior/millennium_tower)
 "hJQ" = (
 /obj/item/razor{
 	pixel_x = 14;
@@ -42345,10 +42298,6 @@
 /obj/effect/decal/cleanable/garbage,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/mansion)
-"hNn" = (
-/obj/structure/bonfire/fire_barrel,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "hNu" = (
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/pacificheights/community)
@@ -42667,13 +42616,6 @@
 /obj/structure/roofstuff/vent_end,
 /turf/open/floor/plating/roofwalk,
 /area/vtm/outside/financialdistrict)
-"hQr" = (
-/obj/structure/railing/corner,
-/obj/effect/turf_decal/bordur{
-	dir = 6
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "hQs" = (
 /obj/machinery/light/small/pink/directional/south,
 /turf/open/floor/plating/granite/black,
@@ -43006,6 +42948,15 @@
 	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower/f2)
+"hUl" = (
+/obj/effect/turf_decal/bordur{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "hUs" = (
 /obj/structure/vampipe{
 	icon_state = "piping32"
@@ -43662,6 +43613,10 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/house/sanfran/fh_10)
+"ibb" = (
+/obj/effect/turf_decal/darkpack/endron/three,
+/turf/open/floor/iron/textured_half,
+/area/vtm/interior/endron_facility/restricted)
 "ibd" = (
 /obj/structure/platform/lowwall/city/window/reinforced,
 /obj/structure/vampfence/rich{
@@ -44042,6 +43997,12 @@
 /obj/structure/flora/tree/vamp,
 /turf/open/misc/grass,
 /area/vtm/interior/bianchiBank)
+"ifm" = (
+/obj/structure/closet/cabinet,
+/obj/item/clothing/suit/vampire/bogatyr/captain,
+/obj/item/clothing/head/vampire/bogatyr/captain,
+/turf/open/floor/carpet/red,
+/area/vtm/interior/tzimisce_manor)
 "ifp" = (
 /mob/living/basic/pet/dog/wolf/kinfolk/black,
 /turf/open/misc/dirt,
@@ -45559,10 +45520,6 @@
 /obj/item/reagent_containers/cup/glass/drinkingglass/wine_glass,
 /turf/open/floor/wood/old,
 /area/vtm/interior/oldchurch)
-"iuV" = (
-/obj/effect/decal/cleanable/trash,
-/turf/open/misc/grass,
-/area/vtm/outside/ghetto)
 "ivf" = (
 /obj/structure/chair/wood/darkpack/red{
 	dir = 1
@@ -45730,10 +45687,6 @@
 	dir = 4
 	},
 /turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
-"iwH" = (
-/obj/effect/decal/cleanable/shreds,
-/turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
 "iwN" = (
 /obj/effect/landmark/npcwall,
@@ -46304,6 +46257,10 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
+"iCw" = (
+/obj/effect/turf_decal/darkpack/endron/six,
+/turf/open/floor/iron/small,
+/area/vtm/interior/endron_facility/restricted)
 "iCy" = (
 /obj/structure/chair/darkpack{
 	dir = 1
@@ -46419,6 +46376,15 @@
 	},
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
+"iDv" = (
+/obj/structure/railing{
+	dir = 6
+	},
+/obj/effect/turf_decal/bordur/corner{
+	dir = 4
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "iDw" = (
 /obj/machinery/light/directional/west,
 /obj/structure/railing{
@@ -47588,10 +47554,6 @@
 /obj/item/kirbyplants/random,
 /turf/open/floor/plating/granite,
 /area/vtm/interior/millennium_tower/f2)
-"iQA" = (
-/obj/effect/decal/cleanable/trash/books,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "iQC" = (
 /obj/structure/closet/cardboard,
 /obj/effect/decal/rugs,
@@ -47996,6 +47958,19 @@
 "iUA" = (
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/sanfran/fh_art_n)
+"iUF" = (
+/obj/structure/vampdoor/simple{
+	lock_id = "hunter";
+	lockpick_difficulty = 10;
+	dir = 1
+	},
+/obj/effect/mapping_helpers/door/access/hunter,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
+/obj/effect/mapping_helpers/door/lock_difficulty/five,
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/plating/sidewalkalt,
+/area/vtm/interior/oldchurch)
 "iUG" = (
 /obj/effect/decal/cleanable/blood,
 /obj/effect/turf_decal/stripes{
@@ -48061,6 +48036,15 @@
 /obj/effect/landmark/npcability,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
+"iVh" = (
+/obj/effect/turf_decal/bordur{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "iVl" = (
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalk/old,
@@ -48073,14 +48057,6 @@
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
-"iVo" = (
-/obj/effect/landmark/npcwall,
-/obj/structure/vampfence{
-	dir = 8
-	},
-/obj/structure/dumpster,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "iVp" = (
 /obj/machinery/light/small/directional/south,
 /obj/structure/ladder/manhole/up,
@@ -48214,6 +48190,10 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/shop/sanfran/fh_grocery)
+"iWK" = (
+/obj/effect/decal/cleanable/rubble,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "iWP" = (
 /obj/structure/chair/sofa/left/brown{
 	dir = 8
@@ -49155,6 +49135,15 @@
 	color = "#bfbfbf"
 	},
 /area/vtm)
+"jfE" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/effect/turf_decal/bordur{
+	dir = 4
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "jfO" = (
 /obj/structure/spacevine{
 	can_spread = 0;
@@ -49654,10 +49643,6 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/sanfran/fn_clothes_n)
-"jkR" = (
-/obj/effect/turf_decal/darkpack/endron/four,
-/turf/open/floor/iron/small,
-/area/vtm/interior/endron_facility/restricted)
 "jkT" = (
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/sewer)
@@ -49975,10 +49960,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/fishermanswharf/ghetto)
-"jmY" = (
-/turf/open/floor/wood/smooth/old,
-/turf/closed/wall/vampwall/metal,
-/area/vtm/interior/endron_facility/restricted)
 "jna" = (
 /turf/open/floor/plating/concrete,
 /area/vtm/outside/pacificheights/community)
@@ -50941,10 +50922,6 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights/community)
-"jwA" = (
-/obj/effect/spawner/random/maintenance/dumpster,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "jwB" = (
 /obj/effect/turf_decal/siding/grey,
 /obj/structure/railing,
@@ -51711,19 +51688,6 @@
 /obj/item/reagent_containers/condiment/pack/bbqsauce,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/house/sanfran/fh_7)
-"jEc" = (
-/obj/structure/railing{
-	dir = 4
-	},
-/obj/structure/railing/corner/end{
-	dir = 8
-	},
-/obj/effect/turf_decal/bordur/corner{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/litter,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "jEd" = (
 /obj/effect/spawner/random/occult/artifact,
 /obj/structure/sign/painting/library_secure{
@@ -52396,18 +52360,6 @@
 /obj/effect/turf_decal/bordur,
 /turf/open/misc/grass,
 /area/vtm/outside/pacificheights/forest)
-"jMq" = (
-/obj/effect/turf_decal/siding/wideplating/dark{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock,
-/obj/structure/vampdoor/reinf,
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/plating/sidewalk/old,
-/area/vtm/interior/tzimisce_manor)
 "jMv" = (
 /obj/effect/turf_decal/asphaltline/alt{
 	dir = 8
@@ -53369,11 +53321,6 @@
 /obj/item/food/grown/berries,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/salubri)
-"jWw" = (
-/obj/structure/table/wood,
-/obj/item/storage/bag/books,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/hos)
 "jWy" = (
 /obj/structure/table/wood,
 /obj/machinery/light/small/directional/north,
@@ -54596,19 +54543,6 @@
 /obj/structure/table,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/anarch/basement)
-"kjS" = (
-/obj/structure/vampdoor/simple{
-	lock_id = "hunter";
-	lockpick_difficulty = 10;
-	dir = 1
-	},
-/obj/effect/mapping_helpers/door/access/hunter,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/bash_difficulty/five,
-/obj/effect/mapping_helpers/door/lock_difficulty/five,
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/plating/sidewalkalt,
-/area/vtm/interior/oldchurch)
 "kjZ" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
@@ -54650,6 +54584,13 @@
 /obj/structure/curtain,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower/f3)
+"kkp" = (
+/obj/effect/turf_decal/bordur{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/rubble,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "kkr" = (
 /obj/structure/chair/office/darkpack/green,
 /obj/effect/landmark/start/darkpack/citizen/red_news,
@@ -55171,6 +55112,13 @@
 /obj/structure/roofstuff/alt1,
 /turf/open/floor/plating/roofwalk,
 /area/vtm/outside/financialdistrict)
+"krz" = (
+/obj/structure/railing{
+	dir = 10
+	},
+/obj/effect/turf_decal/bordur/corner,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "krA" = (
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/siding/white{
@@ -55923,6 +55871,10 @@
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/oldchurch)
+"kyS" = (
+/obj/effect/turf_decal/darkpack/endron,
+/turf/open/floor/plating/concrete,
+/area/vtm/outside/pacificheights/forest)
 "kyW" = (
 /turf/closed/wall/vampwall/brick_old,
 /area/vtm/interior/house/sanfran/fh_1)
@@ -55984,15 +55936,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/oldchurch)
-"kzA" = (
-/obj/structure/railing{
-	dir = 4
-	},
-/obj/effect/turf_decal/bordur{
-	dir = 4
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "kzH" = (
 /obj/effect/decal/cleanable/blood/oil,
 /obj/structure/railing,
@@ -56656,11 +56599,6 @@
 /obj/effect/decal/wallpaper/red,
 /turf/closed/wall/vampwall/bar,
 /area/vtm/interior/anarch)
-"kGi" = (
-/obj/effect/decal/wallpaper/stone,
-/turf/closed/wall/vampwall/rich,
-/turf/closed/wall/vampwall/rich,
-/area/vtm/interior/millennium_tower/f5)
 "kGl" = (
 /turf/open/water/beach/vamp/deep,
 /area/vtm/interior/cog/caern)
@@ -56677,6 +56615,10 @@
 /obj/item/pen,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/clinic)
+"kGx" = (
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/ghetto)
 "kGC" = (
 /obj/structure/bed/maint,
 /turf/open/floor/plating/rough/cave,
@@ -56750,6 +56692,10 @@
 	},
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
+"kHw" = (
+/obj/effect/decal/cleanable/wrapping,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "kHA" = (
 /obj/effect/turf_decal/bordur/corner{
 	dir = 4
@@ -56818,6 +56764,11 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/sanfran/fn_baco_n)
+"kIh" = (
+/obj/effect/decal/graffiti,
+/obj/effect/decal/cleanable/molten_object,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "kIj" = (
 /obj/structure/vampfence/rich{
 	dir = 4
@@ -57266,6 +57217,18 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/fishermanswharf)
+"kNV" = (
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock,
+/obj/structure/vampdoor/reinf,
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/plating/sidewalk/old,
+/area/vtm/interior/tzimisce_manor)
 "kNX" = (
 /obj/structure/easel,
 /obj/item/canvas/nineteen_nineteen{
@@ -59252,6 +59215,11 @@
 /obj/structure/trafficlight,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/financialdistrict)
+"lgE" = (
+/obj/effect/decal/cleanable/vomit,
+/obj/effect/decal/cleanable/garbage,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "lgJ" = (
 /obj/effect/mapping_helpers/door/lock,
 /obj/structure/vampdoor/old,
@@ -59572,6 +59540,16 @@
 /obj/structure/bookcase/random,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f5)
+"lkQ" = (
+/obj/structure/vampdoor/simple{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/dirt{
+	dir = 4
+	},
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/cog/pantry)
 "llb" = (
 /obj/structure/closet/crate/bin,
 /turf/open/floor/wood/smooth/old,
@@ -61465,10 +61443,6 @@
 	},
 /turf/open/openspace,
 /area/vtm/interior/anarch)
-"lDR" = (
-/obj/effect/turf_decal/darkpack/endron/six,
-/turf/open/floor/iron/small,
-/area/vtm/interior/endron_facility/restricted)
 "lDT" = (
 /obj/effect/turf_decal/stock{
 	dir = 4
@@ -62431,6 +62405,10 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
+"lNw" = (
+/obj/effect/decal/cleanable/plastic,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "lNA" = (
 /turf/open/floor/city/toilet,
 /area/vtm/interior/house/sanfran/us_6)
@@ -62663,6 +62641,15 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
+"lQe" = (
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/effect/turf_decal/bordur{
+	dir = 1
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "lQh" = (
 /obj/machinery/vending/cola{
 	pixel_y = 20
@@ -62672,6 +62659,12 @@
 "lQn" = (
 /turf/open/misc/dirt,
 /area/vtm/outside/forest)
+"lQo" = (
+/obj/effect/turf_decal/darkpack/endron/seven,
+/turf/open/floor/iron/textured_half{
+	dir = 1
+	},
+/area/vtm/interior/endron_facility/restricted)
 "lQw" = (
 /obj/structure/hedge,
 /obj/structure/railing{
@@ -64157,10 +64150,6 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm)
-"mer" = (
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/financialdistrict)
 "mes" = (
 /turf/closed/wall/vampwall/junk/alt,
 /area/vtm/interior/house/sanfran/gh_12)
@@ -66099,6 +66088,22 @@
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/pacificheights)
+"mxS" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/vampdoor/wood{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/door/access/pentex,
+/obj/effect/mapping_helpers/door/lock_difficulty/seven,
+/obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/vip_barrier/endron{
+	dir = 4
+	},
+/turf/open/floor/city/plating,
+/area/vtm/interior/endron_facility)
 "mxX" = (
 /obj/effect/decal/support,
 /turf/open/floor/plating/sidewalk/poor,
@@ -66226,13 +66231,6 @@
 /obj/effect/decal/rugs,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/graveyard)
-"mzk" = (
-/obj/effect/decal/fakelattice{
-	density = 0
-	},
-/turf/open/floor/plating/rough,
-/turf/open/floor/plating/rough,
-/area/vtm/interior/millennium_tower)
 "mzl" = (
 /obj/structure/mannequin/plastic,
 /turf/open/floor/wood/smooth/old,
@@ -67951,17 +67949,6 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
-"mQZ" = (
-/obj/structure/railing{
-	dir = 8
-	},
-/obj/structure/railing/corner/end{
-	dir = 4
-	},
-/obj/effect/turf_decal/bordur/corner,
-/obj/effect/decal/cleanable/trash,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "mRd" = (
 /obj/structure/table,
 /obj/item/restraints/handcuffs,
@@ -67981,10 +67968,6 @@
 /obj/structure/roadsign/street,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
-"mRk" = (
-/obj/effect/turf_decal/darkpack/endron/two,
-/turf/open/floor/iron/textured_edge,
-/area/vtm/interior/endron_facility/restricted)
 "mRl" = (
 /obj/effect/turf_decal/siding/wood/light/corner,
 /turf/open/floor/carpet/darkpack/redsilver,
@@ -68406,10 +68389,6 @@
 /obj/structure/flora/bush/flowers_yw,
 /turf/open/misc/grass/nosmooth,
 /area/vtm/interior/laundromat/basement)
-"mVM" = (
-/obj/structure/vampdoor/wood,
-/turf/closed/wall/vampwall/redbrick,
-/area/vtm/interior/police/fed)
 "mVW" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -69689,10 +69668,6 @@
 	},
 /turf/open/floor/city/plating,
 /area/vtm/interior/endron_facility/restricted)
-"nic" = (
-/obj/effect/decal/cleanable/vomit,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "nih" = (
 /obj/item/kirbyplants/darkpack/random,
 /turf/open/floor/wood/old,
@@ -70009,10 +69984,6 @@
 	},
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/setite)
-"nno" = (
-/obj/effect/decal/cleanable/rubble,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "nnp" = (
 /obj/structure/vampipe{
 	icon_state = "piping32"
@@ -70453,6 +70424,11 @@
 	},
 /turf/open/water/bloodwave,
 /area/vtm/interior/chantry/basement)
+"nsA" = (
+/obj/effect/decal/cleanable/litter,
+/obj/effect/decal/cleanable/plastic,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "nsB" = (
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/ten,
@@ -72047,6 +72023,9 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/sanfran/fn_baco_n)
+"nIG" = (
+/turf/open/floor/carpet/darkpack/greengold,
+/area/vtm/interior/endron_facility)
 "nIJ" = (
 /obj/structure/roofstuff/alt2{
 	pixel_y = 5
@@ -72776,6 +72755,10 @@
 /obj/effect/decal/cleanable/cardboard,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/millennium_tower)
+"nQa" = (
+/obj/effect/decal/cleanable/vomit,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "nQb" = (
 /obj/structure/glowshroom/single,
 /turf/open/floor/plating/rough/cave,
@@ -73796,6 +73779,19 @@
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights/community)
+"oaL" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/pc/bank/etf{
+	pixel_x = -7;
+	pixel_y = 10
+	},
+/obj/item/paper_bin{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/effect/mapping_helpers/pc/network_id/bianchi,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/bianchiBank)
 "oaT" = (
 /obj/machinery/oven/range,
 /turf/open/floor/city/toilet,
@@ -74395,10 +74391,6 @@
 	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/cog/caern)
-"ogN" = (
-/obj/effect/decal/cleanable/glass,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "ogO" = (
 /obj/effect/landmark/npcwall,
 /turf/open/floor/plating/rough/cave,
@@ -74680,10 +74672,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/carpet/darkpack/blacksilver,
 /area/vtm/interior/nosferatu_office)
-"ojr" = (
-/obj/effect/decal/dirt_pile,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "ojw" = (
 /obj/structure/flora/bush/lavendergrass/style_random,
 /obj/structure/vampfence/rich{
@@ -75469,6 +75457,15 @@
 	desc = "Острая вода нагревается благодаря какому-то сомнительному источнику тепла, возможно, геотермальному источнику тепла глубоко под землей. Что бы это ни было, плавать здесь \"безопасно\", и вы даже можете мельком увидеть, как в воде плавают какие-то внутренности."
 	},
 /area/vtm/interior/clinic/haven)
+"orn" = (
+/obj/effect/turf_decal/bordur/corner{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 5
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "orp" = (
 /obj/structure/railing{
 	dir = 4
@@ -76678,6 +76675,11 @@
 /obj/effect/landmark/latejoin_masquerade,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/sewer/nosferatu_town)
+"oDm" = (
+/obj/effect/decal/cleanable/cardboard,
+/obj/effect/decal/cleanable/rubble,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "oDo" = (
 /turf/open/floor/iron/stairs/medium,
 /area/vtm/interior/house/sanfran/ut_3)
@@ -76978,6 +76980,10 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/fishermanswharf)
+"oHk" = (
+/obj/effect/decal/dirt_pile,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "oHp" = (
 /obj/effect/mob_spawn/corpse/human/ciz4,
 /turf/open/floor/plating/rough/cave,
@@ -77415,10 +77421,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/giovanni/basement)
-"oMr" = (
-/obj/machinery/photocopier/prebuilt,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/chantry)
 "oMt" = (
 /obj/structure/sink/directional/south,
 /turf/open/floor/city/church,
@@ -79034,6 +79036,16 @@
 	},
 /turf/open/misc/dirt,
 /area/vtm/outside/pacificheights)
+"peX" = (
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/machinery/computer/libraryconsole/bookmanagement{
+	pixel_y = 10
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/chantry)
 "peY" = (
 /obj/effect/decal/wallpaper/paper/fancy/red,
 /turf/closed/wall/vampwall/rich/old,
@@ -79201,6 +79213,11 @@
 /obj/effect/decal/rugs,
 /turf/open/floor/city/plating,
 /area/vtm/interior/endron_facility/restricted)
+"pgR" = (
+/obj/effect/landmark/npcwall,
+/obj/effect/decal/cleanable/trash/big,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "pgS" = (
 /obj/machinery/light/directional/north,
 /turf/open/floor/city/circled,
@@ -79932,6 +79949,13 @@
 /obj/effect/decal/graffiti/large,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
+"poM" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/libraryconsole/bookmanagement/corax{
+	pixel_y = 10
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "poP" = (
 /obj/structure/vampdoor/reinf{
 	locked = 1;
@@ -80347,6 +80371,10 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/laundromat/basement)
+"psV" = (
+/mob/living/carbon/human/npc/bouncer/endron,
+/turf/open/floor/wood/old,
+/area/vtm/interior/endron_facility)
 "ptb" = (
 /obj/effect/landmark/start/darkpack/primogen/banu,
 /obj/structure/chair/comfy/darkpack/green{
@@ -81055,6 +81083,10 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police/fed)
+"pAi" = (
+/obj/effect/decal/cleanable/shreds,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "pAk" = (
 /obj/effect/decal/carpet{
 	icon_state = "greencarpet";
@@ -81160,14 +81192,6 @@
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
-"pBg" = (
-/obj/structure/vampdoor/simple{
-	dir = 4;
-	lock_id = "church"
-	},
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/plating/sidewalkalt,
-/area/vtm/interior/church)
 "pBi" = (
 /obj/structure/ladder/manhole/up,
 /turf/open/floor/wood/smooth/old,
@@ -81300,6 +81324,19 @@
 /obj/structure/city_map,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/financialdistrict)
+"pCq" = (
+/obj/structure/vampdoor/woodglass{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark{
+	dir = 8
+	},
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/museum)
 "pCw" = (
 /obj/structure/railing{
 	dir = 1;
@@ -81639,10 +81676,6 @@
 /obj/structure/sign/flag/anarchy/directional/north,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/anarch/basement)
-"pGl" = (
-/obj/effect/turf_decal/darkpack/endron/three,
-/turf/open/floor/iron/textured_half,
-/area/vtm/interior/endron_facility/restricted)
 "pGm" = (
 /obj/structure/table/wood,
 /obj/structure/mirror{
@@ -82361,15 +82394,6 @@
 	},
 /turf/open/floor/plating/roofwalk,
 /area/vtm/outside/fishermanswharf)
-"pNZ" = (
-/obj/effect/turf_decal/bordur/corner{
-	dir = 4
-	},
-/obj/structure/railing{
-	dir = 6
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "pOb" = (
 /obj/effect/landmark/npcactivity,
 /turf/open/floor/plating/sidewalk,
@@ -82623,13 +82647,6 @@
 /mob/living/carbon/human/npc/hobo,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
-"pQA" = (
-/obj/structure/vampdoor/wood,
-/obj/effect/mapping_helpers/door/access/clerk,
-/obj/effect/mapping_helpers/door/unlock,
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/mineral/plastitanium,
-/area/vtm/interior/millennium_tower/f2)
 "pQH" = (
 /obj/structure/railing{
 	dir = 8;
@@ -83477,6 +83494,10 @@
 /obj/machinery/light/warm/directional/north,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/endron_facility/restricted)
+"pYT" = (
+/obj/effect/decal/cleanable/trash/big,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "pYW" = (
 /obj/structure/vampdoor/glass{
 	dir = 4;
@@ -84079,6 +84100,26 @@
 /obj/structure/table/wood/fancy/red,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/jazzclub)
+"qeD" = (
+/obj/effect/mapping_helpers/door/access/kiasyd,
+/obj/structure/vampdoor/woodglass{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/door/autoname,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
+/obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/effect/turf_decal/siding/grey{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/grey{
+	dir = 8
+	},
+/obj/effect/landmark/navigate_destination{
+	location = "Historical Museum - West"
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/museum)
 "qeF" = (
 /obj/effect/turf_decal/trimline/dark_green/filled/line{
 	dir = 5
@@ -84493,15 +84534,6 @@
 /obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/iron/dark/textured,
 /area/vtm/interior/endron_facility/restricted)
-"qiO" = (
-/obj/structure/railing{
-	dir = 1
-	},
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "qiR" = (
 /obj/effect/turf_decal/darkpack/grass/corner{
 	dir = 8
@@ -86120,11 +86152,6 @@
 	},
 /turf/open/floor/carpet/purple,
 /area/vtm/interior/shop/sanfran/cn_casino)
-"qyO" = (
-/obj/effect/decal/cleanable/litter,
-/obj/effect/decal/cleanable/plastic,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "qyQ" = (
 /obj/structure/table/wood,
 /obj/structure/mirror{
@@ -86379,12 +86406,6 @@
 /obj/effect/turf_decal/siding/dark/corner,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/jazzclub)
-"qAI" = (
-/obj/effect/turf_decal/darkpack/endron/five,
-/turf/open/floor/iron/textured_half{
-	dir = 1
-	},
-/area/vtm/interior/endron_facility/restricted)
 "qAK" = (
 /obj/machinery/light/small/directional/north,
 /obj/structure/toilet,
@@ -87408,16 +87429,6 @@
 "qLs" = (
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/cog/pantry)
-"qLt" = (
-/obj/structure/table/wood,
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
-	},
-/obj/machinery/computer/libraryconsole/bookmanagement{
-	pixel_y = 10
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/chantry)
 "qLu" = (
 /obj/structure/rack,
 /obj/item/assembly/timer,
@@ -88438,11 +88449,6 @@
 /obj/machinery/light/prince/directional/south,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/chantry)
-"qVE" = (
-/obj/effect/landmark/npcwall,
-/obj/effect/decal/cleanable/trash/big,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "qVJ" = (
 /obj/effect/decal/cleanable/garbage,
 /obj/effect/decal/graffiti,
@@ -89133,6 +89139,15 @@
 /obj/structure/ladder/manhole/down,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/fishermanswharf/lower)
+"rdp" = (
+/obj/effect/decal/pallet,
+/obj/structure/closet/crate/large,
+/mob/living/basic/mouse/vampire,
+/mob/living/basic/mouse/vampire,
+/turf/open/floor/plating/concrete{
+	color = "#bfbfbf"
+	},
+/area/vtm/interior/millennium_tower)
 "rdC" = (
 /obj/structure/table/wood,
 /obj/item/food/grown/cannabis,
@@ -89403,6 +89418,13 @@
 	},
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sabbat_lair)
+"rfU" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/pc{
+	dir = 4
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/chantry)
 "rfX" = (
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 4
@@ -89824,10 +89846,6 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower/f3)
-"rkr" = (
-/turf/closed/wall/vampwall/rich,
-/turf/closed/wall/vampwall/rich,
-/area/vtm/interior/millennium_tower/f5)
 "rkx" = (
 /obj/item/food/grown/flower/poppy/lily,
 /turf/open/water/hot_spring,
@@ -91906,11 +91924,6 @@
 	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/techshop)
-"rFd" = (
-/obj/effect/turf_decal/bordur,
-/obj/structure/railing,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "rFo" = (
 /obj/structure/flora/darkpack_flower/yerba,
 /turf/open/misc/grass,
@@ -93235,6 +93248,10 @@
 	},
 /turf/open/floor/city/industrial,
 /area/vtm/interior/clinic/haven)
+"rSd" = (
+/obj/effect/decal/cleanable/plastic,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "rSe" = (
 /obj/effect/decal/cleanable/cardboard,
 /turf/open/floor/plating/rough/cave,
@@ -93400,15 +93417,6 @@
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/chinatown)
-"rTS" = (
-/obj/effect/turf_decal/bordur/corner{
-	dir = 8
-	},
-/obj/structure/railing{
-	dir = 9
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "rTV" = (
 /obj/structure/guncase,
 /obj/item/ammo_box/darkpack/c44,
@@ -94575,13 +94583,6 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron/small,
 /area/vtm/interior/endron_facility/restricted)
-"sdy" = (
-/obj/structure/railing{
-	dir = 10
-	},
-/obj/effect/turf_decal/bordur/corner,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "sdA" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 6
@@ -94868,6 +94869,10 @@
 /obj/item/clothing/suit/apron/chef,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/setite)
+"sgb" = (
+/obj/structure/bonfire/fire_barrel,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "sgd" = (
 /obj/structure/table/wood/fancy/red,
 /obj/item/storage/bag/books,
@@ -95505,14 +95510,6 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/financialdistrict)
-"smv" = (
-/obj/effect/decal/cleanable/plastic,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
-"smw" = (
-/obj/darkpack_car/scooter,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/fishermanswharf/lower)
 "smy" = (
 /turf/closed/wall/vampwall/rock{
 	density = 0;
@@ -95737,6 +95734,16 @@
 /obj/effect/turf_decal/bordur,
 /turf/open/water,
 /area/vtm/outside/pacificheights/old)
+"sos" = (
+/obj/structure/vampdoor/glass,
+/obj/effect/turf_decal/bordur{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/door/unlock,
+/obj/effect/mapping_helpers/door/autoname,
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/wood/smooth,
+/area/vtm/interior/shop/sanfran/ph_camp)
 "sot" = (
 /obj/effect/turf_decal/asphaltline/stop{
 	dir = 1;
@@ -95840,10 +95847,6 @@
 /obj/item/reagent_containers/cup/glass/bottle/beer/vampire,
 /turf/open/floor/plating,
 /area/vtm/interior/house/sanfran/ph_14)
-"spS" = (
-/obj/structure/dumpster,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "spU" = (
 /obj/effect/landmark/npcwall,
 /obj/structure/flora/bush/sparsegrass/style_random,
@@ -96948,6 +96951,15 @@
 /obj/effect/landmark/npcwall,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/financialdistrict)
+"sBo" = (
+/obj/structure/railing{
+	dir = 9
+	},
+/obj/effect/turf_decal/bordur/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "sBp" = (
 /obj/structure/vampfence{
 	dir = 8
@@ -96960,10 +96972,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_11)
-"sBy" = (
-/obj/effect/decal/cleanable/wrapping,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "sBC" = (
 /obj/structure/chair/comfy/darkpack/green{
 	dir = 8
@@ -97019,11 +97027,6 @@
 /obj/item/kirbyplants/random,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/pacificheights)
-"sBR" = (
-/obj/effect/decal/graffiti,
-/obj/darkpack_car/scooter,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/fishermanswharf/lower)
 "sBT" = (
 /obj/item/vampire_stake,
 /obj/item/vampire_stake,
@@ -97554,6 +97557,13 @@
 /obj/item/seeds/poppy/geranium,
 /turf/open/misc/grass,
 /area/vtm/outside/unionsquare)
+"sHO" = (
+/obj/structure/railing/corner,
+/obj/effect/turf_decal/bordur{
+	dir = 6
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "sIa" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 8
@@ -98388,10 +98398,6 @@
 /obj/machinery/light/dim/directional/north,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights/old)
-"sRx" = (
-/mob/living/carbon/human/npc/bouncer/endron,
-/turf/open/floor/wood/old,
-/area/vtm/interior/endron_facility)
 "sRB" = (
 /obj/structure/roadsign/warningtrafficlight,
 /turf/open/floor/plating/sidewalk,
@@ -98455,6 +98461,13 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/fishermanswharf)
+"sSj" = (
+/obj/structure/vampdoor/wood,
+/obj/effect/mapping_helpers/door/access/clerk,
+/obj/effect/mapping_helpers/door/unlock,
+/obj/effect/landmark/navigate_destination,
+/turf/open/floor/mineral/plastitanium,
+/area/vtm/interior/millennium_tower/f2)
 "sSk" = (
 /obj/structure/table/wood/fancy/red,
 /turf/open/floor/carpet/darkpack/redsilver,
@@ -98510,15 +98523,6 @@
 /obj/effect/realistic_fog/dense/strong,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/clinic/haven)
-"sSP" = (
-/obj/effect/turf_decal/bordur/corner{
-	dir = 1
-	},
-/obj/structure/railing{
-	dir = 5
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "sSQ" = (
 /obj/machinery/light/small/directional/north,
 /obj/structure/dresser,
@@ -98787,6 +98791,19 @@
 /obj/structure/vampfence,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
+"sVL" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/structure/railing/corner/end{
+	dir = 8
+	},
+/obj/effect/turf_decal/bordur/corner{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/litter,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "sVM" = (
 /obj/structure/chair/plastic/darkpack{
 	dir = 4
@@ -99179,6 +99196,12 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
+"sZZ" = (
+/obj/effect/turf_decal/darkpack/endron/five,
+/turf/open/floor/iron/textured_half{
+	dir = 1
+	},
+/area/vtm/interior/endron_facility/restricted)
 "tad" = (
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/wood/smooth/old,
@@ -99247,14 +99270,6 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/financialdistrict)
-"taB" = (
-/obj/structure/platform/lowwall/rich/window/reinforced,
-/obj/effect/decal/wallpaper/paper/fancy/red/low,
-/obj/structure/curtain/cloth/fancy{
-	pixel_y = 8
-	},
-/turf/open/space/basic,
-/area/vtm/interior/shop/sanfran/cn_restaurant)
 "taD" = (
 /obj/structure/closet/cabinet,
 /obj/item/clothing/suit/hooded/robes/magister,
@@ -99536,6 +99551,13 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/endron_facility/plant)
+"tdt" = (
+/obj/effect/turf_decal/bordur/corner,
+/obj/structure/railing{
+	dir = 10
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "tdv" = (
 /turf/closed/wall/vampwall/market,
 /area/vtm/interior/penumbra/enoch)
@@ -100092,12 +100114,6 @@
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/sanfran/fh_gumma_s)
-"tja" = (
-/obj/structure/chair/office{
-	dir = 4
-	},
-/turf/open/floor/carpet/darkpack/greengold,
-/area/vtm/interior/endron_facility)
 "tjc" = (
 /obj/structure/flora/bush/flowers_yw/style_random,
 /turf/open/misc/grass,
@@ -101839,6 +101855,15 @@
 /obj/item/knife/plastic,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
+"tBK" = (
+/obj/effect/turf_decal/bordur/corner{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 9
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "tBL" = (
 /obj/structure/toilet{
 	dir = 4;
@@ -101936,6 +101961,11 @@
 /obj/item/storage/box/syringes,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police/morgue)
+"tCx" = (
+/obj/effect/decal/graffiti,
+/obj/effect/decal/cleanable/plastic,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "tCy" = (
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/roofwalk,
@@ -102263,15 +102293,6 @@
 /obj/structure/flora/bush/lavendergrass/style_random,
 /turf/open/misc/grass,
 /area/vtm/graveyard)
-"tFf" = (
-/obj/effect/decal/fakelattice{
-	density = 0
-	},
-/turf/open/floor/plating/concrete{
-	color = "#bfbfbf"
-	},
-/turf/open/misc/dirt,
-/area/vtm/interior/millennium_tower)
 "tFh" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -102789,6 +102810,11 @@
 	},
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/museum)
+"tKx" = (
+/obj/structure/dumpster,
+/obj/effect/spawner/random/maintenance/dumpster,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "tKz" = (
 /obj/structure/table/wood/fancy/red,
 /obj/effect/decal/painting/second{
@@ -103159,15 +103185,6 @@
 "tOM" = (
 /turf/open/water/beach,
 /area/vtm/outside/chinatown)
-"tOS" = (
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/obj/structure/railing{
-	dir = 1
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "tOU" = (
 /obj/structure/chair/darkpack{
 	dir = 4
@@ -103955,6 +103972,10 @@
 /obj/effect/decal/cleanable/garbage,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
+"tXv" = (
+/obj/effect/decal/cleanable/trash,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/ghetto)
 "tXx" = (
 /mob/living/basic/szlachta/tanker/hostile,
 /turf/open/floor/plating/concrete,
@@ -104313,6 +104334,15 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/hotel)
+"uaK" = (
+/obj/effect/turf_decal/bordur/corner{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 6
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/fishermanswharf/lower)
 "uaM" = (
 /turf/open/floor/city/industrial/large,
 /area/vtm/interior/shop/sanfran/fh_hardware)
@@ -108599,10 +108629,6 @@
 /obj/item/toy/cards/deck/cas/black,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/shop/sanfran/cn_laundromat)
-"uUf" = (
-/obj/effect/turf_decal/darkpack/endron/one,
-/turf/open/floor/iron/textured_half,
-/area/vtm/interior/endron_facility/restricted)
 "uUh" = (
 /obj/structure/vampdoor/simple{
 	lock_id = "lasombra";
@@ -109653,6 +109679,11 @@
 /obj/structure/flora/rock/pile/darkpack,
 /turf/open/misc/dirt,
 /area/vtm/outside/pacificheights/forest)
+"vep" = (
+/obj/effect/decal/graffiti,
+/obj/darkpack_car/scooter,
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/fishermanswharf/lower)
 "veq" = (
 /obj/effect/turf_decal/siding/wideplating/green{
 	dir = 5
@@ -110495,15 +110526,6 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer/nosferatu_warren)
-"vmL" = (
-/obj/structure/railing{
-	dir = 9
-	},
-/obj/effect/turf_decal/bordur/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "vmO" = (
 /obj/structure/table/wood,
 /obj/item/taperecorder{
@@ -110796,11 +110818,6 @@
 /obj/structure/chair/comfy/darkpack/dark,
 /turf/open/floor/city/church,
 /area/vtm/interior/church/haven)
-"vpV" = (
-/obj/structure/railing,
-/obj/effect/turf_decal/bordur,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "vpZ" = (
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/city/toilet,
@@ -110906,6 +110923,10 @@
 	density = 0
 	},
 /area/vtm/interior/tzimisce_manor)
+"vqV" = (
+/obj/effect/decal/cleanable/vomit,
+/turf/open/misc/grass,
+/area/vtm/outside/ghetto)
 "vqZ" = (
 /obj/effect/turf_decal/bordur{
 	dir = 8
@@ -111756,21 +111777,6 @@
 	},
 /turf/open/floor/city/plating,
 /area/vtm/interior/shop/sanfran/gh_guns)
-"vAq" = (
-/obj/structure/closet/crate/large{
-	pixel_y = -21;
-	pixel_x = 17;
-	anchored = 1;
-	density = 0
-	},
-/obj/effect/decal/fakelattice{
-	density = 0
-	},
-/turf/open/floor/plating/concrete{
-	color = "#bfbfbf"
-	},
-/turf/open/misc/dirt,
-/area/vtm/interior/millennium_tower)
 "vAr" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/sink/directional/south,
@@ -112450,9 +112456,6 @@
 	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/clinic/haven)
-"vGP" = (
-/turf/open/floor/carpet/darkpack/greengold,
-/area/vtm/interior/endron_facility)
 "vGR" = (
 /obj/machinery/light/directional/north,
 /turf/open/floor/wood/smooth/old,
@@ -113562,13 +113565,6 @@
 /obj/machinery/light/red/directional/north,
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/glasswalker)
-"vRc" = (
-/obj/structure/closet/cabinet,
-/obj/item/clothing/suit/vampire/bogatyr/captain,
-/obj/item/clothing/head/vampire/bogatyr/captain,
-/obj/structure/closet/cabinet,
-/turf/open/floor/carpet/red,
-/area/vtm/interior/tzimisce_manor)
 "vRg" = (
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/tzimisce_manor)
@@ -114379,13 +114375,6 @@
 /obj/machinery/telecomms/hub,
 /turf/open/floor/circuit,
 /area/vtm/interior/techshop)
-"vXA" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/rubble,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "vXE" = (
 /obj/machinery/griddle,
 /turf/open/floor/city/toilet,
@@ -116018,6 +116007,14 @@
 	dir = 1
 	},
 /turf/open/floor/plating/roofwalk,
+/area/vtm/outside/ghetto)
+"woe" = (
+/obj/effect/landmark/npcwall,
+/obj/structure/vampfence{
+	dir = 8
+	},
+/obj/structure/dumpster,
+/turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "wof" = (
 /obj/structure/table/wood/fancy/black,
@@ -117970,10 +117967,6 @@
 /obj/structure/roadsign/speedlimit25,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/financialdistrict)
-"wIH" = (
-/obj/effect/decal/cleanable/trash/big,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "wIJ" = (
 /obj/machinery/microwave{
 	desc = "Как-то умудряется готовить и кипятить всякое.";
@@ -122315,10 +122308,6 @@
 	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/outside/pacificheights/forest)
-"xzz" = (
-/obj/effect/decal/cleanable/plastic,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "xzD" = (
 /obj/machinery/light/prince/directional/east,
 /turf/open/floor/carpet/darkpack,
@@ -122415,13 +122404,6 @@
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/park)
-"xAM" = (
-/obj/effect/turf_decal/bordur/corner,
-/obj/structure/railing{
-	dir = 10
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "xAO" = (
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/wood/smooth/old,
@@ -122472,15 +122454,6 @@
 /obj/machinery/light/small/red/directional/west,
 /turf/open/water/bloodwave,
 /area/vtm/interior/giovanni/basement)
-"xBq" = (
-/obj/structure/railing{
-	dir = 8
-	},
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
 "xBu" = (
 /obj/structure/vampstatue,
 /turf/open/floor/city/church,
@@ -123052,18 +123025,6 @@
 /obj/effect/decal/graffiti,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior)
-"xHl" = (
-/obj/effect/decal/pallet,
-/obj/structure/closet/crate/large{
-	anchored = 1
-	},
-/obj/structure/closet/crate/large{
-	anchored = 1;
-	pixel_y = 12;
-	pixel_x = 8
-	},
-/turf/open/floor/plating/roofwalk,
-/area/vtm/interior/endron_facility/helipad)
 "xHp" = (
 /obj/machinery/light/prince/directional/south,
 /turf/open/floor/wood/smooth,
@@ -123829,28 +123790,6 @@
 "xNF" = (
 /turf/open/floor/city/circled,
 /area/vtm/interior/shop/sanfran/fh_gas)
-"xNJ" = (
-/obj/effect/turf_decal/bordur{
-	dir = 4
-	},
-/obj/structure/railing{
-	dir = 4
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/fishermanswharf/lower)
-"xNK" = (
-/obj/structure/vampdoor/woodglass{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 8
-	},
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/plating/rough,
-/area/vtm/interior/museum)
 "xNR" = (
 /obj/machinery/light/prince/directional/north,
 /obj/structure/bookcase/random,
@@ -123871,6 +123810,11 @@
 	},
 /turf/open/floor/plating/roofwalk,
 /area/vtm/interior/endron_facility/restricted)
+"xOd" = (
+/obj/structure/table/wood,
+/obj/item/storage/bag/books,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "xOj" = (
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/sidewalk/poor,
@@ -124942,16 +124886,6 @@
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/hotel)
-"yaT" = (
-/obj/effect/decal/pallet,
-/obj/structure/closet/crate/large,
-/mob/living/basic/mouse/vampire,
-/mob/living/basic/mouse/vampire,
-/turf/open/floor/plating/concrete{
-	color = "#bfbfbf"
-	},
-/turf/open/misc/dirt,
-/area/vtm/interior/millennium_tower)
 "yaU" = (
 /obj/structure/railing{
 	dir = 1;
@@ -125928,11 +125862,6 @@
 /obj/effect/spawner/random/occult/artifact,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/fishermanswharf/ghetto)
-"ykE" = (
-/obj/effect/decal/cleanable/cardboard,
-/obj/effect/decal/cleanable/rubble,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "ykF" = (
 /obj/machinery/light/prince/directional/south,
 /obj/structure/bookcase/random,
@@ -126054,6 +125983,10 @@
 /obj/effect/turf_decal/darkpack/grass,
 /turf/open/misc/dirt,
 /area/vtm/outside/unionsquare)
+"ylH" = (
+/obj/effect/turf_decal/darkpack/endron/one,
+/turf/open/floor/iron/textured_half,
+/area/vtm/interior/endron_facility/restricted)
 "ylI" = (
 /obj/structure/flora/bush/sparsegrass/style_random,
 /obj/structure/flora/bush/lavendergrass/style_random,
@@ -144214,7 +144147,7 @@ pHv
 lro
 gHD
 aSy
-bZR
+oaL
 sLZ
 set
 jFV
@@ -152806,7 +152739,7 @@ vIu
 dEq
 dEq
 mon
-mVM
+dEq
 dEq
 bhp
 qXu
@@ -154785,7 +154718,7 @@ aKV
 bxY
 woY
 vNi
-hJN
+mmK
 xsd
 xsd
 nHZ
@@ -155037,8 +154970,8 @@ wTq
 xuS
 aKV
 rHQ
-tFf
-vAq
+woY
+bNx
 dGT
 ciF
 ePW
@@ -155298,7 +155231,7 @@ rHQ
 pnm
 dGT
 ePW
-tFf
+woY
 rHQ
 ydw
 ePW
@@ -155553,7 +155486,7 @@ rHQ
 woY
 aKV
 rHQ
-tFf
+woY
 rHQ
 ciF
 xUE
@@ -155808,9 +155741,9 @@ oJB
 wOo
 woY
 nFq
-tFf
+woY
 rHQ
-yaT
+rdp
 woY
 ciF
 xsd
@@ -156327,7 +156260,7 @@ rHQ
 lYS
 wTq
 rpP
-gQX
+bnx
 xsd
 ePW
 aPD
@@ -156579,8 +156512,8 @@ dvN
 dvN
 lYS
 szd
-tFf
-mzk
+woY
+aKV
 lYS
 wTq
 nnL
@@ -156837,7 +156770,7 @@ dvN
 lYS
 qMY
 rHQ
-tFf
+woY
 lYS
 wTq
 owT
@@ -194340,7 +194273,7 @@ rPq
 rPq
 rPq
 rPq
-eDw
+tKx
 kxq
 msq
 msq
@@ -202277,7 +202210,7 @@ vaf
 dar
 dar
 qZM
-fuN
+qeD
 qZM
 hor
 hHO
@@ -206433,7 +206366,7 @@ sMA
 msq
 msq
 sMA
-eDw
+tKx
 sPq
 reZ
 iNm
@@ -206690,7 +206623,7 @@ msq
 msq
 msq
 lFX
-eDw
+tKx
 sPq
 voR
 iNm
@@ -207456,7 +207389,7 @@ ntt
 pNe
 rRT
 dNA
-eDw
+tKx
 agH
 msq
 msq
@@ -207713,7 +207646,7 @@ ube
 wJe
 ube
 dNA
-eDw
+tKx
 agH
 msq
 msq
@@ -208177,7 +208110,7 @@ fkk
 fkk
 fkk
 fkk
-smw
+eid
 oWV
 oWV
 mua
@@ -208434,7 +208367,7 @@ wsX
 wsX
 wsX
 fkk
-smw
+eid
 oWV
 oWV
 mua
@@ -208691,7 +208624,7 @@ nBA
 nBA
 mNA
 fkk
-sBR
+vep
 oWV
 oWV
 jGg
@@ -209561,7 +209494,7 @@ uMQ
 uMQ
 uMQ
 uMQ
-pBg
+bjN
 myB
 uMQ
 uMQ
@@ -211124,7 +211057,7 @@ vEB
 vEB
 eIT
 vEB
-eDa
+lkQ
 vRS
 vEB
 eIT
@@ -211223,7 +211156,7 @@ fwN
 fwN
 fwN
 lDo
-kjS
+iUF
 sZK
 sZK
 ybH
@@ -211261,7 +211194,7 @@ nBA
 nBA
 mNA
 fkk
-eDw
+tKx
 msq
 msq
 lMJ
@@ -211775,7 +211708,7 @@ wsX
 wsX
 wsX
 fkk
-eDw
+tKx
 fei
 msq
 lMJ
@@ -212032,7 +211965,7 @@ bLv
 fkk
 fkk
 fkk
-jwA
+gVH
 mvv
 lFX
 lMJ
@@ -212850,7 +212783,7 @@ eTK
 eTK
 eTK
 eTK
-dig
+mxS
 eTK
 jGO
 eTK
@@ -213110,7 +213043,7 @@ iXe
 pbw
 pbw
 pbw
-sRx
+psV
 pbw
 pbw
 wuQ
@@ -213878,9 +213811,9 @@ eTK
 hKD
 eTK
 eTK
-vGP
-tja
-vGP
+nIG
+fqD
+nIG
 eTK
 eTK
 hKD
@@ -218627,7 +218560,7 @@ vTF
 vTF
 vTF
 vTF
-aIz
+kyS
 vTF
 vTF
 vTF
@@ -222380,7 +222313,7 @@ kyE
 bkz
 kyE
 kyE
-pQA
+sSj
 kyE
 wYw
 lld
@@ -227061,7 +226994,7 @@ jMv
 pdi
 bUo
 oiT
-cKA
+sos
 bxf
 wQx
 wQx
@@ -233392,7 +233325,7 @@ hoA
 pZg
 lHs
 sEc
-eNl
+rfU
 dCq
 hoA
 lYs
@@ -233646,10 +233579,10 @@ vQz
 xtG
 tQS
 hoA
-qLt
-bmM
+peX
+cdV
 mtJ
-bmM
+cdV
 vsO
 hoA
 hoA
@@ -234418,7 +234351,7 @@ jHi
 jHi
 xtG
 rOW
-oMr
+aDr
 glR
 hoA
 hoA
@@ -234655,7 +234588,7 @@ mcO
 mIM
 mcO
 mcO
-xNK
+pCq
 mcO
 mcO
 mcO
@@ -241876,7 +241809,7 @@ veX
 jlv
 jlv
 jlv
-smv
+lNw
 dJK
 wFN
 fkd
@@ -242139,7 +242072,7 @@ oAN
 oAN
 oAN
 oAN
-iwH
+pAi
 fkd
 eFA
 eFA
@@ -242887,7 +242820,7 @@ qpV
 hoP
 hoP
 jlv
-nno
+iWK
 jlv
 jlv
 jlv
@@ -242900,7 +242833,7 @@ mVX
 nqo
 nqo
 pnk
-smv
+lNw
 jlv
 jlv
 viI
@@ -242910,7 +242843,7 @@ qor
 umR
 qor
 oAN
-spS
+dnf
 fkd
 iIy
 kQP
@@ -243167,7 +243100,7 @@ oAN
 oAN
 oAN
 oAN
-spS
+dnf
 fkd
 iIy
 ngS
@@ -243663,7 +243596,7 @@ lqU
 jlv
 jlv
 jlv
-nno
+iWK
 hDg
 aAJ
 nYv
@@ -243902,7 +243835,7 @@ yhf
 qyr
 yhf
 yhf
-gIP
+cAo
 rYn
 rYn
 bqo
@@ -244444,7 +244377,7 @@ hoP
 jlv
 jlv
 jlv
-smv
+lNw
 nXD
 gzq
 iFP
@@ -244452,8 +244385,8 @@ iFP
 gzq
 gzq
 oAN
-hNn
-xzz
+sgb
+rSd
 ijC
 bYa
 vUp
@@ -244688,7 +244621,7 @@ gxR
 lqU
 lqU
 lqU
-ykE
+oDm
 jlv
 jlv
 jlv
@@ -244953,8 +244886,8 @@ jlv
 jlv
 mrM
 hoP
-iVo
-cIv
+woe
+bgA
 jlv
 uCs
 jlv
@@ -245482,12 +245415,12 @@ iFP
 oAN
 fkd
 fkd
-fYB
+hix
 dnb
 eFA
 eFA
 eFA
-bGp
+vqV
 mvo
 uDw
 dwi
@@ -245737,7 +245670,7 @@ iFP
 iFP
 iFP
 oAN
-ars
+kIh
 fkd
 iBB
 kvF
@@ -245994,13 +245927,13 @@ iFP
 iFP
 iFP
 oAN
-sBy
+kHw
 fkd
 iBB
 tEw
 eHs
 tEw
-iuV
+emU
 tEw
 mvo
 gWj
@@ -246508,7 +246441,7 @@ iFP
 iFP
 iFP
 oAN
-ojr
+oHk
 fkd
 iBB
 rsh
@@ -246769,7 +246702,7 @@ fkd
 cBS
 aGn
 xwu
-vXA
+kkp
 xwu
 xwu
 xwu
@@ -247019,7 +246952,7 @@ wvB
 jlv
 czv
 fkd
-iQA
+bGv
 fkd
 fkd
 cBS
@@ -247032,9 +246965,9 @@ wFN
 fkd
 ruj
 fkd
-ogN
+aYk
 fkd
-aDG
+tXv
 fkd
 fkd
 wFN
@@ -247047,7 +246980,7 @@ fkd
 fkd
 fkd
 fkd
-eFj
+epg
 fkd
 fkd
 fkd
@@ -247740,7 +247673,7 @@ tqE
 tqE
 hJn
 mwS
-bjg
+kGx
 mwS
 oCl
 tqE
@@ -248813,7 +248746,7 @@ jlv
 jlv
 jlv
 jlv
-nno
+iWK
 jlv
 jlv
 jlv
@@ -248824,7 +248757,7 @@ uCs
 jlv
 gTM
 tTU
-wIH
+pYT
 jlv
 jlv
 jlv
@@ -249085,7 +249018,7 @@ umC
 jlv
 jlv
 jlv
-nno
+iWK
 qou
 bNz
 jlv
@@ -249616,7 +249549,7 @@ vDn
 vDn
 pSU
 vFi
-qVE
+pgR
 hoP
 wgQ
 uvu
@@ -249853,7 +249786,7 @@ aFI
 jJI
 jJI
 lnn
-smv
+lNw
 mrM
 jlv
 cLr
@@ -250101,7 +250034,7 @@ qio
 qio
 uyb
 iAF
-qyO
+nsA
 xEa
 fyN
 jJI
@@ -250110,7 +250043,7 @@ jJI
 jJI
 bIv
 umC
-nic
+nQa
 jlv
 jlv
 cLr
@@ -250197,7 +250130,7 @@ xxu
 ctX
 ctX
 ctX
-jMq
+kNV
 aAj
 aAj
 aAj
@@ -250368,7 +250301,7 @@ jJI
 jJI
 umC
 iAF
-smv
+lNw
 jlv
 cLr
 jlv
@@ -251385,7 +251318,7 @@ soK
 qio
 qio
 uyb
-blt
+tCx
 jlv
 rPP
 nyC
@@ -252430,7 +252363,7 @@ jlv
 jlv
 jlv
 jlv
-smv
+lNw
 jlv
 jlv
 jlv
@@ -253724,7 +253657,7 @@ udS
 jlv
 jlv
 jlv
-smv
+lNw
 jlv
 jlv
 jlv
@@ -254215,7 +254148,7 @@ kEA
 kEA
 lNP
 tjp
-smv
+lNw
 jlv
 jlv
 wjK
@@ -254472,7 +254405,7 @@ uvt
 oNc
 hjF
 tjp
-cei
+lgE
 jmU
 jlv
 wjK
@@ -254487,7 +254420,7 @@ oAE
 tEN
 ghS
 qgf
-smv
+lNw
 jlv
 jlv
 jlv
@@ -259863,19 +259796,19 @@ qEQ
 qEQ
 dvN
 dvN
-rTS
-fxR
-fxR
-fxR
-fxR
-fxR
-fxR
-fxR
-fxR
-fxR
-fxR
-fxR
-xAM
+tBK
+hUl
+hUl
+hUl
+hUl
+hUl
+hUl
+hUl
+hUl
+hUl
+hUl
+hUl
+tdt
 gwt
 gwt
 gwt
@@ -260120,7 +260053,7 @@ qEQ
 qEQ
 qEQ
 qEQ
-tOS
+iVh
 msq
 msq
 msq
@@ -260132,7 +260065,7 @@ qzk
 ipR
 msq
 bAa
-rFd
+cPf
 gwt
 gwt
 gwt
@@ -260377,7 +260310,7 @@ qEQ
 qEQ
 qEQ
 qEQ
-tOS
+iVh
 msq
 msq
 msq
@@ -260389,7 +260322,7 @@ msq
 ipR
 msq
 msq
-rFd
+cPf
 gwt
 gwt
 gwt
@@ -260634,19 +260567,19 @@ qEQ
 qEQ
 qEQ
 qEQ
-sSP
-xNJ
-xNJ
-xNJ
-xNJ
-xNJ
-xNJ
-kzA
-kzA
-kzA
-kzA
-kzA
-pNZ
+orn
+dwJ
+dwJ
+dwJ
+dwJ
+dwJ
+dwJ
+jfE
+jfE
+jfE
+jfE
+jfE
+uaK
 xgO
 mpm
 mpm
@@ -263718,13 +263651,13 @@ qEQ
 qEQ
 qEQ
 qEQ
-vmL
-xBq
-xBq
-xBq
-xBq
-xBq
-sdy
+sBo
+eCd
+eCd
+eCd
+eCd
+eCd
+krz
 gwt
 gwt
 gwt
@@ -263975,13 +263908,13 @@ qEQ
 qEQ
 qEQ
 qEQ
-qiO
+lQe
 msq
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -264232,13 +264165,13 @@ qEQ
 qEQ
 qEQ
 qEQ
-qiO
+lQe
 msq
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -264489,13 +264422,13 @@ qEQ
 qEQ
 qEQ
 qEQ
-qiO
+lQe
 msq
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -264746,13 +264679,13 @@ qEQ
 qEQ
 qEQ
 qEQ
-qiO
+lQe
 msq
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -265003,13 +264936,13 @@ qEQ
 qEQ
 qEQ
 qEQ
-qiO
+lQe
 ipR
 msq
 ipR
 msq
 ipR
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -265256,17 +265189,17 @@ dar
 dar
 dar
 dar
-xBq
-mQZ
+eCd
+bIq
 vEw
 vEw
-jEc
-kzA
-kzA
-kzA
-kzA
-kzA
-eBH
+sVL
+jfE
+jfE
+jfE
+jfE
+jfE
+iDv
 gwt
 gwt
 gwt
@@ -265514,7 +265447,7 @@ nSH
 fFa
 dar
 ipR
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -265771,7 +265704,7 @@ ljR
 oiD
 dar
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -266028,7 +265961,7 @@ sLw
 fvn
 dar
 ntS
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -266285,7 +266218,7 @@ kzV
 fvn
 dar
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -266548,11 +266481,11 @@ uLa
 uLa
 uLa
 uLa
-xBq
-xBq
-xBq
-xBq
-sdy
+eCd
+eCd
+eCd
+eCd
+krz
 gwt
 gwt
 gwt
@@ -266809,7 +266742,7 @@ msq
 msq
 msq
 ipR
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -267066,7 +266999,7 @@ msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -267323,7 +267256,7 @@ msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -267580,7 +267513,7 @@ msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -267837,7 +267770,7 @@ msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -268083,7 +268016,7 @@ bmU
 hEc
 idb
 dar
-hQr
+sHO
 uLa
 uLa
 uLa
@@ -268094,7 +268027,7 @@ msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -268340,18 +268273,18 @@ dar
 dar
 dar
 dar
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -268591,24 +268524,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 kTo
 msq
 kTo
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -268848,24 +268781,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -269105,24 +269038,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 bFa
 msq
 bFa
 msq
 bFa
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 bFa
 msq
 msq
 bFa
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -269362,24 +269295,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 kTo
 msq
 kTo
 msq
 kTo
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 kTo
 msq
 msq
 kTo
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -269619,24 +269552,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -269876,24 +269809,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 bFa
 msq
 bFa
 msq
 bFa
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 bFa
 msq
 msq
 bFa
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -270133,24 +270066,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 kTo
 msq
 kTo
 msq
 kTo
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 kTo
 msq
 msq
 kTo
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -270390,24 +270323,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 msq
 msq
 msq
 msq
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -270647,24 +270580,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 bFa
 msq
 bFa
 msq
 bFa
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 bFa
 msq
 msq
 bFa
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -270904,24 +270837,24 @@ gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 kTo
 msq
 kTo
 msq
 kTo
-vpV
+bIl
 gwt
 gwt
 gwt
 gwt
 gwt
-qiO
+lQe
 kTo
 msq
 msq
 kTo
-vpV
+bIl
 gwt
 gwt
 gwt
@@ -271161,24 +271094,24 @@ gwt
 gwt
 gwt
 gwt
-fSo
-kzA
-kzA
-kzA
-kzA
-kzA
-eBH
+gyE
+jfE
+jfE
+jfE
+jfE
+jfE
+iDv
 gwt
 gwt
 gwt
 gwt
 gwt
-fSo
-kzA
-kzA
-kzA
-kzA
-eBH
+gyE
+jfE
+jfE
+jfE
+jfE
+iDv
 gwt
 gwt
 gwt
@@ -298159,7 +298092,7 @@ xNk
 xNk
 xNk
 rqP
-mer
+caA
 rqP
 kys
 edq
@@ -303092,7 +303025,7 @@ pBc
 pBc
 pBc
 pBc
-taB
+gyY
 rFY
 xTY
 xTY
@@ -303349,7 +303282,7 @@ pBc
 pBc
 pBc
 pBc
-taB
+gyY
 vki
 oqW
 jby
@@ -303606,7 +303539,7 @@ pBc
 pBc
 pBc
 pBc
-taB
+gyY
 sca
 shl
 cjY
@@ -304377,7 +304310,7 @@ pBc
 pBc
 pBc
 pBc
-taB
+gyY
 sca
 shl
 oqW
@@ -304634,7 +304567,7 @@ pBc
 pBc
 pBc
 pBc
-taB
+gyY
 odm
 qFg
 oqW
@@ -304891,7 +304824,7 @@ pBc
 pBc
 pBc
 pBc
-taB
+gyY
 tsT
 bnp
 oqW
@@ -362527,7 +362460,7 @@ rPM
 aiM
 aja
 agS
-jWw
+xOd
 agq
 agq
 agF
@@ -363301,7 +363234,7 @@ agS
 ann
 ahr
 amL
-hfe
+agI
 amN
 agX
 agq
@@ -364326,7 +364259,7 @@ ajH
 agq
 agq
 agS
-cyk
+poM
 agq
 amZ
 agq
@@ -379726,7 +379659,7 @@ rzV
 rzV
 rzV
 rzV
-vRc
+ifm
 rOo
 xra
 xra
@@ -401670,8 +401603,8 @@ nHs
 nHs
 nHs
 nHs
-jkR
-uUf
+gae
+ylH
 nHs
 tZR
 dLJ
@@ -401926,9 +401859,9 @@ bqW
 bqW
 bqW
 bqW
-cOq
-qAI
-mRk
+lQo
+sZZ
+gze
 nHs
 tZR
 dLJ
@@ -402184,8 +402117,8 @@ nHs
 nHs
 nHs
 nHs
-lDR
-pGl
+iCw
+ibb
 nHs
 tZR
 dLJ
@@ -416052,7 +415985,7 @@ sBF
 kKq
 tpl
 tpl
-xHl
+tJd
 iHD
 tZR
 tZR
@@ -418374,8 +418307,8 @@ tZR
 tZR
 tZR
 tZR
-bwo
-bwo
+tZR
+tZR
 niP
 niP
 niP
@@ -418631,8 +418564,8 @@ cDO
 hCr
 cDO
 jCW
-jmY
-bwo
+sjb
+tZR
 niP
 niP
 niP
@@ -418888,8 +418821,8 @@ voS
 voS
 voS
 sjb
-jmY
-bwo
+sjb
+tZR
 niP
 niP
 niP
@@ -419145,8 +419078,8 @@ voS
 voS
 voS
 sjb
-jmY
-bwo
+sjb
+tZR
 niP
 niP
 niP
@@ -419402,8 +419335,8 @@ voS
 voS
 voS
 sjb
-jmY
-bwo
+sjb
+tZR
 niP
 niP
 niP
@@ -419659,8 +419592,8 @@ cDO
 qlc
 cDO
 jCW
-jmY
-bwo
+sjb
+tZR
 niP
 niP
 niP
@@ -421032,7 +420965,7 @@ oTv
 oTv
 oTv
 oTv
-kGi
+oyM
 tbe
 tTx
 cOc
@@ -421289,7 +421222,7 @@ oTv
 oTv
 oTv
 oTv
-rkr
+oTv
 oTv
 oTv
 oTv
@@ -422213,7 +422146,7 @@ qiN
 daF
 lsr
 iUu
-dEf
+oYS
 oYS
 sBF
 vyY
@@ -424111,7 +424044,7 @@ tFB
 oTv
 oTv
 oTv
-rkr
+oTv
 oTv
 oTv
 oTv
@@ -424368,12 +424301,12 @@ tFB
 tFB
 tFB
 tFB
-rkr
-rkr
-rkr
-rkr
-rkr
-rkr
+oTv
+oTv
+oTv
+oTv
+oTv
+oTv
 oTv
 lWH
 ify
