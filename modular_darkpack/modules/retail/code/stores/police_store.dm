@@ -37,7 +37,7 @@
 
 		//Long guns
 		new /datum/data/vending_product("Спат 12", /obj/item/gun/ballistic/shotgun/spas12/folding_stock, 200),//CRIMSON GRID EDIT ADDS SPAS 12s
-		new /datum/data/vending_product("AR-15", /obj/item/gun/ballistic/automatic/darkpack/ar15, 200),
+		new /datum/data/vending_product("Police Issue AR-15", /obj/item/gun/ballistic/automatic/darkpack/ar15/police, 200),
 		new /datum/data/vending_product("Магазин 5.56", /obj/item/ammo_box/magazine/darkpack556, 20),
 
 		//Ammo

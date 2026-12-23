@@ -478,7 +478,6 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/darkpack556
-	burst_size = 1
 	fire_delay = 2
 	recoil = 5
 	spread = 4
@@ -488,6 +487,14 @@
 	fire_sound = 'modular_darkpack/modules/deprecated/sounds/rifle.ogg'
 	masquerade_violating = TRUE
 	serial_type = "CAR"
+
+/obj/item/gun/ballistic/automatic/darkpack/ar15/police
+	name = "Police Issue CAR-15"
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets."
+	fire_delay = 2
+	recoil = 4
+	spread = 3
+	burst_size = 3
 
 /obj/item/gun/ballistic/automatic/darkpack/huntrifle
 	name = "hunting rifle"
