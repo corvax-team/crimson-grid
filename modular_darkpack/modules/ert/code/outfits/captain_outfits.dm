@@ -4,7 +4,7 @@
 	ears = /obj/item/radio/headset/darkpack/police
 	uniform = /obj/item/clothing/under/vampire/police
 	shoes = /obj/item/clothing/shoes/laceup
-	r_hand = /obj/item/gun/ballistic/automatic/darkpack/ar15
+	r_hand = /obj/item/gun/ballistic/automatic/darkpack/ar15/police
 	suit = /obj/item/clothing/suit/vampire/vest/police
 	belt = /obj/item/storage/belt/security/police
 	id = /obj/item/card/police/police_captain

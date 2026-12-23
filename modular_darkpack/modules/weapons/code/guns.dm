@@ -478,6 +478,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/darkpack556
+	burst_size = 1
 	fire_delay = 2
 	recoil = 5
 	spread = 4
