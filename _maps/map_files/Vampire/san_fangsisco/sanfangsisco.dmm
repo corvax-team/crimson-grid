@@ -123420,6 +123420,7 @@
 	name = "Reserved Room"
 	},
 /obj/structure/barricade/wooden/crude,
+/obj/effect/mapping_helpers/door/access/claimable,
 /turf/open/misc/dirt,
 /area/vtm/interior/hotel)
 "xNe" = (
