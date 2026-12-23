@@ -319,9 +319,7 @@ GLOBAL_LIST_INIT(v20_job_tiers, list(
 	// Camarilla
 	/datum/job/vampire/prince = V20_JOB_TIER_ELDER,
 	/datum/job/vampire/clerk = V20_JOB_TIER_ELDER,
-	/datum/job/vampire/sheriff = V20_JOB_TIER_ANCILLA,
 	/datum/job/vampire/harpy = V20_JOB_TIER_ANCILLA,
-	/datum/job/vampire/hound = V20_JOB_TIER_ANCILLA,
 	/datum/job/vampire/primogen_banu = V20_JOB_TIER_ELDER,
 	/datum/job/vampire/primogen_brujah = V20_JOB_TIER_ELDER,
 	/datum/job/vampire/primogen_lasombra = V20_JOB_TIER_ELDER,
@@ -383,6 +381,16 @@ GLOBAL_LIST_INIT(v20_job_tiers, list(
 		maximum_immortal_age = 842
 	if(type == /datum/job/vampire/sabbatpriest)
 		minimal_generation = 10
+		maximal_generation = 6
+		minimum_immortal_age = 101
+		maximum_immortal_age = null
+	if(type == /datum/job/vampire/sheriff)
+		minimal_generation = 10
+		maximal_generation = 6
+		minimum_immortal_age = 101
+		maximum_immortal_age = null
+	if(type == /datum/job/vampire/hound)
+		minimal_generation = 11
 		maximal_generation = 6
 		minimum_immortal_age = 101
 		maximum_immortal_age = null
