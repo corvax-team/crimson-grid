@@ -326,8 +326,8 @@
 	frenzy_usable = FALSE
 
 /datum/discipline_power/presence/summon/pre_activation_checks(mob/living/target)	// CORVAX EDIT
-	var/mob/living/selected_target = owner?.mind?.guestbook.pick_known_guy(owner)
-	if(!istype(selected_target))
+	var/mob/living/carbon/human/selected_target = owner?.mind?.guestbook.pick_known_guy(owner)
+	if(!ishuman(selected_target))
 		to_chat(owner, span_warning("Вы не можете никого призвать."))
 		return FALSE
 
@@ -369,6 +369,7 @@
 /datum/discipline_power/presence/summon/deactivate(mob/living/carbon/human/target)
 	. = ..()
 	remove_presence_overlay(summon_target) // CORVAX EDIT CHANGE - PRESENCE_ALERTS - ORIGINAL: summon_target?.remove_overlay(POWERS_LAYER)
+	summon_target = null
 
 // MAJESTY
 /datum/discipline_power/presence/majesty
