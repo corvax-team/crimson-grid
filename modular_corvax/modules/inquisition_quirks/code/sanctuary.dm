@@ -21,8 +21,10 @@ GLOBAL_LIST_EMPTY_TYPED(sanctuaries, /datum/sanctuary)
 	var/creator_ckey
 	/// Creator as shown to admins
 	var/creator_name
-	/// Wards of this sanctuary, one for each doorway
+	/// Wards of this sanctuary, one for each way in or out
 	var/list/obj/effect/sanctuary_ward/wards = list()
+	/// Floor of the sanctified place = TRUE
+	var/list/home
 	/// Weakrefs of the creator and those who tried to enter. They see the wards in any job.
 	var/list/known_to = list()
 	/// Weakrefs of beings who passed the roll. They can enter until the round ends.
@@ -37,14 +39,71 @@ GLOBAL_LIST_EMPTY_TYPED(sanctuaries, /datum/sanctuary)
 /**
  * Arguments:
  * * creator - Character who sanctified the place.
+ * * home - Floor tiles of the place = TRUE.
  */
-/datum/sanctuary/New(mob/living/creator)
+/datum/sanctuary/New(mob/living/creator, list/home)
+	src.home = home
+	for(var/turf/tile as anything in home)
+		RegisterSignal(tile, COMSIG_ATOM_ENTERED, PROC_REF(on_entered))
 	known_to += get_key(creator)
 	creator_name = key_name(creator)
 	creator_ckey = creator.ckey
 	// Rejoining gives the merit again. The new sanctuary replaces the old one.
 	qdel(GLOB.sanctuaries[creator_ckey])
 	GLOB.sanctuaries[creator_ckey] = src
+
+/**
+ * Notice someone who appeared in the home without crossing a ward.
+ *
+ * Many things move people without collisions: leaps through glass, vents, teleports, falls.
+ *
+ * Arguments:
+ * * source - Tile of the home.
+ * * arrived - Atom that entered it.
+ * * old_loc - Where it came from, null for a new atom.
+ */
+/datum/sanctuary/proc/on_entered(turf/source, atom/movable/arrived, atom/old_loc)
+	SIGNAL_HANDLER
+	var/turf/origin = get_turf(old_loc)
+	if(!origin || origin == source)
+		return
+	// Steps inside the home are free, except onto a warded exit, which only a leap can reach.
+	if(home[origin])
+		var/obj/effect/sanctuary_ward/ward = locate() in source
+		if(!ward?.blocks_steps)
+			return
+	if(!length(wards) || !length(wards[1].get_barred(arrived)))
+		return
+	// The move is not finished yet, so moving them back must wait.
+	addtimer(CALLBACK(src, PROC_REF(test_intruder), arrived, origin), 0)
+
+/**
+ * Roll for someone who got past the wards, and throw them out on a failure.
+ *
+ * Arguments:
+ * * intruder - Atom that appeared in the home.
+ * * origin - Turf it came from.
+ */
+/datum/sanctuary/proc/test_intruder(atom/movable/intruder, turf/origin)
+	if(QDELETED(intruder) || !home[get_turf(intruder)] || wards[1].test_entry(intruder))
+		return
+	// Over a hole they would fall in again, and inside a wall they would be stuck.
+	if(!isopenturf(origin) || isopenspaceturf(origin))
+		origin = get_street() || origin
+	intruder.forceMove(origin)
+	intruder.visible_message(
+		span_warning("[capitalize(intruder.declent_ru(ACCUSATIVE))] отбрасывает назад!"),
+		span_warning("Неведомая сила отбрасывает вас назад!"),
+	)
+
+/**
+ * Get an open turf right outside the first ward that has one.
+ */
+/datum/sanctuary/proc/get_street()
+	for(var/obj/effect/sanctuary_ward/ward as anything in wards)
+		var/turf/outside = get_step(ward, ward.dir)
+		if(ward.blocks_steps && isopenturf(outside) && !isopenspaceturf(outside) && !home[outside])
+			return outside
 
 /**
  * Log one prayer with every ward it placed, even when it closed several church doors.

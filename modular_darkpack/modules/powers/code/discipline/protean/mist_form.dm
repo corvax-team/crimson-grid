@@ -29,7 +29,7 @@
 	. = ..()
 	// CORVAX EDIT ADD START - INQUISITION_QUIRKS. forceMove below ignores the ward.
 	var/obj/effect/sanctuary_ward/ward = locate() in NewLoc
-	if(ward && !ward.test_entry(src))
+	if(ward?.blocks_steps && !ward.test_entry(src))
 		return
 	// CORVAX EDIT ADD END
 	var/obj/structure/vampdoor/V = locate() in NewLoc

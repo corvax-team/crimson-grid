@@ -21,7 +21,7 @@
 
 /// Churches allow wards without a claimable key.
 /area/var/sanctuary_church = FALSE
-/// Group street entrances into one ward when this church has several public doors.
+/// Any street door of this church closes all its exits. Without it a church door protects only itself.
 /area/var/sanctuary_group_entrances = FALSE
 
 /area/vtm/interior/oldchurch
@@ -63,7 +63,7 @@
 	QDEL_NULL(sanctify_action)
 
 /**
- * Single-use action that turns a doorway, or the whole old church, into a sanctuary.
+ * Single-use action that wards every way in or out of the place behind a door.
  *
  * It is aimed like a Discipline: press the button, then click a door. Right click cancels.
  */
@@ -145,22 +145,87 @@
 	return FALSE
 
 /**
- * Return the warded turfs and their icon directions. Every ward blocks both ways.
+ * List the areas that make up the home behind a door.
+ *
+ * Mappers may give each floor its own area. An open stairwell shows that they are one home.
  *
  * Arguments:
  * * door - Target door.
  */
-/datum/action/cooldown/sanctify/proc/get_thresholds(obj/structure/vampdoor/door)
+/datum/action/cooldown/sanctify/proc/get_home_areas(obj/structure/vampdoor/door)
 	var/area/place = get_area(door)
-	var/door_street_side = get_street_side(door.loc)
-	if(place.sanctuary_group_entrances && door_street_side)
-		. = list()
-		for(var/turf/doorway as anything in place.get_turfs_by_zlevel(door.z))
-			var/street_side = (locate(/obj/structure/vampdoor) in doorway) && get_street_side(doorway)
-			if(street_side)
-				.[doorway] = street_side
+	. = list(place)
+	if(door.sanctuary_tiles)
 		return
-	return list((door.loc) = door_street_side || door.dir)
+	for(var/list/tiles as anything in place.get_zlevel_turf_lists())
+		for(var/turf/open/openspace/hole in tiles)
+			var/turf/below = GET_TURF_BELOW(hole)
+			var/area/lower_floor = below?.loc
+			if(lower_floor && !lower_floor.outdoors && !lower_floor.sanctuary_shared_area)
+				. |= lower_floor
+
+/**
+ * Return the floor tiles that the prayer protects = TRUE.
+ *
+ * Most doors stand for the whole home on all its floors. An inner church door is on its own.
+ *
+ * Arguments:
+ * * door - Target door.
+ */
+/datum/action/cooldown/sanctify/proc/get_home(obj/structure/vampdoor/door)
+	. = list((door.loc) = TRUE)
+	var/area/place = get_area(door)
+	if(place.sanctuary_church && !(place.sanctuary_group_entrances && get_street_side(door.loc)))
+		return
+	var/list/floors = list()
+	if(door.sanctuary_tiles)
+		floors += list(door.sanctuary_tiles)
+	else
+		for(var/area/part as anything in get_home_areas(door))
+			floors += part.get_zlevel_turf_lists()
+	for(var/list/tiles as anything in floors)
+		for(var/turf/open/tile in tiles)
+			.[tile] = TRUE
+
+/**
+ * Return the warded turfs and their icon directions. Every ward blocks both ways.
+ * Both ends of a ladder that leads out have NONE instead of a direction.
+ *
+ * Arguments:
+ * * door - Target door.
+ * * home - Result of get_home().
+ */
+/datum/action/cooldown/sanctify/proc/get_thresholds(obj/structure/vampdoor/door, list/home)
+	. = list((door.loc) = get_street_side(door.loc) || door.dir)
+	for(var/turf/tile as anything in home)
+		var/exit_side = !.[tile] && get_exit_side(tile, home)
+		if(exit_side)
+			.[tile] = exit_side
+		var/obj/structure/ladder/ladder = locate() in tile
+		if(!ladder)
+			continue
+		for(var/obj/structure/ladder/other_end in list(ladder.up, ladder.down))
+			var/turf/landing = get_turf(other_end)
+			if(home[landing])
+				continue
+			if(!.[tile])
+				.[tile] = NONE
+			.[landing] = NONE
+
+/**
+ * Get the direction from a tile out of the home. Return null if nobody can walk out there.
+ *
+ * Other doors, windows and open passages all count.
+ *
+ * Arguments:
+ * * tile - Floor tile of the home.
+ * * home - Result of get_home().
+ */
+/datum/action/cooldown/sanctify/proc/get_exit_side(turf/tile, list/home)
+	for(var/side in GLOB.cardinals)
+		var/turf/neighbour = get_step(tile, side)
+		if(isopenturf(neighbour) && !home[neighbour])
+			return side
 
 /**
  * Get the direction from a doorway to the street. Return null for an inner doorway.
@@ -262,7 +327,7 @@
  * * door - Entrance whose area or private room is being sanctified.
  */
 /datum/action/cooldown/sanctify/proc/has_outsiders(obj/structure/vampdoor/door)
-	var/area/place = get_area(door)
+	var/list/places = get_home_areas(door)
 	var/list/room = door.sanctuary_tiles
 	// Minds follow transformations and keep disconnected players without scanning city NPCs.
 	for(var/datum/mind/player as anything in SSticker.minds)
@@ -270,7 +335,7 @@
 		if(!player.key || !person || person.stat == DEAD)
 			continue
 		var/turf/position = get_turf(person)
-		if(position?.loc != place || (room && !room[position]))
+		if(!(position?.loc in places) || (room && !room[position]))
 			continue
 		// An Embraced member keeps the job, but the ward would lock them in.
 		if(person.get_full_splat() || !is_society_of_leopold_job(player.assigned_role))
@@ -301,12 +366,17 @@
 	if(has_outsiders(door))
 		to_chat(owner, span_warning("Не удаётся освятить это место. Внутри есть посторонние!"))
 		return
-	var/datum/sanctuary/sanctuary = new(owner)
-	var/list/thresholds = get_thresholds(door)
+	var/list/home = get_home(door)
+	var/datum/sanctuary/sanctuary = new(owner, home)
+	var/list/thresholds = get_thresholds(door, home)
 	for(var/turf/doorway as anything in thresholds)
 		// Another inquisitor may already guard one of the doorways.
-		if(!(locate(/obj/effect/sanctuary_ward) in doorway))
+		if(locate(/obj/effect/sanctuary_ward) in doorway)
+			continue
+		if(thresholds[doorway])
 			new /obj/effect/sanctuary_ward(doorway, thresholds[doorway], sanctuary)
+		else
+			new /obj/effect/sanctuary_ward/ladder(doorway, SOUTH, sanctuary)
 	to_chat(owner, span_notice("Молитва услышана. Теперь это место под защитой."))
 	sanctuary.log_placement(owner)
 	var/datum/quirk/darkpack/inquisition/sanctuary/merit = target

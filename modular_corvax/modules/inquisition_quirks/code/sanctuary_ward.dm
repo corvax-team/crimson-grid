@@ -1,7 +1,7 @@
 /**
- * Invisible ward on a doorway that keeps supernatural beings out.
+ * Invisible ward on a doorway, window or ladder that keeps supernatural beings out.
  *
- * It stands on the turf and not on the door, so it works when the door is gone.
+ * It stands on the turf, so it works when the door or the glass is gone.
  * It blocks both directions. The icon faces the street when there is one.
  * Ghosts see the object itself. The Society and those who tried to enter see an image of it.
  */
@@ -16,6 +16,10 @@
 	var/datum/sanctuary/sanctuary
 	/// Shows the ward to everyone who knows about it
 	var/datum/atom_hud/alternate_appearance/basic/sanctuary_ward/sight
+	/// Image used by sight
+	var/image/ward_image
+	/// FALSE on ladders: people can step on the tile, and only climbing is tested
+	var/blocks_steps = TRUE
 
 /**
  * Arguments:
@@ -31,19 +35,42 @@
 	src.sanctuary = sanctuary
 	sanctuary.wards += src
 	setDir(icon_direction)
-	var/image/ward_image = image(icon, src, icon_state, dir = dir)
+	ward_image = image(icon, src, icon_state, dir = dir)
 	// The image must not catch clicks meant for the door.
 	ward_image.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	sight = add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/sanctuary_ward, "sanctuary_ward", ward_image, NONE, sanctuary)
+	// Glass can be broken and replaced during the round.
+	RegisterSignals(loc, list(COMSIG_ATOM_EXITED, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON), PROC_REF(on_turf_changed))
+	update_glass()
 
 /obj/effect/sanctuary_ward/Destroy()
 	sight = null
+	ward_image = null
 	if(sanctuary)
 		sanctuary.wards -= src
 		if(!length(sanctuary.wards) && !QDELETED(sanctuary))
 			qdel(sanctuary)
 		sanctuary = null
 	return ..()
+
+/**
+ * React to glass that appeared on the tile or left it.
+ *
+ * Arguments:
+ * * source - Turf of the ward.
+ * * changed - Atom that appeared or left.
+ */
+/obj/effect/sanctuary_ward/proc/on_turf_changed(turf/source, atom/changed)
+	SIGNAL_HANDLER
+	if(istype(changed, /obj/structure/window))
+		update_glass()
+
+/**
+ * Hide the line while glass closes the window. The ward itself keeps working.
+ */
+/obj/effect/sanctuary_ward/proc/update_glass()
+	alpha = (locate(/obj/structure/window) in loc) ? 0 : 255
+	ward_image.alpha = alpha
 
 /obj/effect/sanctuary_ward/examine(mob/user)
 	. = ..()
@@ -52,7 +79,7 @@
 
 /obj/effect/sanctuary_ward/CanAllowThrough(atom/movable/mover, border_dir)
 	. = ..()
-	if(length(get_barred(mover)))
+	if(blocks_steps && length(get_barred(mover)))
 		return FALSE
 
 /obj/effect/sanctuary_ward/Bumped(atom/movable/bumped_atom)
@@ -62,7 +89,8 @@
 /**
  * List the beings who still need a roll before the mover can enter. Return null if there are none.
  *
- * Riders and people inside a closet count too, or a helper could carry them in.
+ * Riders and people inside a closet count too. Someone in the hands or bag of a mortal does not,
+ * such as a vampire in the form of a rat: being carried in is an invitation.
  *
  * Arguments:
  * * mover - Atom that wants to enter.
@@ -135,6 +163,25 @@
 	for(var/mob/living/being as anything in get_barred(mover))
 		if(!sanctuary.test_will(being))
 			. = FALSE
+
+/**
+ * Test someone who climbs a ladder, and whoever they drag. Return TRUE if both can pass.
+ *
+ * Ladders move people without collisions, so the ladder has to ask.
+ *
+ * Arguments:
+ * * climber - Mob that uses the ladder.
+ */
+/obj/effect/sanctuary_ward/proc/test_climber(mob/climber)
+	. = test_entry(climber)
+	if(climber.pulling && !test_entry(climber.pulling))
+		return FALSE
+
+/**
+ * Ward on either end of a ladder that leads out of the home.
+ */
+/obj/effect/sanctuary_ward/ladder
+	blocks_steps = FALSE
 
 /**
  * Shows a ward to its creator, the Society of Leopold and those who tried to enter.
