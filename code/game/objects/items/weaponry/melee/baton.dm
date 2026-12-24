@@ -1,7 +1,7 @@
 /obj/item/melee/baton
 	name = "police baton"
 	desc = "Деревянная дубинка для избиения уголовных подонков."
-	desc_controls = "ЛКМ для оглушения, ПКМ для вреда."
+	desc_controls = "ЛКМ для оглушения, ПКМ для отталкивания."
 	icon = 'icons/obj/weapons/baton.dmi'
 	icon_state = "classic_baton"
 	inhand_icon_state = "classic_baton"
@@ -22,13 +22,13 @@
 	/// Default wait time until can stun again.
 	var/cooldown = (4 SECONDS)
 	/// The length of the knockdown applied to a struck living, non-cyborg mob.
-	var/knockdown_time = (1.5 SECONDS)
+	var/knockdown_time = (0 SECONDS)
 	/// If affect_cyborg is TRUE, this is how long we stun cyborgs for on a hit.
 	var/stun_time_cyborg = (5 SECONDS)
 	/// The length of the knockdown applied to the user on clumsy_check()
 	var/clumsy_knockdown_time = 18 SECONDS
 	/// How much stamina damage we deal on a successful hit against a living, non-cyborg mob.
-	var/stamina_damage = 55
+	var/stamina_damage = 40
 	/// How much armor does our baton ignore? This operates as armour penetration, but only applies to the stun attack.
 	var/stun_armour_penetration = 15 // pens very light / cosmetic armor
 	/// What armor does our stun attack check before delivering the attack?
@@ -47,6 +47,10 @@
 	var/chunky_finger_usable = FALSE
 	/// Boolean, if TRUE when we harmbaton someone we will also try to stun if the baton is active / not on cooldown.
 	var/stun_on_harmbaton = FALSE
+	/// Does a stunning blow (LMB) also deal normal damage?
+	var/damage_on_stun = TRUE
+	/// How many tiles are pushed back by a right-click hit, 0 - no pushback
+	var/knockback_distance = 1
 
 	/// Text shown when trying to stun someone while the baton is on cooldown.
 	var/wait_desc = ""
@@ -104,6 +108,7 @@
 	return
 
 #define STUN_ATTACK "stun attack"
+#define KNOCKBACK_ATTACK "knockback attack"
 
 /**
  * Checks if we can stun targets with the baton.
@@ -148,12 +153,16 @@
 
 	var/harmbatonning = LAZYACCESS(modifiers, RIGHT_CLICK)
 	if(harmbatonning && !stun_on_harmbaton)
+		if(knockback_distance)
+			LAZYSET(attack_modifiers, KNOCKBACK_ATTACK, TRUE)
 		return FALSE // harmbatonning, no stun
 
 	// see if this attack will result in a stun, or if we need to cancel it
 	if(!try_stun(target, user, harmbatonning))
 		if(harmbatonning)
 			return FALSE // if harmbatonning, ALwAYS attack
+		if(damage_on_stun)
+			return FALSE // оглушить нельзя (кулдаун и т.п.), но урон проходит
 		if(active)
 			return TRUE  // if active, but can't stun? no attack
 		if(!user.combat_mode)
@@ -176,9 +185,10 @@
 		user.changeNext_move(attack_speed)
 		return TRUE // you hit yourself, nerd
 
-	// if not harm batonning, we override the default attack properties do do nothing
+	// if not harm batonning, we override the default attack sound and message
 	if(!harmbatonning)
-		SET_ATTACK_FORCE(attack_modifiers, 0)
+		if(!damage_on_stun)
+			SET_ATTACK_FORCE(attack_modifiers, 0)
 		MUTE_ATTACK_HITSOUND(attack_modifiers)
 		HIDE_ATTACK_MESSAGES(attack_modifiers)
 	// then denote the attack as "will stun" for afterattack
@@ -187,7 +197,14 @@
 
 // This is where stun gets applied
 /obj/item/melee/baton/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
-	if(QDELETED(target) || !LAZYACCESS(attack_modifiers, STUN_ATTACK))
+	if(QDELETED(target))
+		return
+
+	if(LAZYACCESS(attack_modifiers, KNOCKBACK_ATTACK))
+		knockback_target(target, user)
+		return
+
+	if(!LAZYACCESS(attack_modifiers, STUN_ATTACK))
 		return
 
 	finalize_baton_attack(target, user)
@@ -202,6 +219,14 @@
 
 	if(desc)
 		target.visible_message(desc["visible"], desc["local"], visible_message_flags = ALWAYS_SHOW_SELF_MESSAGE)
+
+/// Отталкивает цель от атакующего
+/obj/item/melee/baton/proc/knockback_target(mob/living/target, mob/living/user)
+	if(target == user || target.anchored || target.buckled || target.move_resist >= MOVE_FORCE_OVERPOWERING)
+		return
+	var/throw_dir = get_dir(user, target) || user.dir
+	var/atom/throw_target = get_edge_target_turf(target, throw_dir)
+	target.throw_at(throw_target, knockback_distance, 2, user, spin = FALSE, gentle = TRUE)
 
 /obj/item/melee/baton/apply_fantasy_bonuses(bonus)
 	. = ..()
@@ -219,7 +244,7 @@
 		context[SCREENTIP_CONTEXT_LMB] = "Ударить"
 	else
 		if (active)
-			context[SCREENTIP_CONTEXT_RMB] = context_living_rmb_active
+			context[SCREENTIP_CONTEXT_RMB] = knockback_distance ? "Оттолкнуть" : context_living_rmb_active
 
 			if (user.combat_mode)
 				context[SCREENTIP_CONTEXT_LMB] = context_living_target_active_combat_mode
@@ -261,8 +286,9 @@
 				human_target.force_say()
 		var/armour_block = target.run_armor_check(BODY_ZONE_CHEST, armour_type_against_stun, null, null, stun_armour_penetration)
 		target.apply_damage(stamina_damage, STAMINA, blocked = armour_block)
-		if(!trait_check)
-			target.Knockdown((isnull(stun_override) ? knockdown_time : stun_override))
+		var/knockdown_duration = isnull(stun_override) ? knockdown_time : stun_override
+		if(!trait_check && knockdown_duration > 0)
+			target.Knockdown(knockdown_duration)
 		additional_effects_non_cyborg(target, user)
 	SEND_SIGNAL(target, COMSIG_MOB_BATONED, user, src)
 	return TRUE
@@ -305,6 +331,7 @@
 	addtimer(TRAIT_CALLBACK_REMOVE(target, TRAIT_IWASBATONED, user_ref), cooldown)
 
 #undef STUN_ATTACK
+#undef KNOCKBACK_ATTACK
 
 /obj/item/conversion_kit
 	name = "conversion kit"
@@ -315,6 +342,11 @@
 
 /obj/item/melee/baton/telescopic
 	name = "telescopic baton"
+	desc_controls = "ЛКМ для оглушения, ПКМ для вреда."
+	damage_on_stun = FALSE
+	knockback_distance = 0
+	knockdown_time = 1.5 SECONDS
+	stamina_damage = 55
 	desc = "Компактное, но надежное оружие личной защиты. В сложенном виде его можно спрятать."
 	icon = 'icons/obj/weapons/baton.dmi'
 	icon_state = "telebaton"
@@ -456,6 +488,8 @@
 
 /obj/item/melee/baton/security
 	name = "stun baton"
+	damage_on_stun = FALSE
+	knockback_distance = 0
 	desc = "Устройство безопасного задержания разработанная Нанотрейзен. Наносит точный электрический разряд по центральной нервной системе цели, чтобы обездвижить её."
 	desc_controls = "ЛКМ для оглушения, ПКМ для вреда."
 	icon = 'icons/obj/weapons/baton.dmi'
@@ -956,6 +990,8 @@
 
 /obj/item/melee/baton/nunchaku
 	name = "Syndie Fitness Nunchuks"
+	damage_on_stun = FALSE
+	knockback_distance = 0
 	desc = "The most common fitness equipment in the entire syndicate, titanium rods weigh strictly 13 pounds"
 	desc_controls = "Left click to stun, right click to harm. Throw mode counterattack any melee/throwable attacks."
 	icon_state = "nunchaku"

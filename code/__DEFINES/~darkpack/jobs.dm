@@ -52,7 +52,7 @@
 #define JOB_ZADRUGA "Zadruga"
 
 //Police
-#define JOB_POLICE_CAPTAIN "Police Captain"
+#define JOB_POLICE_LIEUTENANT "Police Lieutenant"
 #define JOB_POLICE_SERGEANT "Police Sergeant"
 #define JOB_POLICE_OFFICER "Police Officer"
 #define JOB_EMERGENCY_DISPATCHER "Emergency Dispatcher"
@@ -144,7 +144,7 @@
 #define JOB_DISPLAY_ORDER_ARCHIVIST 2
 #define JOB_DISPLAY_ORDER_GARGOYLE 3
 
-#define JOB_DISPLAY_ORDER_POLICE_CAPTAIN 1
+#define JOB_DISPLAY_ORDER_POLICE_LIEUTENANT 1
 #define JOB_DISPLAY_ORDER_POLICE_SERGEANT 2
 #define JOB_DISPLAY_ORDER_POLICE 3
 #define JOB_DISPLAY_ORDER_DISPATCHER 4
@@ -255,8 +255,8 @@ DEFINE_BITFIELD(departments_bitflags, list(
 #define SUPERVISOR_BARON "Бароном"
 #define SUPERVISOR_CLINIC_DIRECTOR "директором клиники"
 #define SUPERVISOR_CLUB_DIRECTOR "владельцем ночного клуба \"" + PRIMARY_NIGHTCLUB_COMPANY + "\""
-#define SUPERVISOR_POLICE_CAPTAIN "капитаном полиции"
-#define SUPERVISOR_POLICE_CAPTAIN_AND_SERGEANT "капитаном полиции и сержантом"
+#define SUPERVISOR_POLICE_LIEUTENANT "Лейтенантом полиции"
+#define SUPERVISOR_POLICE_LIEUTENANT_AND_SERGEANT "капитаном полиции и сержантом"
 #define SUPERVISOR_CAMARILLA "Камарильей"
 #define SUPERVISOR_REGENT "Регентом"
 #define SUPERVISOR_SENESCHAL_PUBLIC "операционным директором"

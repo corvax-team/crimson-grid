@@ -402,13 +402,13 @@ GLOBAL_LIST_INIT(city_door_lock_ids, list())
 		LOCKACCESS_POLICE_SECURE
 	)
 
-/obj/item/vamp/keys/police/secure/captain
-	name = "police captain keys"
+/obj/item/vamp/keys/police/secure/lieutenant
+	name = "police lieutenant keys"
 	accesslocks = list(
 		LOCKACCESS_DISPATCH,
 		LOCKACCESS_POLICE,
 		LOCKACCESS_POLICE_SECURE,
-		LOCKACCESS_POLICE_CAPTAIN
+		LOCKACCESS_POLICE_LIEUTENANT
 	)
 
 //===========================FERA KEYS===========================

@@ -6,10 +6,10 @@
 #define OUR_ROLE 2
 #define USE_JOB_TITLE 3
 
-/obj/item/smartphone/police_captain
+/obj/item/smartphone/police_lieutenant
 	contact_networks_pre_init = list(
-		alist(NETWORK_ID = POLICE_NETWORK, OUR_ROLE = "SFPD Captain", USE_JOB_TITLE = FALSE),
-		alist(NETWORK_ID = LAW_ENFORCEMENT_LIAISON_NETWORK, OUR_ROLE = "SFPD Captain", USE_JOB_TITLE = FALSE)
+		alist(NETWORK_ID = POLICE_NETWORK, OUR_ROLE = "SFPD Lieutenant", USE_JOB_TITLE = FALSE),
+		alist(NETWORK_ID = LAW_ENFORCEMENT_LIAISON_NETWORK, OUR_ROLE = "SFPD Lieutenant", USE_JOB_TITLE = FALSE)
 		)
 
 /obj/item/smartphone/police_sergeant

@@ -489,6 +489,14 @@
 	masquerade_violating = TRUE
 	serial_type = "CAR"
 
+/obj/item/gun/ballistic/automatic/darkpack/ar15/police
+	name = "Police Issue CAR-15"
+	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets."
+	fire_delay = 2
+	recoil = 4
+	spread = 3
+	burst_size = 3
+
 /obj/item/gun/ballistic/automatic/darkpack/huntrifle
 	name = "hunting rifle"
 	desc = "Полуавтоматическая охотничья винтовка: из такой стрелял ваш отец. Если он, конечно, не ушёл однажды за хлебом."

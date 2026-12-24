@@ -1,9 +1,9 @@
 /datum/job/vampire/police_officer
 	title = JOB_POLICE_OFFICER
 	faction = FACTION_CITY
-	total_positions = 5
-	spawn_positions = 5
-	supervisors = SUPERVISOR_POLICE_CAPTAIN_AND_SERGEANT
+	total_positions = 8
+	spawn_positions = 8
+	supervisors = "Сержантом"
 	config_tag = "POLICE_OFFICER"
 	outfit = /datum/outfit/job/vampire/police_officer
 	job_flags = CITY_JOB_FLAGS
@@ -14,8 +14,8 @@
 
 	alt_titles = list(
 		JOB_POLICE_OFFICER,
-		"Police Cadet",
-		"Senior Police Officer",
+		"Trainee Officer",
+		"Field Training Officer",
 	)
 
 	tgui_icon = FA_ICON_SHIELD_HALVED
@@ -27,7 +27,7 @@
 	allowed_breeds = list(BREED_GAROU_HOMID)
 	// CORVAX EDIT ADD END
 
-	description = "Следите за соблюдением закона."
+	description = "Следите за соблюдением закона. Золото в мире, железо в войне."
 	minimum_masquerade = 0
 
 /datum/job/vampire/police_officer/after_spawn(mob/living/spawned, client/player_client)
@@ -38,15 +38,16 @@
 	name = JOB_POLICE_OFFICER
 	jobtype = /datum/job/vampire/police_officer
 
+	head = /obj/item/clothing/head/vampire/police
 	ears = /obj/item/radio/headset/darkpack/police
 	uniform = /obj/item/clothing/under/vampire/police
-	shoes = /obj/item/clothing/shoes/vampire/jackboots
+	shoes = /obj/item/clothing/shoes/laceup
 	suit = /obj/item/clothing/suit/vampire/vest/police
 	belt = /obj/item/storage/belt/security/police
 	id = /obj/item/card/police
 	l_pocket = /obj/item/smartphone/police_officer
 	r_pocket = /obj/item/storage/wallet/darkpack
-	backpack_contents = list(/obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/storage/medkit/darkpack/ifak = 1, /obj/item/bodycam_upgrade = 1)
+	backpack_contents = list(/obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/storage/medkit/darkpack/ifak = 1)
 	wallet_contents = list(
 		/obj/item/vamp/keys/police=1,
 		/obj/item/card/credit = 1

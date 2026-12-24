@@ -10,10 +10,10 @@
 
 /datum/ert/darkpack/swat
 	leader_role = /datum/antagonist/ert/darkpack/swat/leader
-	roles = list(/datum/antagonist/ert/darkpack/swat/medic, /datum/antagonist/ert/darkpack/swat/rifleman, /datum/antagonist/ert/darkpack/swat/negotiations)
+	roles = list(/datum/antagonist/ert/darkpack/swat/rifleman)
 	rename_team = "Отряд SWAT"
-	mission = "Оцените обстановку и окажите содействие полицейскому департаменту. Добейтесь восстановления закона и порядка в городе."
-	polldesc = "городской отряд SWAT"
+	mission = "Перехватите командование над инцидентами повышенного риска и организуйте штурм. Золото в мире, железо в войне."
+	polldesc = "Отряд SWAT"
 
 /datum/ert/darkpack/national_guard
 	leader_role = /datum/antagonist/ert/darkpack/national_guard/leader
@@ -21,6 +21,13 @@
 	rename_team = "Взвод Национальной гвардии"
 	mission = "Стабилизируйте обстановку в районе. Введите комендантский час. Разгоните беспорядки. Обеспечьте безопасность и немедленно восстановите порядок - любыми средствами."
 	polldesc = "отряд Национальной гвардии"
+
+/datum/ert/darkpack/captain
+	leader_role = /datum/antagonist/ert/darkpack/captain/police_captain
+	roles = list()
+	rename_team = "Капитан Полиции"
+	mission = "Вам поступил звонок. Ситуация в городе настолько тяжёлая, что требует вашего немедленного внимания, так что вы неохотно вышли в ночную смену впервые за долгое время. Оцените обстановку и примите необходимые решения, даже если они пойдут вразрез с буквой закона. В суде вы будете либо героем, спасшим город, либо тем, кто облажался с этим."
+	polldesc = "Капитан Полиции"
 
 /datum/ert/darkpack/pentex
 	leader_role = /datum/antagonist/ert/darkpack/pentex/leader

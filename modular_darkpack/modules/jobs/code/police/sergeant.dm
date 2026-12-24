@@ -3,7 +3,7 @@
 	faction = FACTION_CITY
 	total_positions = 2
 	spawn_positions = 2
-	supervisors = SUPERVISOR_POLICE_CAPTAIN
+	supervisors = "Лейтенантом"
 	config_tag = "POLICE_SERGEANT"
 	outfit = /datum/outfit/job/vampire/police_sergeant
 	job_flags = CITY_JOB_FLAGS
@@ -13,18 +13,11 @@
 		/datum/job_department/police,
 	)
 
-	alt_titles = list(
-		JOB_POLICE_SERGEANT,
-		"Police Supervisor",
-		"Training Officer",
-		"Detective",
-	)
-
 	tgui_icon = FA_ICON_SHIELD
 
 	allowed_splats = list(SPLAT_GHOUL, SPLAT_NONE)
 
-	description = "Следите за соблюдением закона. Держите полицейских в строгости. Выполняйте распоряжения капитана."
+	description = "Следите за соблюдением закона и осуществляйте надзор за работой офицеров. Золото в мире, железо в войне."
 	minimum_masquerade = 0
 
 /datum/job/vampire/police_sergeant/after_spawn(mob/living/spawned, client/player_client)
@@ -35,15 +28,16 @@
 	name = JOB_POLICE_SERGEANT
 	jobtype = /datum/job/vampire/police_sergeant
 
+	head = /obj/item/clothing/head/vampire/police
 	ears = /obj/item/radio/headset/darkpack/police
 	uniform = /obj/item/clothing/under/vampire/police
-	shoes = /obj/item/clothing/shoes/vampire/jackboots
-	suit = /obj/item/clothing/suit/vampire/vest/police/sergeant
-	belt = /obj/item/storage/belt/holster/detective/darkpack/officer
+	shoes = /obj/item/clothing/shoes/laceup
+	suit = /obj/item/clothing/suit/vampire/vest/police
+	belt = /obj/item/storage/belt/security/police
 	id = /obj/item/card/police/sergeant
 	l_pocket = /obj/item/smartphone/police_sergeant
 	r_pocket = /obj/item/storage/wallet/darkpack
-	backpack_contents = list(/obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/restraints/handcuffs = 1, /obj/item/melee/baton/vamp = 1, /obj/item/storage/medkit/darkpack/ifak = 1, /obj/item/bodycam_upgrade = 1)
+	backpack_contents = list(/obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/storage/medkit/darkpack/ifak = 1)
 	wallet_contents = list(
 		/obj/item/vamp/keys/police/secure,
 		/obj/item/card/credit = 1

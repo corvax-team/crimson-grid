@@ -72,7 +72,7 @@
 #define LOCKACCESS_POLICE "police"
 #define LOCKACCESS_DISPATCH "dispatch"
 #define LOCKACCESS_POLICE_SECURE "police_secure"
-#define LOCKACCESS_POLICE_CAPTAIN "police_captain"
+#define LOCKACCESS_POLICE_LIEUTENANT "police_lieutenant"
 #define LOCKACCESS_FEDERAL "federal"
 
 #define LOCKACCESS_WOLFTECH "wolftech"

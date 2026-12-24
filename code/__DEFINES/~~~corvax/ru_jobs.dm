@@ -103,10 +103,10 @@
 #define JOB_SABBAT_PRIEST_RU "Духовник Шабаша"
 #define JOB_SABBAT_PACK_RU "Член стаи Шабаша"
 //Police
-#define JOB_POLICE_CAPTAIN_RU "Капитан полиции"
+#define JOB_POLICE_LIEUTENANT_RU "Лейтенант полиции"
 #define JOB_POLICE_SERGEANT_RU "Сержант полиции"
-#define JOB_POLICE_OFFICER_RU "Полицейский"
-#define JOB_EMERGENCY_DISPATCHER_RU "Диспетчер экстренных служб"
+#define JOB_POLICE_OFFICER_RU "Офицер Полиции"
+#define JOB_EMERGENCY_DISPATCHER_RU "Диспетчер полиции"
 #define JOB_FEDERAL_INVESTIGATOR_RU "Федеральный агент"
 //Clinic
 #define JOB_CLINIC_DIRECTOR_RU "Директор клиники"
@@ -250,7 +250,7 @@ GLOBAL_LIST_INIT(job_titles_ru, list(
 	JOB_SABBAT_PRIEST = JOB_SABBAT_PRIEST_RU,
 	JOB_SABBAT_PACK = JOB_SABBAT_PACK_RU,
 	//Police
-	JOB_POLICE_CAPTAIN = JOB_POLICE_CAPTAIN_RU,
+	JOB_POLICE_LIEUTENANT = JOB_POLICE_LIEUTENANT_RU,
 	JOB_POLICE_SERGEANT = JOB_POLICE_SERGEANT_RU,
 	JOB_POLICE_OFFICER = JOB_POLICE_OFFICER_RU,
 	JOB_EMERGENCY_DISPATCHER = JOB_EMERGENCY_DISPATCHER_RU,
@@ -338,9 +338,9 @@ GLOBAL_LIST_INIT(job_titles_ru, list(
 	"Waiter" = "Официант",
 	"Waitress" = "Официантка",
 	"Police Cadet" = "Курсант полиции",
-	"Senior Police Officer" = "Старший полицейский",
+	"Trainee Officer" = "Офицер-стажёр",
 	"Police Supervisor" = "Начальник смены",
-	"Training Officer" = "Офицер-наставник",
+	"Field Training Officer" = "Офицер-наставник",
 	"SAD Officer" = "Сотрудник Отдела особых дел",
 	"Project Twilight Operative" = "Оперативник проекта \"Сумерки\"",
 	"FIRSTLIGHT Analyst" = "Аналитик FIRSTLIGHT",

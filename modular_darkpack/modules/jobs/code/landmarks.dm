@@ -59,7 +59,7 @@ JOB_START_HELPER(hospital/doctor, JOB_DOCTOR)
 /obj/effect/landmark/start/darkpack/law_enforcement
 	name = "generic police start"
 
-JOB_START_HELPER(law_enforcement/captain, JOB_POLICE_CAPTAIN)
+JOB_START_HELPER(law_enforcement/lieutenant, JOB_POLICE_LIEUTENANT)
 JOB_START_HELPER(law_enforcement/sergeant, JOB_POLICE_SERGEANT)
 JOB_START_HELPER(law_enforcement/officer, JOB_POLICE_OFFICER)
 JOB_START_HELPER(law_enforcement/dispatcher, JOB_EMERGENCY_DISPATCHER)

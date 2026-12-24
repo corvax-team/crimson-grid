@@ -4482,9 +4482,6 @@
 /obj/effect/turf_decal/siding/brown{
 	color = "#50331a"
 	},
-/obj/item/clothing/head/costume/spacepolice{
-	name = "SFPD Captains cap"
-	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/police/upstairs)
 "ato" = (
@@ -8069,13 +8066,6 @@
 /area/vtm/interior/sewer)
 "bbX" = (
 /obj/structure/table/reinforced,
-/obj/item/melee/baton/vamp{
-	pixel_y = 5
-	},
-/obj/item/melee/baton/vamp{
-	pixel_y = 10
-	},
-/obj/item/melee/baton/vamp,
 /obj/item/flashlight/seclite{
 	pixel_y = 5
 	},
@@ -15816,23 +15806,11 @@
 /area/vtm/interior/bianchiBank)
 "cyJ" = (
 /obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	desc = "A shiny new SFPD Carbine, courtesy of improved budgets and a dire need to clean these streets.";
-	name = "Police Issue CAR-15"
-	},
-/obj/item/ammo_box/darkpack/c556,
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/storage/fancy/hardcase/mag_556,
-/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/gun/ballistic/automatic/darkpack/ar15/police,
+/obj/item/gun/ballistic/automatic/darkpack/ar15/police,
 /obj/item/storage/fancy/hardcase/mag_556,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -22403,10 +22381,6 @@
 /obj/effect/turf_decal/siding/grey/corner{
 	dir = 8
 	},
-/obj/item/kirbyplants/darkpack/plant3{
-	pixel_x = 10;
-	pixel_y = 6
-	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "dNd" = (
@@ -22443,7 +22417,6 @@
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/pacificheights/community)
 "dNw" = (
-/obj/structure/bed/maint,
 /obj/effect/decal/cleanable/cobweb,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
@@ -29628,8 +29601,8 @@
 /area/vtm/interior/wyld/caern)
 "fiQ" = (
 /obj/structure/table,
-/obj/structure/reagent_dispensers/wall/peppertank{
-	pixel_y = 5
+/obj/structure/fluff/paper/stack{
+	dir = 1
 	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -31046,19 +31019,17 @@
 /area/vtm/outside/fishermanswharf/lower)
 "fxT" = (
 /obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/mp5,
-/obj/item/gun/ballistic/automatic/darkpack/mp5,
-/obj/item/gun/ballistic/automatic/darkpack/mp5,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/machinery/light/red/directional/north,
-/obj/item/storage/fancy/hardcase/mag_mp5,
-/obj/item/storage/fancy/hardcase/mag_mp5,
-/obj/item/storage/fancy/hardcase/mag_mp5,
 /obj/effect/turf_decal/siding/grey/inner_corner{
 	dir = 8
 	},
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19,
+/obj/item/ammo_box/magazine/glock9mm,
+/obj/item/ammo_box/magazine/glock9mm,
+/obj/item/ammo_box/magazine/glock9mm,
+/obj/item/ammo_box/magazine/glock9mm,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "fxW" = (
@@ -32624,13 +32595,11 @@
 /area/vtm/interior/banu/haven)
 "fOE" = (
 /obj/structure/table/reinforced,
-/obj/item/stack/sheet/mineral/sandbags,
-/obj/item/stack/sheet/mineral/sandbags,
-/obj/item/stack/sheet/mineral/sandbags,
-/obj/item/stack/sheet/mineral/sandbags,
-/obj/item/battering_ram,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
+	},
+/obj/structure/reagent_dispensers/wall/peppertank{
+	pixel_y = 5
 	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -34373,11 +34342,6 @@
 /obj/item/clothing/head/vampire/helmet,
 /obj/item/clothing/suit/vampire/vest/police,
 /obj/item/clothing/suit/vampire/vest/police,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
-/obj/item/clothing/gloves/tackler/combat/insulated,
 /obj/item/storage/box/handcuffs,
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
@@ -37356,8 +37320,7 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "gON" = (
-/obj/machinery/light/directional/north,
-/obj/machinery/sprinkler/area_managed,
+/obj/structure/chair/sofa/bench,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "gOP" = (
@@ -40052,22 +40015,12 @@
 /area/vtm/interior/banu)
 "hry" = (
 /obj/structure/closet,
-/obj/item/clothing/suit/vampire/eod{
-	desc = "SFPD Breacher equipment. Provides best protection against nearly everything.";
-	name = "SFPD EOD suit"
-	},
-/obj/item/clothing/suit/vampire/eod{
-	desc = "SFPD Breacher equipment. Provides best protection against nearly everything.";
-	name = "SFPD EOD suit"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
-/obj/item/clothing/head/vampire/eod{
-	desc = "Looks ready to butt heads with the hardest of criminals. Provides best protection against nearly everything.";
-	name = "SFPD EOD helmet"
-	},
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/ammo_box/darkpack/c556,
+/obj/item/gun/ballistic/automatic/darkpack/ar15/police,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/storage/fancy/hardcase/mag_556,
+/obj/item/gun/ballistic/automatic/darkpack/ar15/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "hrA" = (
@@ -40366,16 +40319,14 @@
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights/old)
 "hur" = (
-/obj/structure/vampdoor/prison{
-	lockpick_difficulty = 15
+/obj/effect/turf_decal/bordur{
+	dir = 8
 	},
-/obj/effect/decal/cleanable/trash,
-/obj/effect/mapping_helpers/door/access/police,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/bash_difficulty/ten,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
+/obj/structure/sign/flag/california{
+	pixel_y = 28
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "hut" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -42117,6 +42068,7 @@
 /obj/effect/turf_decal/siding/grey/corner{
 	dir = 4
 	},
+/obj/item/storage/medkit/darkpack/ifak,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "hLS" = (
@@ -42367,8 +42319,8 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/anarch)
 "hOl" = (
-/obj/structure/sign/flag/california{
-	pixel_y = 28
+/obj/structure/sign/flag/usa{
+	pixel_y = 32
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
@@ -47860,7 +47812,7 @@
 "iUb" = (
 /obj/item/gun/ballistic/automatic/darkpack/aug{
 	desc = "Steyr AUG в особом исполнении, память о вашей службе в спецназе. Когда всякие уроды выйдут бунтовать, вы будете готовы.";
-	name = "SFPD Captain's AUG"
+	name = "SFPD Lieutenant's AUG"
 	},
 /obj/structure/closet/cabinet,
 /obj/item/ammo_box/darkpack/c556,
@@ -47877,13 +47829,11 @@
 /obj/item/vamp/keys/police,
 /obj/item/vamp/keys/police,
 /obj/item/vamp/keys/police/secure,
-/obj/item/vamp/keys/police/secure/captain,
 /obj/item/card/police,
 /obj/item/card/police,
 /obj/item/card/police,
 /obj/item/card/police/sergeant,
 /obj/item/card/police/sergeant,
-/obj/item/card/police/captain,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/police/upstairs)
 "iUc" = (
@@ -50918,10 +50868,13 @@
 /turf/closed/wall/vampwall/old,
 /area/vtm/interior/shop/sanfran/gh_clothes)
 "jxv" = (
-/obj/structure/chair/darkpack{
-	dir = 4
+/obj/effect/mapping_helpers/door/access/police,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/bash_difficulty/ten,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/structure/vampdoor/prison{
+	lockpick_difficulty = 15
 	},
-/obj/effect/landmark/start/darkpack/law_enforcement/captain,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "jxw" = (
@@ -51349,11 +51302,14 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "jBA" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 5
+/obj/effect/turf_decal/bordur{
+	dir = 4
 	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
+/obj/structure/sign/flag/usa{
+	pixel_y = 32
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/ghetto)
 "jBB" = (
 /obj/structure/cable/layer1,
 /turf/open/floor/carpet/darkpack/old,
@@ -52712,11 +52668,7 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/setite/basement)
 "jQW" = (
-/obj/structure/bed/maint,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
-	},
-/obj/item/assembly/mousetrap/armed,
+/obj/structure/chair/sofa/bench/left,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "jQY" = (
@@ -54927,10 +54879,6 @@
 /obj/structure/table/reinforced,
 /obj/item/ammo_box/darkpack/c9mm,
 /obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c44,
-/obj/item/ammo_box/darkpack/c44,
-/obj/item/ammo_box/darkpack/c45acp,
-/obj/item/ammo_box/darkpack/c45acp,
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
@@ -55573,10 +55521,6 @@
 /area/vtm/interior)
 "kwa" = (
 /obj/structure/table,
-/obj/item/gun/ballistic/shotgun/vampire{
-	pixel_y = 4
-	},
-/obj/item/ammo_box/darkpack/c12g/buck,
 /obj/item/paper/fluff{
 	default_raw_text = "Я беру дробовик. Знаете почему? Потому что дробовик не промахивается и, в отличие от сраного тазера, укладывает преступника на месте с двух выстрелов. Бах, бах, и ему пиздец. Я делаю четыре, чтоб уж наверняка, потому что я здесь не затем, чтобы нянчиться с криминальной мразью и прочими отбросами. Я здесь затем, чтобы блюсти ЗАКОН, мать её, Калифорнии. Дробовик - лучшее оружие полицейского, потому что он останавливает преступность. А останавливает он её просто: преступников, которые шляются по этим ёбаным улицам, становится меньше."
 	},
@@ -58221,9 +58165,6 @@
 	},
 /turf/open/floor/plating/grate,
 /area/vtm/interior/endron_facility/plant)
-"kYe" = (
-/turf/open/water/vamp_sewer,
-/area/vtm/interior/police)
 "kYf" = (
 /obj/effect/turf_decal/bordur/corner{
 	dir = 8
@@ -62989,19 +62930,6 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/chinatown)
-"lUO" = (
-/obj/structure/vampdoor/prison{
-	lockpick_difficulty = 11
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/door/access/police,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/bash_difficulty/ten,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/police)
 "lUR" = (
 /obj/structure/chair/comfy/darkpack/dark,
 /turf/open/floor/wood/smooth/old,
@@ -64961,26 +64889,18 @@
 /obj/structure/closet/crate{
 	name = "riot control crate"
 	},
-/obj/item/storage/box/flashbangs,
-/obj/item/storage/box/flashbangs,
-/obj/item/storage/box/teargas,
-/obj/item/storage/box/teargas,
-/obj/item/shield/riot,
-/obj/item/shield/riot,
 /obj/item/melee/baton/vamp,
 /obj/item/melee/baton/vamp,
-/obj/item/shield/riot,
 /obj/item/melee/baton/vamp,
 /obj/item/reagent_containers/spray/pepper,
 /obj/item/reagent_containers/spray/pepper,
 /obj/item/megaphone,
 /obj/item/reagent_containers/spray/pepper,
-/obj/item/gun/energy/taser/darkpack,
-/obj/item/gun/energy/taser/darkpack,
-/obj/item/gun/energy/taser/darkpack,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
+/obj/item/melee/baton/vamp,
+/obj/item/reagent_containers/spray/pepper,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "mnU" = (
@@ -74040,17 +73960,15 @@
 "oeT" = (
 /obj/machinery/light/red/directional/north,
 /obj/structure/closet,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/ammo_box/darkpack/c12g/incap,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/gun/ballistic/shotgun/vampire,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
-/obj/item/ammo_box/darkpack/c12g/rubber,
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/ammo_box/darkpack/c12g/buck,
+/obj/item/ammo_box/darkpack/c12g/buck,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "oeV" = (
@@ -80155,7 +80073,6 @@
 	color = "#50331a"
 	},
 /obj/structure/vampdoor/glass,
-/obj/effect/mapping_helpers/door/access/police_captain,
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
 /obj/effect/mapping_helpers/door/bash_difficulty/eight,
@@ -81078,10 +80995,9 @@
 /turf/open/floor/iron/small,
 /area/vtm/interior/endron_facility/restricted)
 "pBV" = (
-/obj/item/food/badrecipe{
-	pixel_x = -14;
-	pixel_y = -6
-	},
+/obj/effect/decal/cleanable/litter,
+/obj/machinery/light/directional/north,
+/obj/structure/chair/sofa/bench/right,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "pBX" = (
@@ -95518,7 +95434,7 @@
 /obj/structure/chair/comfy/darkpack/dark{
 	dir = 1
 	},
-/obj/effect/landmark/start/darkpack/law_enforcement/captain,
+/obj/effect/landmark/start/darkpack/law_enforcement/lieutenant,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/police/upstairs)
 "soK" = (
@@ -97461,10 +97377,8 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_6)
 "sJl" = (
-/obj/structure/toilet{
-	dir = 8
-	},
 /obj/item/trash/vampirebar,
+/obj/structure/chair/sofa/bench,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "sJm" = (
@@ -99901,17 +99815,13 @@
 /area/vtm/interior/bianchiBank)
 "tjE" = (
 /obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/sniper,
-/obj/item/ammo_box/darkpack/c50,
-/obj/item/ammo_box/darkpack/c50,
-/obj/item/binoculars,
-/obj/item/gun/ballistic/automatic/darkpack/autosniper,
-/obj/item/ammo_box/darkpack/c762x51mm,
-/obj/item/ammo_box/darkpack/c762x51mm,
-/obj/item/ammo_box/magazine/vamp762x51PSG1,
-/obj/item/ammo_box/magazine/vamp762x51PSG1,
-/obj/item/ammo_box/magazine/vamp762x51PSG1,
 /obj/effect/turf_decal/siding/grey/inner_corner,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "tjJ" = (
@@ -103954,21 +103864,15 @@
 /area/vtm/interior/cog/caern)
 "tZu" = (
 /obj/structure/closet,
-/obj/item/gun/ballistic/automatic/darkpack/mp7,
-/obj/item/gun/ballistic/automatic/darkpack/mp7,
-/obj/item/gun/ballistic/automatic/darkpack/mp7,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/darkpack/c9mm,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
-/obj/item/ammo_box/magazine/darkpack/c46pdw,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
+/obj/item/ammo_box/darkpack/c12g/incap,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
 "tZv" = (
@@ -108650,7 +108554,7 @@
 	dir = 8
 	},
 /mob/living/basic/mouse/brown/tom,
-/turf/open/water/vamp_sewer,
+/turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "uWN" = (
 /obj/effect/decal/cleanable/cardboard,
@@ -108672,11 +108576,12 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/gh_14)
 "uWX" = (
-/obj/structure/fluff/paper/stack{
-	dir = 1
-	},
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
+	},
+/obj/item/kirbyplants/darkpack/plant3{
+	pixel_x = 10;
+	pixel_y = 6
 	},
 /turf/open/floor/city/factory,
 /area/vtm/interior/police/upstairs)
@@ -115054,21 +114959,10 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/fishermanswharf)
 "whB" = (
-/obj/structure/closet,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/ammo_box/darkpack/c12g,
-/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
-/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
-/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/obj/item/ammo_box/magazine/darkpackautoshot,
-/turf/open/floor/city/factory,
-/area/vtm/interior/police/upstairs)
+/obj/effect/decal/cleanable/trash,
+/obj/machinery/light/directional/south,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/police)
 "whD" = (
 /obj/structure/railing{
 	dir = 1;
@@ -239242,7 +239136,7 @@ siX
 bJU
 pBs
 qTP
-fKQ
+jBA
 qjR
 rwQ
 mwS
@@ -240001,7 +239895,7 @@ vXd
 scE
 vmO
 qTP
-jxv
+kDG
 lwg
 yhf
 yhf
@@ -240270,7 +240164,7 @@ siX
 bJU
 pBs
 bXU
-xFV
+hur
 xFV
 cxc
 mwS
@@ -243339,7 +243233,7 @@ mwS
 mwS
 qTP
 dNw
-yhf
+eyv
 vQU
 yhf
 yhf
@@ -243594,16 +243488,16 @@ qnu
 avt
 mwS
 mwS
-mAt
-mai
-yhf
-vQU
-yhf
-yhf
-yhf
-vQU
-eyv
+qTP
 pBV
+yhf
+vQU
+yhf
+yhf
+yhf
+vQU
+yhf
+oao
 qTP
 vDM
 yhf
@@ -243854,7 +243748,7 @@ mwS
 qTP
 sJl
 yhf
-hur
+vQU
 yhf
 oSd
 yhf
@@ -244108,11 +244002,11 @@ jlv
 avt
 mwS
 mwS
-qTP
-qTP
-qTP
-qTP
+mAt
 gON
+yhf
+jxv
+qyr
 qTP
 oao
 qTP
@@ -244622,16 +244516,16 @@ jlv
 avt
 mwS
 mwS
-mAt
-kYe
-jBA
-vQU
-yhf
-yhf
+qTP
+vDM
 yhf
 vQU
 yhf
-eyv
+yhf
+yhf
+vQU
+yhf
+whB
 qTP
 kDG
 kDG
@@ -244881,8 +244775,8 @@ mwS
 mwS
 qTP
 uWL
-kYe
-lUO
+yhf
+vQU
 yhf
 yhf
 yhf
@@ -311201,7 +311095,7 @@ oeT
 tjE
 dcO
 lno
-whB
+hry
 nPz
 ujV
 ujV

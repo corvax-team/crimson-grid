@@ -118,10 +118,10 @@
 /datum/job_department/police
 	department_name = DEPARTMENT_POLICE
 	department_bitflags = DEPARTMENT_BITFLAG_POLICE
-	department_head = /datum/job/vampire/police_captain
+	department_head = /datum/job/vampire/police_lieutenant
 	department_experience_type = EXP_TYPE_POLICE
 	display_order = 13
-	ui_color = "#6a6288ff"
+	ui_color = "#4752af"
 
 /datum/job_department/city_services
 	department_name = DEPARTMENT_CITY_SERVICES
