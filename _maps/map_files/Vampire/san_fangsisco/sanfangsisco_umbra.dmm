@@ -3719,7 +3719,7 @@
 /area/vtm/outside/penumbra)
 "ZT" = (
 /obj/structure/table/wood/fancy/black,
-/obj/item/vampirebook/bible{
+/obj/item/book/bible{
 	anchored = 1
 	},
 /turf/open/floor/city/saint,
