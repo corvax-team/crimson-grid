@@ -145,6 +145,8 @@
 
 	discipline_cache = list()
 	for(var/discipline_type in subtypesof(/datum/discipline))
+		if(discipline_type == /datum/discipline/numina) // CORVAX EDIT ADD — не показывать абстрактную базу
+			continue
 		var/datum/discipline/discipline = new discipline_type
 		if(!discipline.selectable)
 			qdel(discipline)
@@ -156,7 +158,8 @@
 		disc_data["name"] = discipline.name
 		disc_data["desc"] = discipline.desc
 		disc_data["max_level"] = discipline.max_selectable_level || length(discipline.all_powers)
-		disc_data["rarity"] = (discipline_type in GLOB.rare_discipline_types) ? "rare" : "common"
+		var/is_numine = ispath(discipline_type, /datum/discipline/numina) // CORVAX EDIT ADD
+		disc_data["rarity"] = is_numine ? "numine" : ((discipline_type in GLOB.rare_discipline_types) ? "rare" : "common") // CORVAX EDIT CHANGE
 		disc_data["icon"] = initial(discipline.icon)
 		disc_data["icon_state"] = discipline.icon_state
 		discipline_cache["[discipline_type]"] = disc_data

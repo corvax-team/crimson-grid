@@ -397,6 +397,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 				continue
 			value_cache -= preference.type
 		discipline_levels = list() // DARKPACK EDIT ADD - MERITS_FLAWS
+		numina_levels = list() // CORVAX EDIT ADD
 		return FALSE
 
 	var/data_validity_integer = check_savedata_version(save_data)
@@ -478,6 +479,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	discipline_levels = SANITIZE_LIST(save_data?["discipline_levels"]) || list()
 	// DARKPACK EDIT ADD END
 
+	numina_levels = SANITIZE_LIST(save_data?["numina_levels"]) || list()	// CORVAX EDIT ADD
+
 	validate_quirks()
 
 	if(isnewplayer(parent?.mob))
@@ -539,6 +542,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	save_data["preference_storyteller_stats"] = new_stats_list
 	// DARKPACK EDIT ADD END
 
+	save_data["numina_levels"] = numina_levels	// CORVAX EDIT ADD
+
 	return TRUE
 
 /datum/preferences/proc/switch_to_slot(new_slot)
@@ -579,6 +584,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		return
 
 	discipline_levels = list() // DARKPACK EDIT ADD - remove disciplines when removing a character slot
+	numina_levels = list() // CORVAX EDIT ADD
 	savefile.remove_entry("character[default_slot]")
 	tainted_character_profiles = TRUE
 	switch_to_slot(closest_slot)

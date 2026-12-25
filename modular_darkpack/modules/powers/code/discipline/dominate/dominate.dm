@@ -189,7 +189,7 @@
 		to_chat(owner, span_warning("Подчинить [target.declent_ru(ACCUSATIVE)] не удаётся: этого зверя не укротить!"))
 		return FALSE
 
-	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT ADD
+	if(HAS_TRAIT(target, TRAIT_FAITH_SHIELD))	// CORVAX EDIT
 		to_chat(owner, span_warning("Подчинить [target.declent_ru(ACCUSATIVE)] не удаётся!"))
 		return FALSE
 

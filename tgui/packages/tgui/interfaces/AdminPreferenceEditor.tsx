@@ -8,7 +8,7 @@ type DisciplineInfo = {
   name: string;
   desc: string;
   max_level: number;
-  rarity: 'rare' | 'common';
+  rarity: 'rare' | 'common' | 'numine'; // CORVAX EDIT ADD
   icon?: string;
   icon_state?: string;
 };
@@ -82,6 +82,7 @@ type DisciplineCardProps = {
 function DisciplineCard(props: DisciplineCardProps) {
   const { discipline, level, isOwned, isClanDiscipline, clanName, path, isAdditional, onDotClick, onRemove } = props;
   const isRare = discipline.rarity === 'rare';
+  const isNumine = discipline.rarity === 'numine'; // CORVAX EDIT
 
   return (
     <Box

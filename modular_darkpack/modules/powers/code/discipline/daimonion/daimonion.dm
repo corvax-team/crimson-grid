@@ -203,6 +203,9 @@
 	theirpower = target.st_get_stat(STAT_COURAGE) + 4	// CORVAX EDIT
 	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT
 		theirpower += 10
+	if(HAS_TRAIT(target, TRAIT_FAITH_SHIELD))	// CORVAX EDIT
+		to_chat(owner, span_warning("Ваш инфернал не может преодолеть разум [target.declent_ru(GENITIVE)]!"))
+		return FALSE
 
 	success_count = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/fear_of_the_void_below, difficulty = theirpower)
 	if(success_count <= 0)
@@ -313,8 +316,11 @@
 		if(!lowest_virtue || target_stat.get_score() < lowest_virtue.get_score())
 			lowest_virtue = target_stat
 
-	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT
+	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT ADD
 		theirpower += 10
+	if(HAS_TRAIT(target, TRAIT_FAITH_SHIELD))	// CORVAX EDIT ADD
+		to_chat(owner, span_warning("Ваш инфернал не может преодолеть разум [target.declent_ru(GENITIVE)]!"))
+		return FALSE
 
 	psychomania_roll.difficulty = theirpower	// CORVAX EDIT
 
@@ -397,8 +403,11 @@
 		condemnation_roll = new()
 
 	var/theirpower = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)	// CORVAX EDIT
-	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT
+	if(HAS_TRAIT(target, TRAIT_TRUE_FAITH))	// CORVAX EDIT ADD
 		theirpower += 10
+	if(HAS_TRAIT(target, TRAIT_FAITH_SHIELD))	// CORVAX EDIT ADD
+		to_chat(owner, span_warning("Ваш инфернал не может преодолеть разум [target.declent_ru(GENITIVE)]!"))
+		return FALSE
 
 	condemnation_roll.difficulty = theirpower
 	var/roll = condemnation_roll.st_roll(owner, target)

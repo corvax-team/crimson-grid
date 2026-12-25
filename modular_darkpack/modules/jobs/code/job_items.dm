@@ -217,17 +217,21 @@
 
 /obj/item/card/hunter/attack_self(mob/living/user)
 	. = ..()
-	if(!user.mind)
-		return
-	if(!user.mind?.holy_role)
+	if(!HAS_TRAIT(user, TRAIT_TRUE_FAITH))	// CORVAX EDIT
 		return
 	if(!COOLDOWN_FINISHED(user, true_faith_cd))
 		return
+	if(user.st_get_stat(STAT_TEMPORARY_WILLPOWER) < 1)	// CORVAX EDIT ADD
+		to_chat(user, span_warning("Недостаточно Воли, чтобы воззвать к вере."))
+		return
+	user.st_set_stat(STAT_TEMPORARY_WILLPOWER, user.st_get_stat(STAT_TEMPORARY_WILLPOWER) - 1)	// CORVAX EDIT ADD
 	COOLDOWN_START(user, true_faith_cd, 30 SECONDS)
 	do_sparks(rand(5, 9), FALSE, user)
 	playsound(user.loc, 'modular_darkpack/modules/jobs/sounds/cross.ogg', 100, FALSE, 8, 0.9)
 	for(var/mob/living/M in get_hearers_in_view(4, src))
-		bang(get_turf(src), M, user)
+		if(M == user)	// CORVAX EDIT
+			continue
+		M.repel_by_true_faith(user, src)
 
 /obj/item/card/hunter/proc/bang(turf/turf, mob/living/living_mob, mob/living/user)	// CORVAX EDIT
 	if(living_mob.stat == DEAD || living_mob == user || living_mob.mind?.holy_role) // Can't flash yourself
@@ -246,12 +250,20 @@
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
 		return
+	if(!HAS_TRAIT(user, TRAIT_TRUE_FAITH))	// CORVAX EDIT ADD
+		return
 	if(!COOLDOWN_FINISHED(user, true_faith_cd))
 		return
-	if(HAS_TRAIT(target, TRAIT_REPELLED_BY_HOLINESS) && target != user && !target.mind?.holy_role)
-		COOLDOWN_START(user, true_faith_cd, 30 SECONDS)
-		lightningbolt(target)
-		to_chat(target, span_userdanger("Небеса карают вас за грехи!"))
+	// CORVAX EDIT START
+	if(target == user || target.stat == DEAD)
+		return
+	if(!issupernatural(target) && !HAS_TRAIT(target, TRAIT_REPELLED_BY_HOLINESS))
+		return
+	COOLDOWN_START(user, true_faith_cd, 30 SECONDS)
+	lightningbolt(target)
+	target.touch_holy_symbol_damage(user)
+	to_chat(target, span_userdanger("Небеса карают вас за грехи!"))
+	// CORVAX EDIT END
 
 // POLICE
 /obj/item/card/police

@@ -102,6 +102,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/admin_generation_floor = null
 	var/admin_generation_lock_round = null
 	var/generation_write_bypass = FALSE
+	var/list/numina_levels = list()
 	// CORVAX EDIT ADD END
 
 // CORVAX EDIT ADD START

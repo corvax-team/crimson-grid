@@ -775,7 +775,20 @@ export function MainPage(props: MainPageProps) {
                         baseSelect(newValue);
                       }
                     }
-                  : baseSelect;
+                  // CORVAX EDIT START
+                  : clothingKey === 'hunter_type'
+                    ? (newValue: string) => {
+                        if (newValue !== clothing) {
+                          setPendingConfirm(() => () => {
+                            createSetPreference(act, 'hunter_type')(newValue);
+                            act('clear_numina_levels');
+                          });
+                        } else {
+                          baseSelect(newValue);
+                        }
+                      }
+                    : baseSelect;
+                  // CORVAX EDIT END
               // DARKPACK EDIT END
               // DARKPACK EDIT START - lock icons for whitelisted clans
               const isChoiceLocked =

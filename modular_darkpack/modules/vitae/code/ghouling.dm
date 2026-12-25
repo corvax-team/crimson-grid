@@ -7,7 +7,7 @@
 
 /mob/living/carbon/human/proc/ghoulificate(mob/living/carbon/human/owner)
 	// CORVAX EDIT START
-	if(HAS_TRAIT(src, TRAIT_TRUE_FAITH))
+	if(HAS_TRAIT(src, TRAIT_DIVINE_PROTECTION))
 		if(owner)
 			to_chat(owner, span_warning(genderize_decode(src, "Витэ не действует, вера [src.declent_ru(GENITIVE)] не позволяет обратить %(его,её,его,их)% в гуля.")))
 			owner.visible_message(span_warning("Витэ стекает с губ [src.declent_ru(GENITIVE)], так и не подействовав."))
@@ -53,7 +53,7 @@
 			return
 
 /mob/living/carbon/human/proc/send_ghoul_vitae_consumption_message(mob/living/carbon/human/owner)
-	if(HAS_TRAIT(src, TRAIT_UNBONDABLE) || !owner || HAS_TRAIT(src, TRAIT_TRUE_FAITH) || HAS_TRAIT(src, TRAIT_MERIT_UNTAMABLE))	// CORVAX EDIT
+	if(HAS_TRAIT(src, TRAIT_UNBONDABLE) || !owner || HAS_TRAIT(src, TRAIT_DIVINE_PROTECTION) || HAS_TRAIT(src, TRAIT_MERIT_UNTAMABLE))	// CORVAX EDIT
 		to_chat(src, span_phobia("Драгоценная витэ касается языка - наркотик, от которого не отвыкнуть. Но преданности тому, кто её дал, вы не чувствуете: вам нужна только она сама."))
 		return TRUE
 	if(!mind) // CORVAX EDIT ADD - VITAE_FEEDING_LOCK

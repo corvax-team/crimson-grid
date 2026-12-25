@@ -212,7 +212,9 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 /datum/preference_middleware/disciplines/get_constant_data()
 	var/list/data = list()
 
-	for(var/discipline_type in subtypesof(/datum/discipline))
+	for(var/discipline_type in valid_subtypesof(/datum/discipline))
+		if(ispath(discipline_type, /datum/discipline/numina)) // CORVAX EDIT ADD
+			continue
 		var/datum/discipline/discipline = new discipline_type
 
 		if(!discipline.selectable) // default disciplines like bloodheal arent selectable, and dont belong here
@@ -327,6 +329,12 @@ GLOBAL_LIST_INIT(rare_discipline_types, list(
 
 	if(isdummy(character))
 		return
+
+	// CORVAX EDIT START
+	var/datum/splat/hunter/hunter_splat = character.get_splat(/datum/splat/hunter)
+	if(hunter_splat)
+		apply_numina_prefs(character, hunter_splat)
+	// CORVAX EDIT END
 
 	var/datum/splat/vampire/vampire_splat = get_splat_with_discipline(character)
 

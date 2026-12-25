@@ -159,6 +159,7 @@ function SplatsPageInner(props: SplatsPageInnerProps) {
                       ) {
                         setPendingConfirm(() => () => {
                           act('clear_discipline_levels');
+                          act('clear_numina_levels'); // CORVAX EDIT ADD
                           setSplats(splatsKey);
                         });
                       }

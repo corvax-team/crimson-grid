@@ -985,6 +985,9 @@ Methuselah.”
 	var/mypower = SSroll.storyteller_roll_datum(owner, target, difficulty = 7, applic_stats = list(STAT_PERCEPTION, STAT_OCCULT), numerical = FALSE)
 	if (target == owner)
 		return TRUE
+	if(HAS_TRAIT(target, TRAIT_FAITH_SHIELD))	// CORVAX EDIT ADD
+		to_chat(owner, span_warning("Разум [target.declent_ru(GENITIVE)] защищён Истинной Верой!"))
+		return FALSE
 	if (HAS_TRAIT_FROM(target, TRAIT_CHAOS_EYE_COOLDOWN, WEAKREF(owner)))
 		to_chat(owner, span_warning("Разум [target.declent_ru(GENITIVE)] всё ещё закрыт от вас!"))
 		return FALSE

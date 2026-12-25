@@ -1,3 +1,4 @@
+/* CORVAX EDIT REMOVE
 /obj/item/occult_artifact/holy/inquisitors_relic
 	name = "silver ring"
 	desc = "An old silver ring."
@@ -59,3 +60,4 @@
 	granted_mind = wearer.mind
 	previous_holy_role = granted_mind.holy_role
 	granted_mind.set_holy_role(HOLY_ROLE_PRIEST)
+*/

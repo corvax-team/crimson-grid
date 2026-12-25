@@ -43,7 +43,7 @@
 	force = initial(force)
 	damtype = initial(damtype)
 
-	if(!active || !identified || !wielder?.mind?.holy_role)
+	if(!active || !identified || !wielder.has_true_faith(1))
 		return
 
 	if(!wielder.get_held_index_of_item(src))
@@ -84,14 +84,14 @@
 	if(holder.get_held_index_of_item(src))
 		set_holy_abilities(TRUE, holder)
 
-/obj/item/occult_artifact/holy/crusader_sword/attack_self(mob/user, modifiers)
+/obj/item/occult_artifact/holy/crusader_sword/attack_self(mob/living/user, modifiers)
 	if(!identified)
 		return ..()
 
 	if(!holy_abilities_active || !isliving(user))
 		return
 
-	if(!user.mind?.holy_role || empowered_wielder != user)
+	if(!user.has_true_faith(1) || empowered_wielder != user)
 		return
 
 	if(!user.get_held_index_of_item(src))
@@ -113,13 +113,15 @@
 		holy_bang(victim, empowered_wielder)
 
 /obj/item/occult_artifact/holy/crusader_sword/proc/holy_bang(mob/living/victim, mob/living/user)
-	if(victim.stat == DEAD || victim == user || victim.mind?.holy_role)
+	if(victim.stat == DEAD || victim == user || victim.has_true_faith(1))	// CORVAX EDIT
 		return
 
 	victim.show_message(
-		span_warning(span_bold("GOD'S WRATH IS COMING!")),
+		span_phobia(span_bold("ГНЕВ ГОСПОДНЯ ОБРУШИТСЯ НА ТЕБЯ!")),
 		MSG_AUDIBLE
 	)
+
+	victim.repel_by_true_faith(user, src)	// CORVAX EDIT
 
 	if(HAS_TRAIT(victim, TRAIT_REPELLED_BY_HOLINESS))
 		victim.emote("scream")

@@ -80,11 +80,21 @@ export type DisciplineInfo = {
   name: string;
   desc: string;
   max_level: number;
-  rarity: 'rare' | 'common';
+  rarity: 'rare' | 'common' | 'numine'; // CORVAX EDIT ADD
   icon?: string;
   icon_state?: string;
 };
 // DARKPACK EDIT END - DISCIPLINES
+
+// CORVAX EDIT START
+export type NuminaInfo = {
+  name: string;
+  desc: string;
+  max_level: number;
+  icon?: string;
+  icon_state?: string;
+};
+// CORVAX EDIT END
 
 export type Splats = {
   // DARKPACK EDIT ADD START - SPLATS
@@ -208,6 +218,7 @@ export type CharacterPreferencesData = {
     joblessrole: JoblessRole;
     species: string;
     splats: string; // DARKPACK EDIT ADD - SPLATS
+    hunter_type: string | null; // CORVAX EDIT ADD - HUNTERS HUNTED
     loadout_list: LoadoutList;
     job_clothes: BooleanLike;
   };
@@ -262,6 +273,13 @@ export type PreferencesMenuData = {
   diablerist_locked: BooleanLike;       // CORVAX EDIT ADD
   player_min_generation: number;        // CORVAX EDIT ADD
   // DARKPACK EDIT ADD END - DISCIPLINES
+
+  // CORVAX EDIT ADD START
+  numina_levels: Record<string, number>;
+  available_numina: string[];
+  numina_points_available: number;
+  numina_points_spent: number;
+  // CORVAX EDIT ADD END
 
   // DARKPACK EDIT ADD START
   stats: Record<
@@ -349,6 +367,7 @@ export type ServerData = {
   splats: Record<string, Splats>;
   disciplines: Record<string, DisciplineInfo>;
   // DARKPACK EDIT END
+  numina: Record<string, NuminaInfo>; // CORVAX EDIT ADD
   text_to_speech: TtsData; // CORVAX EDIT ADD - TTS
   [otherKey: string]: unknown;
 };

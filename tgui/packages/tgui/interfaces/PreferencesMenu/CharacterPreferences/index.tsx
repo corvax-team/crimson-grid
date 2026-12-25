@@ -13,6 +13,7 @@ import { QuirkPersonalityPage } from './QuirksPage';
 import { SplatsPage } from './SplatsPage'; // DARKPACK EDIT CHANGE - SPLATS
 import { StatsPage } from './Stats'; // DARKPACK EDIT ADD
 import { DisciplinesPage } from './DisciplinesPage'; // DARKPACK EDIT ADD
+import { NuminaPage } from './NuminaPage'; // CORVAX EDIT ADD
 import { VoicePage } from './VoicePage'; // CORVAX EDIT ADD - TTS
 
 enum Page {
@@ -24,6 +25,7 @@ enum Page {
   Loadout,
   Stats, // DARKPACK EDIT ADD
   Disciplines, // DARKPACK EDIT ADD
+  Numina, // CORVAX EDIT ADD
   Voice, // CORVAX EDIT ADD - TTS
 }
 
@@ -123,6 +125,12 @@ export function CharacterPreferenceWindow(props) {
       break;
     // DARKPACK EDIT ADD END
 
+    // CORVAX EDIT START
+    case Page.Numina:
+      pageContents = <NuminaPage />;
+      break;
+    // CORVAX EDIT END
+
     // CORVAX EDIT ADD START - TTS
     case Page.Voice:
       pageContents = <VoicePage />;
@@ -190,6 +198,25 @@ export function CharacterPreferenceWindow(props) {
               </PageButton>
             </Stack.Item>
           )}
+          {
+            // CORVAX EDIT START
+          }
+
+          {(data.numina_points_available ?? 0) > 0 && (
+            <Stack.Item grow>
+              <PageButton
+                currentPage={currentPage}
+                page={Page.Numina}
+                setPage={setCurrentPage}
+              >
+                Нумина
+              </PageButton>
+            </Stack.Item>
+          )}
+
+          {
+            // CORVAX EDIT END
+          }
           {
             // DARKPACK EDIT END
           }
