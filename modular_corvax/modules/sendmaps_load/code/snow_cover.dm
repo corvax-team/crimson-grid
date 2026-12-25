@@ -53,6 +53,7 @@
 		var/variations = initial(snow_type.sprite_states)
 		var/snow_state = variations ? "[initial(snow_type.base_icon_state)][rand(1, variations)]" : initial(snow_type.icon_state)
 		AddElement(/datum/element/snow_cover, initial(snow_type.icon), snow_state, FLOAT_LAYER, initial(snow_type.alpha))
+		leave_footprints = TRUE
 	footstep = FOOTSTEP_SNOW
 	barefootstep = FOOTSTEP_SNOW
 	heavyfootstep = FOOTSTEP_SNOW

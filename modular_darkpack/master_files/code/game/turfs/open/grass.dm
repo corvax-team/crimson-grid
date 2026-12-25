@@ -22,3 +22,8 @@
 		canSmoothWith = null
 		smooth_broken = null
 		smooth_burnt = null
+		// CORVAX EDIT ADD START - smoothing shifts the tile, its icons have no state for a plain one
+		transform = null
+		icon = src::icon
+		damaged_dmi = null
+		// CORVAX EDIT ADD END
