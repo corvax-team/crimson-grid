@@ -25,6 +25,7 @@
 } while (FALSE)
 
 // BEGIN_INCLUDE
+#include "admin_editor_discipline_levels.dm"
 #include "apply_all_clans.dm"
 #include "apply_all_splats.dm"
 #include "atmos_neighbors.dm"
