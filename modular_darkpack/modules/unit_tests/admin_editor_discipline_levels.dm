@@ -3,7 +3,7 @@
 
 /datum/unit_test/admin_editor_discipline_levels/Run()
 	var/datum/preferences/preferences = new(new /datum/client_interface)
-	preferences.value_cache[/datum/preference/choiced/subsplat/vampire_clan] = VAMPIRE_CLAN_VENTRUE
+	preferences.value_cache[/datum/preference/choiced/subsplat/vampire_clan] = /datum/subsplat/vampire_clan/ventrue::name
 	preferences.discipline_levels = list()
 	var/datum/admin_preference_editor/editor = allocate(/datum/admin_preference_editor)
 	editor.target_prefs = preferences
@@ -15,5 +15,10 @@
 		TEST_ASSERT_EQUAL(preferences.discipline_levels[disc_path], max_level, "[disc_path] was not saved")
 		TEST_ASSERT(!editor.store_discipline_level(disc_path, max_level + 1), "[disc_path] accepted a dot it does not have")
 		TEST_ASSERT(editor.store_discipline_level(disc_path, 0), "[disc_path] could not be cleared")
-		TEST_ASSERT_EQUAL(!!(disc_path in preferences.discipline_levels), !!editor.is_clan_discipline(disc_path), "[disc_path] at 0 dots")
-	TEST_ASSERT(editor.is_clan_discipline("[/datum/discipline/dominate]"), "Dominate is not a Ventrue discipline")
+
+	var/list/clan_paths = list()
+	for(var/clan_discipline in get_vampire_clan(/datum/subsplat/vampire_clan/ventrue).clan_disciplines)
+		clan_paths += "[clan_discipline]"
+	TEST_ASSERT_EQUAL(length(preferences.discipline_levels), length(clan_paths), "only the clan disciplines may stay listed at 0 dots")
+	for(var/disc_path in clan_paths)
+		TEST_ASSERT(disc_path in preferences.discipline_levels, "the player lost the clan discipline [disc_path]")
