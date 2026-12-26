@@ -16,7 +16,18 @@
 		"stamp-chap" = 'icons/stamp_icons/large_stamp-chap.png',
 		"stamp-mime" = 'icons/stamp_icons/large_stamp-mime.png',
 		"stamp-centcom" = 'icons/stamp_icons/large_stamp-centcom.png',
-		"stamp-syndicate" = 'icons/stamp_icons/large_stamp-syndicate.png'
+		"stamp-syndicate" = 'icons/stamp_icons/large_stamp-syndicate.png',
+		"stamp-federal" = 'icons/stamp_icons/large_stamp-federal.png',
+		"stamp-fbi" = 'icons/stamp_icons/large_stamp-fbi.png',
+		"stamp-pentex" = 'icons/stamp_icons/large_stamp-pentex.png',
+		"stamp-police" = 'icons/stamp_icons/large_stamp-police.png',
+		"stamp-trans" = 'icons/stamp_icons/large_stamp-trans.png',
+		"stamp-giovanni" = 'icons/stamp_icons/large_stamp-giovanni.png',
+		"stamp-helios" = 'icons/stamp_icons/large_stamp-helios.png',
+		"stamp-clinic" = 'icons/stamp_icons/large_stamp-clinic.png',
+		"stamp-regent" = 'icons/stamp_icons/large_stamp-regent.png',
+		"stamp-baron" = 'icons/stamp_icons/large_stamp-baron.png',
+		"stamp-triad" = 'icons/stamp_icons/large_stamp-triad.png'
 	)
 
 // Contains 256x128 versions of various in game company logos
