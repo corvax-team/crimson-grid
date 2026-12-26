@@ -29,6 +29,7 @@
 #include "apply_all_splats.dm"
 #include "atmos_neighbors.dm"
 #include "auspex_aura_hud.dm"
+#include "discipline_targeting_without_client.dm"
 #include "kindred_frenzy.dm"
 #include "maptest_no_parallax_levels_hide_space.dm"
 #include "midnight_rollover.dm"
