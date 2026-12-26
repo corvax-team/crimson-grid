@@ -111,12 +111,12 @@
 	difficulty = 7
 	applicable_stats = list(STAT_CHARISMA, STAT_PERFORMANCE)
 	numerical = TRUE
-
+/* CORVAX EDIT REMOVE - PRESENCE_FIXES        TRAIT_ENCHANTING_VOICE check is used to lower difficulty in /datum/discipline_power/presence/awe/activate() via /datum/discipline_power/presence/proc/presence_check
 /datum/storyteller_roll/presence_awe/using_difficulty(mob/living/roller, atom/target)
 	. = ..()
 	if(HAS_TRAIT(roller, TRAIT_ENCHANTING_VOICE))
 		. -= 2
-
+*/
 // AWE
 /datum/discipline_power/presence/awe
 	name = "Благоговение"
@@ -163,14 +163,16 @@
 
 	potential_targets = sort_targets_by_willpower(potential_targets)
 	affected_targets = list()
+	log_combat(owner, null, "awed", addition = "(with Presence 'Awe'; successes, difficulty and targets are in following logs, [targets_to_affect] targets allowed)") // CORVAX EDIT ADD - PRESENCE_FIXES
 
 	for(var/i = 1; i <= min(targets_to_affect, length(potential_targets)); i++)
 		var/mob/living/carbon/target = potential_targets[i]
-		apply_presence_overlay(target)
-		to_chat(target, span_yellowteamradio(genderize_decode(owner, "Вас неудержимо тянет к [owner.declent_ru(DATIVE)], и каждое слово звучит убедительно - что бы [owner.ru_p_they()] ни говорил%(,а,о,и)%!")))
-		target.apply_status_effect(STATUS_EFFECT_AWE, owner)
-		affected_targets += target
-		log_combat(owner, target, "awed", addition = "with Presence 'Awe' ([successes] successes vs difficulty 7, [targets_to_affect] targets allowed)") // CORVAX EDIT ADD
+		var/target_successes = presence_check(owner, target, list(STAT_CHARISMA, STAT_PERFORMANCE)) //CORVAX EDIT ADD START - PRESENCE_FIXES
+		if(target_successes > 0)
+			apply_presence_overlay(target)
+			to_chat(target, span_yellowteamradio(genderize_decode(owner, "Вас неудержимо тянет к [owner.declent_ru(DATIVE)], и каждое слово звучит убедительно - что бы [owner.ru_p_they()] ни говорил%(,а,о,и)%!")))
+			target.apply_status_effect(STATUS_EFFECT_AWE, owner)
+			affected_targets += target //CORVAX EDIT ADD END - PRESENCE_FIXES
 
 	var/affected_count = length(affected_targets)
 	if(affected_count > 0)
@@ -421,16 +423,24 @@
 	potential_targets = sort_targets_by_willpower(potential_targets)
 
 	var/count = min(successes, length(potential_targets))
+	affected_targets = list()
+	log_combat(owner, null, "subdued", addition = "(with Presence 'Majesty'; successes, difficulty and targets are in following logs)") // CORVAX EDIT ADD - PRESENCE_FIXES
 	for(var/i = 1; i <= count; i++)
 		var/mob/living/carbon/human/hearer = potential_targets[i]
-		apply_presence_overlay(hearer)
-		affected_targets[hearer] = TRUE
-		watch_for_attacks(hearer) // CRIMSON EDIT
-		hearer.apply_status_effect(/datum/status_effect/presence/majesty, owner, duration_length + owner.discipline_time_plus) // CORVAX EDIT CHANGE - PRESENCE_ALERTS - ORIGINAL: ADD_TRAIT(hearer, TRAIT_PACIFISM, "Majesty")
-		log_combat(owner, hearer, "subdued", addition = "with Presence 'Majesty' (pacified, [successes] successes vs difficulty [difficulty])") // CORVAX EDIT ADD
-		to_chat(hearer, span_hypnophrase(genderize_decode(owner, "Величие [owner.declent_ru(GENITIVE)] подавляет вас. Перечить %(ему,ей,ему,им)% трудно. Поднять на [owner.ru_p_theirs()] руку немыслимо.")))
+		var/target_successes = presence_check(owner, hearer, list(STAT_CHARISMA, STAT_INTIMIDATION)) //CORVAX EDIT ADD START - PRESENCE_FIXES
+		if(target_successes > 0)
+			apply_presence_overlay(hearer)
+			affected_targets[hearer] = TRUE
+			watch_for_attacks(hearer) // CRIMSON EDIT
+			hearer.apply_status_effect(/datum/status_effect/presence/majesty, owner, duration_length + owner.discipline_time_plus) // CORVAX EDIT CHANGE - PRESENCE_ALERTS - ORIGINAL: ADD_TRAIT(hearer, TRAIT_PACIFISM, "Majesty")
+			to_chat(hearer, span_hypnophrase(genderize_decode(owner, "Величие [owner.declent_ru(GENITIVE)] подавляет вас. Перечить %(ему,ей,ему,им)% трудно. Поднять на [owner.ru_p_theirs()] руку немыслимо.")))
+			affected_targets += target
 
-	to_chat(owner, span_warning("Ваше величие подавляет волю [count] [declension_ru(count, "свидетеля", "свидетелей", "свидетелей")]!"))
+	var/affected_count = length(affected_targets)
+	if(affected_count > 0)
+		to_chat(owner, span_warning("Ваше величие подавляет волю [count] [declension_ru(count, "свидетеля", "свидетелей", "свидетелей")]!"))
+	else
+		to_chat(owner, span_warning("Ваше величие не произвело впечатления.")) //CORVAX EDIT ADD END - PRESENCE_FIXES
 
 /datum/discipline_power/presence/majesty/deactivate(mob/living/carbon/human/target)	// CORVAX EDIT
 	. = ..()
