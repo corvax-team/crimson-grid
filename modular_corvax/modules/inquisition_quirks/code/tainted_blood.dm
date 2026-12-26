@@ -24,7 +24,7 @@
 /datum/status_effect/kissed/var/cut_short = FALSE
 
 /**
- * Hurt the vampire and wake the victim, unless the sip took their last blood.
+ * Hurt the vampire, break their grab and wake the victim, unless the sip took their last blood.
  *
  * Arguments:
  * * victim - Character who has already lost the blood point.
@@ -34,6 +34,8 @@
 		handle_drink_dry(victim)
 	to_chat(src, span_userdanger("Кровь обжигает вам горло!"))
 	adjust_brute_loss(10)
+	// An aggressive grab would keep the victim helpless even awake.
+	stop_pulling()
 	var/datum/status_effect/kissed/kiss = victim.has_status_effect(/datum/status_effect/kissed)
 	// A painful bite never put the victim to sleep.
 	if(!kiss || victim.stat == DEAD)

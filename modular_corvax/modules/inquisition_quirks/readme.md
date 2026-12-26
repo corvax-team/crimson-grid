@@ -7,7 +7,7 @@ Module ID: INQUISITION_QUIRKS
 Two merits from The Hunters Hunted II for mortals, ghouls and kinfolk with a Society of Leopold job.
 
 - **Sanctuary** (5 points): a single-use prayer that wards every door, window, open passage and ladder leading out of the home. Supernatural beings roll Willpower (difficulty 9) to cross it in either direction. A failure keeps them out for 30 minutes, a success lasts until the round ends.
-- **Tainted Blood** (5 points): a vampire who bites the holder takes 10 brute damage, vomits and gains no blood. The holder wakes up from the bite.
+- **Tainted Blood** (5 points): a vampire who bites the holder takes 10 brute damage, vomits, lets go and gains no blood. The holder wakes up from the bite.
 
 The home also remembers its floor. Anyone who gets inside past the wards (a leap through glass, a roof vent, a teleport, a fall) makes the same roll and is thrown back out on a failure. Admin commands that send others (Get Mob, Send Mob) count too, the Jump To ones do not.
 
