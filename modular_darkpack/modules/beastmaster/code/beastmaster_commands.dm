@@ -36,18 +36,17 @@
 		return FALSE
 
 	// add to enemies list for persistent targeting
-	var/list/enemies = parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(!islist(enemies))
-		enemies = list()
-		parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST] = enemies
-
-	if(!(living_target in enemies))
-		enemies += living_target
+	if(!(living_target in parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]))
+		parent.ai_controller.insert_blackboard_key_lazylist(BB_BEASTMASTER_ENEMIES_LIST, living_target)
 		log_combat(friend, living_target, "ordered an attack on", parent) // CORVAX EDIT ADD
 		RegisterSignal(living_target, COMSIG_LIVING_DEATH, PROC_REF(on_enemy_death), override = TRUE)
 
 	parent.ai_controller.set_blackboard_key(BB_CURRENT_PET_TARGET, living_target)
-	parent.ai_controller.set_blackboard_key(BB_ACTIVE_PET_COMMAND, src)
+	var/datum/pet_command/previous = parent.ai_controller.blackboard[BB_ACTIVE_PET_COMMAND]
+	if(previous != src)
+		previous?.command_ended(parent.ai_controller)
+		parent.ai_controller.set_blackboard_key(BB_ACTIVE_PET_COMMAND, src)
+		execute_action(parent.ai_controller)
 	parent.visible_message(span_warning("[capitalize(parent.declent_ru(NOMINATIVE))], повинуясь жесту [friend.declent_ru(GENITIVE)], бросается на [living_target.declent_ru(ACCUSATIVE)]!"))
 	return TRUE
 
@@ -72,9 +71,8 @@
 		return
 
 	// remove from enemies list
+	parent.ai_controller.remove_thing_from_blackboard_key(BB_BEASTMASTER_ENEMIES_LIST, dead_enemy)
 	var/list/enemies = parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(enemies)
-		enemies -= dead_enemy
 
 	UnregisterSignal(dead_enemy, COMSIG_LIVING_DEATH)
 
@@ -107,12 +105,8 @@
 	controller.clear_blackboard_key(BB_CURRENT_PET_TARGET)
 	controller.clear_blackboard_key(BB_CURRENT_TARGET_HIDING_LOCATION)
 
-	// clear enemies list and unregister signals
-	var/list/enemies = controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(enemies)
-		for(var/mob/living/enemy in enemies)
-			UnregisterSignal(enemy, COMSIG_LIVING_DEATH)
-		enemies.Cut()
+	// clear enemies list
+	controller.clear_blackboard_key(BB_BEASTMASTER_ENEMIES_LIST)
 
 	controller.cancel_current_plan()
 	return
@@ -166,9 +160,8 @@
 			other_minion.befriend(living_target)
 
 	//remove this guy from the enemies list if we're queued up to attack them
-	var/list/enemies = parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(enemies && (living_target in enemies))
-		enemies -= living_target
+	if(living_target in parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST])
+		parent.ai_controller.remove_thing_from_blackboard_key(BB_BEASTMASTER_ENEMIES_LIST, living_target)
 		UnregisterSignal(living_target, COMSIG_LIVING_DEATH)
 
 	//and if theyre the current target remove that too
