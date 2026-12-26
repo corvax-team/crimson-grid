@@ -46,6 +46,10 @@
 		message_admins("[ADMIN_LOOKUPFLW(reporter)] repaired [ADMIN_LOOKUPFLW(src)]'s Masquerade violation.")
 		reporter.log_message("repaired [key_name(src)]'s Masquerade violation", LOG_GAME) // CORVAX EDIT CHANGE
 
+	if(href_list["rename_minion"])
+		if(usr != src)
+			return
+		rename_beastmaster_minion(locate(href_list["rename_minion"]) in beastmaster_minions)
 
 	. = ..()
 
