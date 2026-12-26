@@ -59257,7 +59257,6 @@
 	name = "Ventrue Office"
 	},
 /obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/access/claimable,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "liz" = (
