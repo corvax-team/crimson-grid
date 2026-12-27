@@ -6,20 +6,25 @@
 
 /// The full path search runs only when a straight step is blocked, it costs far more than the step itself
 /datum/move_loop/has_target/dist_bound/move_to/npc
+	/// Straight steps wait until the detour is closer to the target than this, or they lead right back into the obstacle
+	var/detour_distance = INFINITY
 
 /datum/move_loop/has_target/dist_bound/move_to/npc/move()
 	if(!check_dist())
 		return MOVELOOP_FAILURE
 	var/atom/old_loc = moving.loc
 	var/update_dir = !(flags & MOVEMENT_LOOP_NO_DIR_UPDATE)
-	var/turf/next = get_step_towards(moving, target)
-	if(next && !next.is_blocked_turf(exclude_mobs = TRUE, source_atom = moving))
-		moving.Move(next, get_dir(moving, next), FALSE, update_dir)
-	if(QDELETED(moving))
-		return MOVELOOP_FAILURE
+	var/target_distance = get_dist(moving, target)
+	if(target_distance < detour_distance)
+		var/turf/straight = get_step_towards(moving, target)
+		if(straight && !straight.is_blocked_turf(exclude_mobs = TRUE, source_atom = moving))
+			moving.Move(straight, get_dir(moving, straight), FALSE, update_dir)
+		if(QDELETED(moving))
+			return MOVELOOP_FAILURE
 	if(moving.loc == old_loc)
-		next = get_step_to(moving, target)
-		moving.Move(next, get_dir(moving, next), FALSE, update_dir)
+		var/turf/detour = get_step_to(moving, target)
+		detour_distance = detour ? min(detour_distance, target_distance) : INFINITY
+		moving.Move(detour, get_dir(moving, detour), FALSE, update_dir)
 	return old_loc != moving?.loc ? MOVELOOP_SUCCESS : MOVELOOP_FAILURE
 
 #define NPC_WAKE_RANGE 12

@@ -32,6 +32,7 @@
 #include "kindred_frenzy.dm"
 #include "maptest_no_parallax_levels_hide_space.dm"
 #include "midnight_rollover.dm"
+#include "npc_detour.dm"
 #include "npc_landmark_turfs.dm"
 #include "presence_effect_lifetime.dm"
 #include "presence_entrancement_alert.dm"
