@@ -71,6 +71,31 @@
 		level = GET_TURF_ABOVE(level)
 	return FALSE
 
+/// Stuck NPCs are carried straight to their target. If a player would see them pop up there, they walk in from just off the screen instead
+/mob/living/carbon/human/npc/proc/find_arrival_turf(turf/destination)
+	if(!is_on_player_screen(destination))
+		return destination
+	for(var/direction in shuffle(GLOB.cardinals))
+		var/turf/spot = destination
+		for(var/i in 1 to NPC_SCREEN_RANGE * 2 + 1)
+			spot = get_step(spot, direction)
+			if(!spot || isopenspaceturf(spot) || spot.is_blocked_turf(exclude_mobs = TRUE, source_atom = src))
+				break
+			if(!is_on_player_screen(spot))
+				return spot
+
+/// Whether an NPC that shows up on this turf appears on somebody's screen, walls are not counted
+/proc/is_on_player_screen(turf/spot)
+	var/turf/level = spot
+	for(var/i in 0 to NPC_WAKE_LEVELS_ABOVE)
+		if(!level)
+			return FALSE
+		for(var/atom/movable/watcher as anything in SSspatial_grid.orthogonal_range_search(level, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, NPC_SCREEN_RANGE))
+			if(get_dist(get_turf(watcher), level) <= NPC_SCREEN_RANGE)
+				return TRUE
+		level = GET_TURF_ABOVE(level)
+	return FALSE
+
 #undef NPC_WAKE_RANGE
 #undef NPC_WAKE_LEVELS_ABOVE
 #undef DORMANT_NPC_LIFE_STRIDE

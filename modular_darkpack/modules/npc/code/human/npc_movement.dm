@@ -130,7 +130,12 @@
 	if (observed_by_player())
 		return
 	var/turf/old_loc = loc
-	var/turf/new_loc = get_turf(walktarget)
+	// CORVAX EDIT CHANGE START - ORIGINAL: var/turf/new_loc = get_turf(walktarget)
+	var/turf/new_loc = find_arrival_turf(get_turf(walktarget))
+	if(!new_loc)
+		walktarget = null
+		return
+	// CORVAX EDIT CHANGE END
 	forceMove(new_loc)
 	EVLOG_PATH(src, EVLOG_CATEGORY_MOVELOOPS, "Teleported using evil russian shitcode", list(old_loc, new_loc))
 
@@ -252,7 +257,7 @@
 	return locate(/datum/status_effect/incapacitating) in status_effects || null
 
 /mob/living/carbon/human/npc/proc/observed_by_player()
-	for (var/mob/observing_mob in viewers(DEFAULT_SIGHT_DISTANCE, src))
+	for (var/mob/observing_mob in viewers(NPC_SCREEN_RANGE, src)) // CORVAX EDIT CHANGE - ORIGINAL: for (var/mob/observing_mob in viewers(DEFAULT_SIGHT_DISTANCE, src))
 		if (!observing_mob.client)
 			continue
 		return TRUE

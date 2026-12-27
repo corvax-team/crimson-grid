@@ -536,6 +536,7 @@
 #include "code\__DEFINES\~~~corvax\lock_access_defines.dm"
 #include "code\__DEFINES\~~~corvax\masquerade.dm"
 #include "code\__DEFINES\~~~corvax\medical_examination.dm"
+#include "code\__DEFINES\~~~corvax\npc.dm"
 #include "code\__DEFINES\~~~corvax\pronouns.dm"
 #include "code\__DEFINES\~~~corvax\reagents.dm"
 #include "code\__DEFINES\~~~corvax\ru_jobs.dm"
