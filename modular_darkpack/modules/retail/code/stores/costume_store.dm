@@ -24,6 +24,7 @@
 		new /datum/data/vending_product("Роскошная венецианская маска", /obj/item/clothing/mask/vampire/venetian_mask/fancy, 200),
 		new /datum/data/vending_product("Маска шута", /obj/item/clothing/mask/vampire/venetian_mask/jester, 50),
 		new /datum/data/vending_product("Окровавленная маска", /obj/item/clothing/mask/vampire/venetian_mask/scary, 30),
+		new /datum/data/vending_product("Страшная маска", /obj/item/clothing/mask/vampire/fomori_chaser, 30), // CORVAX EDIT ADD
 		new /datum/data/vending_product("Маска комедии", /obj/item/clothing/mask/vampire/comedy, 25),
 		new /datum/data/vending_product("Маска трагедии", /obj/item/clothing/mask/vampire/tragedy, 25),
 		new /datum/data/vending_product("Шемаг", /obj/item/clothing/mask/vampire/shemagh, 20),
