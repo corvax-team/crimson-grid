@@ -4,7 +4,7 @@ Module ID: WORN_ICONS
 
 ### Description:
 
-Wooden crossbow bolts, and worn sprites for submachine guns, sawn-off guns, the Remington, the crossbow, the brick, the hand taser and klaives.
+Wooden crossbow bolts, and worn sprites for submachine guns, sawn-off guns, the Remington, the crossbow, the brick, the hand taser, klaives, keys and the lockpick.
 
 ### TG Proc/File Changes:
 
@@ -13,7 +13,7 @@ Wooden crossbow bolts, and worn sprites for submachine guns, sawn-off guns, the 
 
 ### Modular Overrides:
 
-- `code/worn_icons.dm`: `worn_icon` and `worn_icon_state` of the weapons above
+- `code/worn_icons.dm`: `worn_icon` and `worn_icon_state` of the items above
 
 ### Credits:
 

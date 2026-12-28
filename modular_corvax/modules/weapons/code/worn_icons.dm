@@ -86,3 +86,7 @@
 // Every klaive uses the state named after its icon_state
 /obj/item/occult_artifact/werewolf/klaive
 	worn_icon = 'modular_corvax/modules/weapons/icons/worn_melee.dmi'
+
+// Suit storage. Keys and the lockpick subtype use the state named after their icon_state
+/obj/item/vamp/keys
+	worn_icon = 'modular_corvax/modules/weapons/icons/worn_keys.dmi'
