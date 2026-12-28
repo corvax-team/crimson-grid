@@ -23,7 +23,7 @@
 				SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION, "ходит с нечеловеческими глазами") // CORVAX EDIT CHANGE - Player Masquerade Witness - Original: SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
 
 			if(HAS_TRAIT(owner, TRAIT_UNMASQUERADE))
-				SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION, "ходит в нечеловеческой одежде")
+				SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION, "выдаёт свою нечеловеческую сущность")
 		// CORVAX EDIT ADD END
 
 		COOLDOWN_START(src, check_masq_violating_cooldown, 1 TURNS)
