@@ -339,9 +339,8 @@
 		override_origin_pixel_y = 0,
 	)
 
-	RegisterSignal(living_mob, COMSIG_MOVABLE_MOVED, PROC_REF(check_distance))
-	RegisterSignal(living_mob, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(check_distance))
-	RegisterSignal(source_hookah, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(check_distance))
+	RegisterSignals(living_mob, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(check_distance))
+	RegisterSignals(source_hookah, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED), PROC_REF(check_distance))
 	return TRUE
 
 /obj/item/hookah_mouthpiece/proc/disconnect()
