@@ -346,8 +346,8 @@ GLOBAL_LIST_INIT(v20_job_tiers, list(
 	// Anarchs
 	/datum/job/vampire/baron = V20_JOB_TIER_ELDER,
 	/datum/job/vampire/emissary = V20_JOB_TIER_ANCILLA,
-	/datum/job/vampire/bruiser = V20_JOB_TIER_NEONATE,
-	/datum/job/vampire/sweeper = V20_JOB_TIER_NEONATE,
+	/datum/job/vampire/bruiser = V20_JOB_TIER_ANCILLA,
+	/datum/job/vampire/sweeper = V20_JOB_TIER_ANCILLA,
 	// Tremere
 	/datum/job/vampire/regent = V20_JOB_TIER_ELDER,
 	/datum/job/vampire/archivist = V20_JOB_TIER_ANCILLA,
@@ -381,12 +381,12 @@ GLOBAL_LIST_INIT(v20_job_tiers, list(
 			maximum_immortal_age = null
 		if(V20_JOB_TIER_ANCILLA)
 			minimal_generation = 10
-			maximal_generation = 9
+			maximal_generation = 6
 			minimum_immortal_age = 101
 			maximum_immortal_age = 200
 		if(V20_JOB_TIER_NEONATE)
 			minimal_generation = 14
-			maximal_generation = 10
+			maximal_generation = 6
 			minimum_immortal_age = 0
 			maximum_immortal_age = 100
 	if(type == /datum/job/vampire/gargoyle)
@@ -406,8 +406,8 @@ GLOBAL_LIST_INIT(v20_job_tiers, list(
 		maximum_immortal_age = null
 	if(type == /datum/job/vampire/hound)
 		minimal_generation = 11
-		maximal_generation = 8
-		minimum_immortal_age = 101
+		maximal_generation = 6
+		minimum_immortal_age = 200
 		maximum_immortal_age = null
 // CORVAX EDIT END
 
