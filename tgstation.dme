@@ -7484,6 +7484,7 @@
 #include "modular_corvax\modules\umbra\code\umbra.dm"
 #include "modular_corvax\modules\umbra\code\void.dm"
 #include "modular_corvax\modules\view_census\code\view_census.dm"
+#include "modular_corvax\modules\vitae\code\blood_bond.dm"
 #include "modular_corvax\modules\weapons\code\ammo_boxes.dm"
 #include "modular_corvax\modules\weapons\code\ammo_casings.dm"
 #include "modular_corvax\modules\weapons\code\crafting_recipes.dm"
