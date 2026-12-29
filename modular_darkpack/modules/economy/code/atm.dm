@@ -186,11 +186,14 @@
 		logged_account.sms_withdrawal(amount_drawn, src) // CORVAX EDIT ADD - BANK_SMS
 	//CRIMSON GRID EDIT END - PC
 
-/obj/machinery/atm/proc/dump_cash()
-	while(total_stored_cash > 0)
-		var/drop_amount = min(total_stored_cash, 1000)
+/obj/machinery/atm/proc/dump_cash()	// CORVAX EDITED
+	var/drop_total = round(total_stored_cash * 0.1)
+	total_stored_cash = 0
+
+	while(drop_total > 0)
+		var/drop_amount = min(drop_total, 1000)
 		new /obj/item/stack/dollar(loc, drop_amount)
-		total_stored_cash -= drop_amount
+		drop_total -= drop_amount
 
 /obj/item/circuitboard/machine/atm
 	name = "\improper ATM Machine"
