@@ -84,7 +84,7 @@
 		if(fault.blocks_engine)
 			return fault.start_failure_message
 	if(gas <= 0)
-		return "Стартер крутит, но бак пуст."
+		return "Вы поворачиваете ключ, но двигатель не заводится. Похоже, бак пуст."
 
 /**
  * Check whether a fault keeps the headlights off.

@@ -49,8 +49,8 @@
  */
 /datum/car_fault/ignition
 	blocks_engine = TRUE
-	occupant_message = "Приборы гаснут, двигатель молчит."
-	start_failure_message = "Стартер крутит, но искры нет."
+	occupant_message = "Приборная панель гаснет."
+	start_failure_message = "Вы поворачиваете ключ, но двигатель не заводится. Приборная панель мигает."
 	examine_message = "Лампочки на приборной панели беспорядочно мигают."
 	/// Time until the ignition works again.
 	var/duration = 1 MINUTES
@@ -73,7 +73,7 @@
  */
 /datum/car_fault/ignition/proc/recover()
 	for(var/mob/living/occupant in car)
-		to_chat(occupant, span_notice("Приборы снова горят ровно."))
+		to_chat(occupant, span_notice("Приборная панель загорается."))
 	qdel(src)
 
 /**
@@ -82,16 +82,16 @@
 /datum/car_fault/control_unit
 	blocks_engine = TRUE
 	blocks_headlights = TRUE
-	occupant_message = "Приборы гаснут, тянет горелой проводкой."
-	start_failure_message = "Машина не отзывается, приборы мертвы."
-	examine_message = "Из-под капота тянет горелой проводкой. Без отвёртки тут не обойтись."
+	occupant_message = "Приборная панель гаснет. Вы чувствуете запах горелой проводки."
+	start_failure_message = "Вы поворачиваете ключ, но машина не отзывается."
+	examine_message = "Вы чувствуете запах горелой проводки из-под капота. Для починки потребуется отвёртка."
 
 /**
  * The fuel line is cut. The tank drains onto the ground until the line is taped.
  */
 /datum/car_fault/fuel_line
-	occupant_message = "В салоне запахло бензином."
-	examine_message = "Из шланга под днищем течёт бензин. Его можно замотать скотчем."
+	occupant_message = "Вы чувствуете запах бензина."
+	examine_message = "Вы видите под днищем перерезанный шланг. Для починки потребуется скотч."
 	/// Fuel lost per second while the engine runs.
 	var/leak_rate = 5
 	/// Fuel lost per second while the engine is off and the fuel pump does not work.
