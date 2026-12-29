@@ -21,6 +21,11 @@
 	if(!.)
 		return FALSE
 	var/obj/darkpack_car/owned_car = owner.loc
+	// CORVAX EDIT ADD START - CAR_FAULTS
+	if(owned_car.are_headlights_dead())
+		to_chat(owner, span_warning("Фары не загораются."))
+		return FALSE
+	// CORVAX EDIT ADD END
 	owned_car.set_headlight_on(!owned_car.headlight_on)
 	to_chat(owner, span_notice("Вы [owned_car.headlight_on ? "включаете" : "выключаете"] фары [owned_car.declent_ru(GENITIVE)]."))
 	playsound(owned_car, 'sound/items/weapons/magout.ogg', 40, TRUE)
@@ -106,6 +111,12 @@
 		to_chat(owner, span_notice("[owned_car.declent_ru(NOMINATIVE)] не заведётся без ключа."))
 		return
 	// CRIMSON EDIT ADDITION END
+	// CORVAX EDIT ADD START - CAR_FAULTS
+	var/start_failure = owned_car.get_start_failure()
+	if(!owned_car.on && start_failure)
+		to_chat(owner, span_warning(start_failure))
+		return FALSE
+	// CORVAX EDIT ADD END
 	if(!owned_car.on)
 		if((owned_car.get_integrity() == owned_car.max_integrity) || (prob(100*(owned_car.get_integrity()/owned_car.max_integrity))))
 			owned_car.start_engine()

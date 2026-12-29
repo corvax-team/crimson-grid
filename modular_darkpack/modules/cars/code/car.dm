@@ -314,6 +314,10 @@
 	var/list/radial_menu_options = list(
 		"Открыть багажник" = icon('modular_darkpack/modules/cars/icons/car_actions.dmi', "baggage"),
 	)
+	// CORVAX EDIT ADD START - CAR_CRATES
+	if(length(get_loaded_crates()))
+		radial_menu_options["Выгрузить груз"] = icon('icons/obj/storage/crates.dmi', "crate")
+	// CORVAX EDIT ADD END
 	var/list/passanger_map = list()
 	for(var/mob/living/guy in (passengers + driver))
 		var/guy_name = guy.name
@@ -327,6 +331,12 @@
 	if(pick == "Открыть багажник")
 		atom_storage.open_storage(user)
 		return CLICK_ACTION_SUCCESS
+
+	// CORVAX EDIT ADD START - CAR_CRATES
+	if(pick == "Выгрузить груз")
+		unload_crate(user)
+		return CLICK_ACTION_SUCCESS
+	// CORVAX EDIT ADD END
 
 	if(locked && lock_blocks_entry) // CRIMSON EDIT CHANGE - Original: if(locked)
 		to_chat(user, span_warning("Двери [declent_ru(GENITIVE)] заперты!"))
@@ -355,12 +365,16 @@
 		return try_lockpick(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
 	if(istype(tool, /obj/item/vamp/keys))
 		return try_keys(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
+	// CORVAX EDIT ADD START - CAR_FAULTS
+	if(istype(tool, /obj/item/stack/medical/wrap/sticky_tape/duct))
+		return try_tape_fuel_line(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
+	// CORVAX EDIT ADD END
 	return NONE
 
 /obj/darkpack_car/proc/try_refuel(mob/living/user, obj/item/gas_can/can_used)
 	if(can_used.stored_gasoline && gas < CAR_TANK_MAX && isturf(user.loc))
 		if(do_after(user, 5 SECONDS, src, interaction_key = DOAFTER_SOURCE_CAR))
-			var/gas_to_transfer = min(CAR_TANK_MAX-gas, min(CAR_TANK_MAX, max(1, can_used.stored_gasoline)))
+			var/gas_to_transfer = min(ceil(CAR_TANK_MAX-gas), min(CAR_TANK_MAX, max(1, can_used.stored_gasoline))) // CORVAX EDIT CHANGE - CAR_FAULTS. ORIGINAL: var/gas_to_transfer = min(CAR_TANK_MAX-gas, min(CAR_TANK_MAX, max(1, can_used.stored_gasoline)))
 			can_used.stored_gasoline = max(0, can_used.stored_gasoline-gas_to_transfer)
 			gas = min(CAR_TANK_MAX, gas+gas_to_transfer)
 			to_chat(user, span_notice("Вы заливаете в бак [declent_ru(GENITIVE)] [gas_to_transfer] ед. топлива."))
@@ -377,7 +391,7 @@
 	user.visible_message(span_notice("[capitalize(user.declent_ru(NOMINATIVE))] принимается чинить [declent_ru(ACCUSATIVE)]..."), \
 		span_notice("Вы принимаетесь чинить [declent_ru(ACCUSATIVE)]. Можно остановиться в любой момент, тогда ремонт выйдет частичным."))
 	if(do_after(user, time_to_repair SECONDS, src, interaction_key = DOAFTER_SOURCE_CAR))
-		atom_integrity = max_integrity
+		repair_damage(max_integrity) // CORVAX EDIT CHANGE - CAR_FAULTS. ORIGINAL: atom_integrity = max_integrity
 		playsound(src, 'modular_darkpack/master_files/sounds/effects/repair.ogg', 50, TRUE)
 		user.visible_message(span_notice("[capitalize(user.declent_ru(NOMINATIVE))] чинит [declent_ru(ACCUSATIVE)]."), \
 			span_notice("Вы выправляете все вмятины на [declent_ru(PREPOSITIONAL)]."))
@@ -505,7 +519,7 @@
 /obj/darkpack_car/examine(mob/user)
 	. = ..()
 	if(user.loc == src)
-		. += "<b>Топливо</b>: [gas]/[CAR_TANK_MAX]"
+		. += "<b>Топливо</b>: [ceil(gas)]/[CAR_TANK_MAX]" // CORVAX EDIT CHANGE - CAR_FAULTS. ORIGINAL: . += "<b>Топливо</b>: [gas]/[CAR_TANK_MAX]"
 
 	if(broken)
 		. += span_notice("Похоже, она не на ходу.")
@@ -533,7 +547,7 @@
 	. = ..()
 	if(prob(50) && atom_integrity <= max_integrity/2)
 		stop_engine()
-		set_light(0)
+		set_headlight_on(FALSE) // CORVAX EDIT CHANGE - CAR_FAULTS. ORIGINAL: set_light(0)
 	if(broken)
 		if(!exploded && prob(50))
 			exploded = TRUE
@@ -544,7 +558,7 @@
 /obj/darkpack_car/atom_break(damage_flag)
 	. = ..()
 	stop_engine()
-	set_light(0)
+	set_headlight_on(FALSE) // CORVAX EDIT CHANGE - CAR_FAULTS. ORIGINAL: set_light(0)
 	color = "#919191"
 	broken = TRUE
 
@@ -576,9 +590,9 @@
 
 	var/list/radial_menu_options = list()
 	if(!driver)
-		radial_menu_options["Место водителя"] = icon('modular_darkpack/modules/cars/icons/car_actions.dmi', "driver")
+		radial_menu_options["Место водителя"] = icon('modular_corvax/modules/bugfixes/icons/car_seats.dmi', "driver") // CORVAX EDIT CHANGE - CAR_SEAT_ICON. ORIGINAL: radial_menu_options["Место водителя"] = icon('modular_darkpack/modules/cars/icons/car_actions.dmi', "driver")
 	if(passengers.len < max_passengers)
-		radial_menu_options["Пассажирское место"] = icon('modular_darkpack/modules/cars/icons/car_actions.dmi', "passanger")
+		radial_menu_options["Пассажирское место"] = icon('modular_corvax/modules/bugfixes/icons/car_seats.dmi', "passenger") // CORVAX EDIT CHANGE - CAR_SEAT_ICON. ORIGINAL: radial_menu_options["Пассажирское место"] = icon('modular_darkpack/modules/cars/icons/car_actions.dmi', "passanger")
 	var/pick = show_radial_menu(user, src, radial_menu_options, require_near = TRUE)
 	if(!pick)
 		return
@@ -717,6 +731,11 @@
 	if(bump_dir & SOUTH)
 		impact_speed = max(impact_speed, -velocity_y)
 
+	// CORVAX EDIT ADD START - CAR_CRASHES
+	var/obj/darkpack_car/hit_car = istype(bumped_atom, /obj/darkpack_car) ? bumped_atom : null
+	var/closing_speed = hit_car ? get_closing_speed(hit_car, bump_dir) : 0
+	// CORVAX EDIT ADD END
+
 	var/mob/living/hit_mob = isliving(bumped_atom) ? bumped_atom : null
 	if(!hit_mob && impact_speed < abs(speed) * 0.5)
 		return
@@ -767,12 +786,13 @@
 			log_combat(previous_driver || src, hit_mob, "hit with a driverless car", src, "last driven by [previous_driver ? key_name(previous_driver) : "nobody"]")
 		// CORVAX EDIT ADD END
 	var/dam = impact_damage
-	if(driver)
-		var/driver_skill = clamp(1+get_driver_skill()/2, 1, 3.5)	// CORVAX EDIT
-		dam = round(dam/driver_skill)
-		driver.apply_damage(impact_damage, BRUTE, BODY_ZONE_CHEST)
+	// CORVAX EDIT CHANGE START - CAR_CRASHES. ORIGINAL: if(driver) dam = round(dam/driver_skill), driver.apply_damage(impact_damage, BRUTE, BODY_ZONE_CHEST)
+	if(hit_car)
+		dam = crash_into_car(hit_car, closing_speed, bump_dir, impact_damage)
+	hurt_occupants(get_occupant_damage(dam, hit_mob))
+	// CORVAX EDIT CHANGE END
 	eject_occupants_on_impact(impact_damage, travel_angle, bumped_atom) // CRIMSON EDIT ADDITION - Scooter
-	take_damage(dam)
+	take_damage(get_body_damage(dam, hit_mob)) // CORVAX EDIT CHANGE - CAR_CRASHES. ORIGINAL: take_damage(dam)
 
 // CRIMSON EDIT ADDITION START - Scooter
 /// Throws everyone out of the vehicle, in the direction it was travelling, if the impact was fast enough.
@@ -839,6 +859,10 @@
 			to_chat(driver, span_warning("Бак пуст!"))
 
 	update_speed(seconds)
+	// CORVAX EDIT ADD START - CAR_FAULTS
+	if(on)
+		use_fuel(seconds)
+	// CORVAX EDIT ADD END
 	if(on && COOLDOWN_FINISHED(src, smoke_cooldown))
 		COOLDOWN_START(src, smoke_cooldown, 0.5 SECONDS)
 		var/obj/effect/temp_visual/car/smoke = new(loc)
@@ -1030,6 +1054,10 @@
 		if(driver)
 			to_chat(driver, span_warning("Вода залила двигатель — [declent_ru(NOMINATIVE)] не заводится."))
 		return
+	// CORVAX EDIT ADD START - CAR_FAULTS
+	if(get_start_failure())
+		return
+	// CORVAX EDIT ADD END
 	last_process = world.time
 	START_PROCESSING(SScarpool, src)
 	on = TRUE
