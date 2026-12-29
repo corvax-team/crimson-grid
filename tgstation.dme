@@ -7394,7 +7394,6 @@
 #include "modular_corvax\modules\inquisition_quirks\code\tainted_blood.dm"
 #include "modular_corvax\modules\jobs\code\job_character_slots.dm"
 #include "modular_corvax\modules\jobs\code\job_restrictions.dm"
-#include "modular_corvax\modules\jobs\code\tremere\archivist.dm"
 #include "modular_corvax\modules\jobs\code\tremere\gargoyle.dm"
 #include "modular_corvax\modules\jobs\code\tremere\regent.dm"
 #include "modular_corvax\modules\lootable\code\component.dm"
