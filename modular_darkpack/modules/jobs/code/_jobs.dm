@@ -204,14 +204,29 @@
 	if(country_of_origin && wallet)
 		var/driving_skill = user.st_get_stat(STAT_DRIVE)
 		if(country_of_origin == "United States")
-			if(!driving_skill)
-				new /obj/item/identification/drivers_license/state_issued_id(wallet)
-			else
+			if(driving_skill >= 3)
 				new /obj/item/identification/drivers_license(wallet)
+			else
+				new /obj/item/identification/drivers_license/state_issued_id(wallet)
 		else
-			if(driving_skill)
+			if(driving_skill >= 3)
 				new /obj/item/identification/drivers_license/international(wallet)
 			new /obj/item/identification/passport(wallet)
+
+	// CORVAX EDIT START
+	var/obj/item/storage/backpack/backpack = locate() in all_items
+	if(backpack)
+		if(user.st_get_stat(STAT_TECHNOLOGY) >= 4)
+			new /obj/item/wirecutters(backpack)
+			new /obj/item/clothing/gloves/color/yellow(backpack)
+		if(user.st_get_stat(STAT_LARCENY) >= 4)
+			for(var/i in 1 to rand(3, 5))
+				new /obj/item/vamp/keys/hack(backpack)
+		if(user.st_get_stat(STAT_MEDICINE) >= 4)
+			new /obj/item/storage/medkit/darkpack/standard(backpack)
+		if(user.st_get_stat(STAT_INVESTIGATION) >= 4)
+			new /obj/item/detective_scanner/darkpack(backpack)
+	// CORVAX EDIT END
 
 	if(wallet && user.client?.prefs.read_preference(/datum/preference/toggle/spawn_without_wallet))
 		var/list/wallet_contents = list()
