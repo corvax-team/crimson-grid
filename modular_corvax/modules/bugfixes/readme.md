@@ -34,7 +34,7 @@ Assorted fixes to upstream behaviour.
   - Putrefaction rolled 1 die because its roll subtype path was wrong. It rolls the full pool now, and its damage per success is halved to 12.5.
   - Headshots were hidden for non-donators; the gate is removed.
   - Ghoul vitae message runtimed on mindless mobs.
-  - STORAGE_DOUBLE_CLICK: one click on an item in a storage with a separate `real_location` (car trunks) was handled twice. A bag went into the hand and was opened at once, which closed the trunk.
+  - STORAGE_DOUBLE_CLICK: one click on an item in a storage with a separate `real_location` (car trunks) was handled twice. A bag went into the hand and was opened at once, which closed the trunk. With an item in the hand the clicked item fell to the ground first; now the held item is used on it inside the storage.
   - CAR_SEAT_ICON: the driver and passenger icons of the car entry menu differed only by a dark grey steering wheel that was hard to see. Both icons have a black outline now.
   - WALL_GRAFFITI: mapped wall graffiti (`/obj/effect/decal/graffiti`) lies on the floor below a wall and is shifted onto it with `pixel_z`. It drew on the floor plane, under the wall, so the wall hid it; it is on the game plane now.
 
