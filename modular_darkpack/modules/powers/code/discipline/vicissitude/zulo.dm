@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		TRAIT_TASER_PEPPER_IMMUNE, // CORVAX EDIT ADD - ZULO_NONLETHALS
 		// CRIMSON EDIT ADD END - Zulo Trait Buffs
 	)
-	no_equip_flags = ITEM_SLOT_MASK | ITEM_SLOT_OCLOTHING | ITEM_SLOT_GLOVES | ITEM_SLOT_FEET | ITEM_SLOT_ICLOTHING | ITEM_SLOT_SUITSTORE | ITEM_SLOT_HEAD | ITEM_SLOT_EYES | ITEM_SLOT_EARS
+	no_equip_flags = ITEM_SLOT_MASK | ITEM_SLOT_OCLOTHING | ITEM_SLOT_GLOVES | ITEM_SLOT_FEET | ITEM_SLOT_ICLOTHING | ITEM_SLOT_SUITSTORE | ITEM_SLOT_HEAD | ITEM_SLOT_EYES | ITEM_SLOT_EARS| ITEM_SLOT_NECK // CORVAX EDIT ADD ITEM_SLOT_NECK
 	var/obj/item/zulo_backpack_to_hide
 	// important to retain at least backpack slot - the Tzimisce soil bag needs to remain on the character.
 	// Zulo-specific bodyparts are defined in zulo_organs.dm.
