@@ -141,7 +141,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 	UnregisterSignal(human, COMSIG_LIVING_DEATH)
 
 	// CRIMSON EDIT ADD START - Zulo Buffs
-	MODIFY_PHYSIOLOGY(human, BRUTE, 2)
+	MODIFY_PHYSIOLOGY(human, BRUTE, 1 / 0.7) // CORVAX EDIT CHANGE - ORIGINAL: MODIFY_PHYSIOLOGY(human, BRUTE, 2)
 	// CRIMSON EDIT ADD END - Zulo Buffs
 
 /datum/species/tzimisce_zulo_form/proc/revert_on_zulo_death(mob/living/carbon/human/source)
