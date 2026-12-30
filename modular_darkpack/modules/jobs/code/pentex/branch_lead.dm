@@ -38,12 +38,14 @@
 	liver_traits = list(TRAIT_ROYAL_METABOLISM)
 
 	// CORVAX EDIT START
+	/*
 	allowed_splats = list(SPLAT_GAROU, SPLAT_KINDRED)
 	allowed_clans = list(
 		VAMPIRE_CLAN_LASOMBRA,
 		VAMPIRE_CLAN_GIOVANNI,
 		VAMPIRE_CLAN_TZIMISCE,
 	)
+	*/
 	// CORVAX EDIT END
 
 /datum/job/vampire/branch_lead/after_spawn(mob/living/spawned, client/player_client)
