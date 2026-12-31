@@ -25,14 +25,18 @@
 } while (FALSE)
 
 // BEGIN_INCLUDE
+#include "admin_editor_discipline_levels.dm"
 #include "apply_all_clans.dm"
 #include "apply_all_splats.dm"
 #include "atmos_neighbors.dm"
 #include "auspex_aura_hud.dm"
+#include "discipline_targeting_without_client.dm"
 #include "kindred_frenzy.dm"
 #include "maptest_no_parallax_levels_hide_space.dm"
 #include "midnight_rollover.dm"
+#include "npc_detour.dm"
 #include "npc_landmark_turfs.dm"
+#include "npc_unseen_arrival.dm"
 #include "numina.dm"
 #include "presence_effect_lifetime.dm"
 #include "presence_entrancement_alert.dm"

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-core/react';
 import { Box, Button, Divider, DmIcon, Icon, Input, NumberInput, Section, Stack, Tooltip } from 'tgui-core/components';
 import { AdminPowerTabs, type AdminNuminaData } from '../corvax/AdminNumina'; // CORVAX EDIT ADD - NUMINA
 import { Window } from '../layouts';
@@ -49,6 +49,7 @@ type Data = {
   immortal_age: number | null;
   max_immortal_age: number | null;
   clan_name: string | null;
+  golconda: BooleanLike;
   generation: number | null;
   admin_generation_floor: number | null;
   player_min_generation: number | null;
@@ -93,7 +94,7 @@ function DisciplineCard(props: DisciplineCardProps) {
     <Box
       style={{
         width: '25%',
-        minWidth: '130px',
+        minWidth: '150px', // CORVAX EDIT CHANGE - ORIGINAL: 130px, six dots did not fit
         padding: '6px',
         boxSizing: 'border-box',
       }}
@@ -394,6 +395,7 @@ export function AdminPreferenceEditor() {
     max_immortal_age,
     clan_name,
     splat_name,
+    golconda,
     generation,
     admin_generation_floor,
     player_min_generation,
@@ -550,6 +552,15 @@ export function AdminPreferenceEditor() {
                         <Stack.Item ml={2}>
                           <Box color="label" inline>Splat:</Box>
                           <Box inline bold ml={0.5}>{splat_name}</Box>
+                        </Stack.Item>
+                        <Stack.Item ml={2}>
+                          <Box color="label" inline>
+                            Golconda:
+                          </Box>
+                          <Button.Checkbox
+                            checked={golconda}
+                            onClick={() => act('toggle_golconda')}
+                          />
                         </Stack.Item>
                         {/* CORVAX EDIT START */}
                         {generation !== null && (

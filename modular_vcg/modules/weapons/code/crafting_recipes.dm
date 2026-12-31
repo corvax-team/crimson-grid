@@ -1,3 +1,5 @@
+// Bombs
+
 /datum/crafting_recipe/pipebomb
 	name = "Pipe Bomb"
 	tool_behaviors = list(TOOL_WELDER, TOOL_SCREWDRIVER)
@@ -48,3 +50,37 @@
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	skill_dots_minimum = 3
 // CORVAX edit end
+
+// Melee Weapons
+
+/datum/crafting_recipe/torch
+	name = "Факел"
+	time = 50
+	reqs = list(/obj/item/stack/sheet/mineral/wood = 5, /obj/item/stack/sheet/mineral/coal = 1)
+	result = /obj/item/flashlight/flare/torch
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+	category = CAT_WEAPON_MELEE
+	skill_required_for_use = STAT_CRAFTS
+	skill_dots_minimum = 2
+
+/datum/crafting_recipe/baseball_bat
+	name = "Бейсбольная бита"
+	time = 50
+	tool_behaviors = list(TOOL_KNIFE)
+	reqs = list(/obj/item/stack/sheet/mineral/wood = 5)
+	result = /obj/item/melee/baseball_bat/vamp
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+	category = CAT_WEAPON_MELEE
+	skill_required_for_use = STAT_CRAFTS
+	skill_dots_minimum = 1 // Not hard to make a bat
+
+/datum/crafting_recipe/baseball_bat/spiked
+	name = "Бита с гвоздями"
+	time = 50
+	tool_behaviors = list(TOOL_WIRECUTTER)
+	reqs = list(/obj/item/stack/rods = 5, /obj/item/melee/baseball_bat/vamp = 1)
+	result = /obj/item/melee/baseball_bat/vamp/spiked
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+	category = CAT_WEAPON_MELEE
+	skill_required_for_use = STAT_CRAFTS
+	skill_dots_minimum = 3 // Not hard to make a knif

@@ -18,6 +18,10 @@
 		new /datum/data/vending_product("Сумка с хирургическим набором", /obj/item/storage/backpack/duffelbag/sec/surgery, 100),
 		new /datum/data/vending_product("Наручники", /obj/item/restraints/handcuffs, 50),
 		new /datum/data/vending_product("Чёрный мешок на голову", /obj/item/clothing/head/vampire/blackbag, 50),
+		new /datum/data/vending_product("Детонатор", /obj/item/assembly/signaler, 500), // CRIMSON EDIT ADD - Triad Store Lowpop Supplies
+		new /datum/data/vending_product("Датчик движения", /obj/item/assembly/prox_sensor, 450), // CRIMSON EDIT ADD - Triad Store Lowpop Supplies
+		new /datum/data/vending_product("Заряд C4", /obj/item/grenade/c4, 2500), // CRIMSON EDIT ADD - Triad Store Lowpop Supplies
+		new /datum/data/vending_product("Очень эффективная бомба ниндзя", /obj/item/grenade/smokebomb, 800), // CRIMSON EDIT ADD - Triad Store Lowpop Supplies
 		new /datum/data/vending_product("Короткоствольный револьвер", /obj/item/gun/ballistic/revolver/darkpack/snub, 100),
 		new /datum/data/vending_product("Пистолет-пулемёт Braddock 9mm", /obj/item/gun/ballistic/automatic/darkpack/mac10, 3800), // CRIMSON EDIT - Was .45 ACP // CORAVX EDIT x3 cost
 		new /datum/data/vending_product("Магазин для Braddock 9mm", /obj/item/ammo_box/magazine/darkpack45smg, 900), // CRIMSON EDIT ADD - Braddock Mags Buyable // CORAVX EDIT x3 cost

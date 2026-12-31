@@ -6,20 +6,25 @@
 
 /// The full path search runs only when a straight step is blocked, it costs far more than the step itself
 /datum/move_loop/has_target/dist_bound/move_to/npc
+	/// Straight steps wait until the detour is closer to the target than this, or they lead right back into the obstacle
+	var/detour_distance = INFINITY
 
 /datum/move_loop/has_target/dist_bound/move_to/npc/move()
 	if(!check_dist())
 		return MOVELOOP_FAILURE
 	var/atom/old_loc = moving.loc
 	var/update_dir = !(flags & MOVEMENT_LOOP_NO_DIR_UPDATE)
-	var/turf/next = get_step_towards(moving, target)
-	if(next && !next.is_blocked_turf(exclude_mobs = TRUE, source_atom = moving))
-		moving.Move(next, get_dir(moving, next), FALSE, update_dir)
-	if(QDELETED(moving))
-		return MOVELOOP_FAILURE
+	var/target_distance = get_dist(moving, target)
+	if(target_distance < detour_distance)
+		var/turf/straight = get_step_towards(moving, target)
+		if(straight && !straight.is_blocked_turf(exclude_mobs = TRUE, source_atom = moving))
+			moving.Move(straight, get_dir(moving, straight), FALSE, update_dir)
+		if(QDELETED(moving))
+			return MOVELOOP_FAILURE
 	if(moving.loc == old_loc)
-		next = get_step_to(moving, target)
-		moving.Move(next, get_dir(moving, next), FALSE, update_dir)
+		var/turf/detour = get_step_to(moving, target)
+		detour_distance = detour ? min(detour_distance, target_distance) : INFINITY
+		moving.Move(detour, get_dir(moving, detour), FALSE, update_dir)
 	return old_loc != moving?.loc ? MOVELOOP_SUCCESS : MOVELOOP_FAILURE
 
 #define NPC_WAKE_RANGE 12
@@ -68,6 +73,31 @@
 			return FALSE
 		if(length(SSspatial_grid.orthogonal_range_search(level, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, NPC_WAKE_RANGE)))
 			return TRUE
+		level = GET_TURF_ABOVE(level)
+	return FALSE
+
+/// Stuck NPCs are carried straight to their target. If a player would see them pop up there, they walk in from just off the screen instead
+/mob/living/carbon/human/npc/proc/find_arrival_turf(turf/destination)
+	if(!is_on_player_screen(destination))
+		return destination
+	for(var/direction in shuffle(GLOB.cardinals))
+		var/turf/spot = destination
+		for(var/i in 1 to NPC_SCREEN_RANGE * 2 + 1)
+			spot = get_step(spot, direction)
+			if(!spot || isopenspaceturf(spot) || spot.is_blocked_turf(exclude_mobs = TRUE, source_atom = src))
+				break
+			if(!is_on_player_screen(spot))
+				return spot
+
+/// Whether an NPC that shows up on this turf appears on somebody's screen, walls are not counted
+/proc/is_on_player_screen(turf/spot)
+	var/turf/level = spot
+	for(var/i in 0 to NPC_WAKE_LEVELS_ABOVE)
+		if(!level)
+			return FALSE
+		for(var/atom/movable/watcher as anything in SSspatial_grid.orthogonal_range_search(level, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, NPC_SCREEN_RANGE))
+			if(get_dist(get_turf(watcher), level) <= NPC_SCREEN_RANGE)
+				return TRUE
 		level = GET_TURF_ABOVE(level)
 	return FALSE
 

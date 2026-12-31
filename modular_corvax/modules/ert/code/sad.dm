@@ -28,6 +28,19 @@
 		STAT_MEDICINE = 5,
 	)
 
+/datum/antagonist/ert/darkpack/sad/breacher
+	name = "Штурмовик"
+	outfit = /datum/outfit/job/vampire/sad/breacher
+	role = "Штурмовик"
+	bonus_skills = list(
+		STAT_FIREARMS = 5,
+		STAT_BRAWL = 5,
+		STAT_DEXTERITY = 5,
+		STAT_STRENGTH = 5,
+		STAT_ATHLETICS = 5,
+		STAT_MEDICINE = 4,
+	)
+
 /datum/antagonist/ert/darkpack/sad/operative
 	name = "Оперативник"
 	outfit = /datum/outfit/job/vampire/sad

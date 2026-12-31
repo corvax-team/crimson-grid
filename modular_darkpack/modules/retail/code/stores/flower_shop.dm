@@ -79,6 +79,7 @@
 		// CRIMSON GRID EDIT START
 		new /datum/data/vending_product("Горшечное растение", /obj/item/kirbyplants/darkpack/random, 75),
 		new /datum/data/vending_product("Странное горшечное растение", /obj/item/kirbyplants/random, 75),
+		new /datum/data/vending_product("Вилы", /obj/item/cultivator/rake/pitchfork/vamp, 350),
 		// CRIMSON GRID EDIT END
 		new /datum/data/vending_product("Мешок грунта", /obj/item/soil_sack),
 		new /datum/data/vending_product("Мешок плодородного грунта", /obj/item/soil_sack/rich),

@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		TRAIT_TASER_PEPPER_IMMUNE, // CORVAX EDIT ADD - ZULO_NONLETHALS
 		// CRIMSON EDIT ADD END - Zulo Trait Buffs
 	)
-	no_equip_flags = ITEM_SLOT_MASK | ITEM_SLOT_OCLOTHING | ITEM_SLOT_GLOVES | ITEM_SLOT_FEET | ITEM_SLOT_ICLOTHING | ITEM_SLOT_SUITSTORE | ITEM_SLOT_HEAD | ITEM_SLOT_EYES | ITEM_SLOT_EARS
+	no_equip_flags = ITEM_SLOT_MASK | ITEM_SLOT_OCLOTHING | ITEM_SLOT_GLOVES | ITEM_SLOT_FEET | ITEM_SLOT_ICLOTHING | ITEM_SLOT_SUITSTORE | ITEM_SLOT_HEAD | ITEM_SLOT_EYES | ITEM_SLOT_EARS| ITEM_SLOT_NECK // CORVAX EDIT ADD ITEM_SLOT_NECK
 	var/obj/item/zulo_backpack_to_hide
 	// important to retain at least backpack slot - the Tzimisce soil bag needs to remain on the character.
 	// Zulo-specific bodyparts are defined in zulo_organs.dm.
@@ -99,24 +99,12 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 	if(zulo_backpack_to_hide)
 		zulo_backpack_to_hide.worn_icon_state = "empty"
 		human_who_gained_species.update_worn_back()
-	RegisterSignal(human_who_gained_species, COMSIG_POWER_TRY_ACTIVATE, PROC_REF(block_non_vicissitude_powers)) //CG Add - Zulo cannot use disciplines
 	RegisterSignal(human_who_gained_species, COMSIG_LIVING_DEATH, PROC_REF(revert_on_zulo_death))
 
 
 	// CRIMSON EDIT ADD START - Zulo Buffs
 	MODIFY_PHYSIOLOGY(human_who_gained_species, BRUTE, 0.7)
 	// CRIMSON EDIT ADD END - Zulo Buffs
-
-//CG ADD START - ZULO CANNOT USE DISCIPLINES
-/datum/species/tzimisce_zulo_form/proc/block_non_vicissitude_powers(mob/living/carbon/human/human_who_gained_species, datum/discipline_power/power, atom/target)
-	SIGNAL_HANDLER
-
-	if(power.discipline?.id == DISCIPLINE_VICISSITUDE || power.discipline?.id == DISCIPLINE_BLOODHEAL)
-		return
-
-	to_chat(human_who_gained_species, span_warning("Only Vicissitude powers can be used in this form."))
-	return POWER_PREVENT_ACTIVATE
-//CG END - ZULO CANNOT USE DISCIPLINES
 
 /datum/species/tzimisce_zulo_form/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	. = ..()
@@ -137,11 +125,10 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		zulo_backpack_to_hide.worn_icon_state = initial(zulo_backpack_to_hide.worn_icon_state)
 		human.update_worn_back()
 		zulo_backpack_to_hide = null
-	UnregisterSignal(human, COMSIG_POWER_TRY_ACTIVATE) //CG Add - Zulo cannot use disciplines
 	UnregisterSignal(human, COMSIG_LIVING_DEATH)
 
 	// CRIMSON EDIT ADD START - Zulo Buffs
-	MODIFY_PHYSIOLOGY(human, BRUTE, 2)
+	MODIFY_PHYSIOLOGY(human, BRUTE, 1 / 0.7) // CORVAX EDIT CHANGE - ORIGINAL: MODIFY_PHYSIOLOGY(human, BRUTE, 2)
 	// CRIMSON EDIT ADD END - Zulo Buffs
 
 /datum/species/tzimisce_zulo_form/proc/revert_on_zulo_death(mob/living/carbon/human/source)

@@ -89,17 +89,21 @@ if [ ! -d "dreamluau" ]; then
 	echo "Cloning dreamluau..."
 	git clone https://github.com/tgstation/dreamluau
 	cd dreamluau
-	~/.cargo/bin/rustup target add i686-unknown-linux-gnu
 else
 	echo "Fetching dreamlaua..."
 	cd dreamluau
 	git fetch
-	~/.cargo/bin/rustup target add i686-unknown-linux-gnu
 fi
 
 echo "Deploying Dreamlaua..."
 git checkout "$DREAMLUAU_VERSION"
-env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo build --ignore-rust-version --release --target=i686-unknown-linux-gnu
+# CORVAX EDIT CHANGE START - own Rust version for dreamluau
+if ! ~/.cargo/bin/rustup run "$DREAMLUAU_RUST_VERSION" rustc --version; then
+	~/.cargo/bin/rustup toolchain install "$DREAMLUAU_RUST_VERSION" --profile minimal
+fi
+~/.cargo/bin/rustup target add --toolchain "$DREAMLUAU_RUST_VERSION" i686-unknown-linux-gnu
+env PKG_CONFIG_ALLOW_CROSS=1 ~/.cargo/bin/cargo "+$DREAMLUAU_RUST_VERSION" build --ignore-rust-version --release --target=i686-unknown-linux-gnu
+# CORVAX EDIT CHANGE END
 cp -f target/i686-unknown-linux-gnu/release/libdreamluau.so "$1/libdreamluau.so"
 cd ..
 

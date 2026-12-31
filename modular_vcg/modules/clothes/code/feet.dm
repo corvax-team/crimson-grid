@@ -26,3 +26,12 @@
 /obj/item/clothing/shoes/vampire/jackboots/high/Initialize(mapload)
 	. = ..()
 	create_storage(max_slots = 1, storage_type = /datum/storage/pockets/shoes)
+
+/obj/item/clothing/shoes/vampire/sandals
+	name = "sandals"
+	desc = "Деревянные сандалии. Вырезаны на совесть, довольно удобные, и уж точно лучше, чем босиком."
+	icon_state = "sandals"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "sandals"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')

@@ -127,6 +127,7 @@ GLOBAL_LIST_EMPTY(geocities_sites)
 	data["my_name"] = user?.mind?.name
 	data["max_html"] = GEO_MAX_HTML
 	data["max_title"] = GEO_MAX_TITLE
+	data["image_hosts"] = GLOB.safe_image_hosts // CORVAX EDIT ADD - SECURITY_FIXES
 	data["cooldown_left"] = max(0, round((next_publish - world.time) / 10))
 	data["message"] = message
 	return data

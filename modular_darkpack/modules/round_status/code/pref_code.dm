@@ -31,7 +31,7 @@
 	)
 	return reasons[reason] || reason
 
-/mob/living/carbon/human/proc/cant_save_midround_reason()
+/mob/living/proc/cant_save_midround_reason()
 	if(!GLOB.canon_event)
 		return "current round is not canon."
 	if(HAS_TRAIT(src, TRAIT_NO_CANON))
@@ -42,8 +42,8 @@
 	if(!(mind?.original_character_slot_index))
 		return "mind lacking orginal slot index"
 
-	var/mob/living/carbon/human/original_human = mind.original_character?.resolve()
-	if(!original_human || (original_human != src))
+	var/mob/living/original_body = mind.original_character?.resolve()
+	if(!original_body || (original_body != src))
 		return "not original character"
 
 	else if(!("[client.prefs.default_slot]" in persistent_client.joined_as_slots))

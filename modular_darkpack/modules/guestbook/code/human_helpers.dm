@@ -58,3 +58,9 @@
 		words += age_suffix
 	var/final_string = words.Join(" ")
 	return lowercase ? final_string : capitalize(final_string)
+
+/mob/living/carbon/human/vv_edit_var(var_name, var_value)
+	. = ..()
+	if(var_name == NAMEOF(src, gender))
+		update_visible_name()
+		return .

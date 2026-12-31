@@ -53,3 +53,11 @@
 /obj/item/clothing/under/vampire/turtleneck_black/ranger // Rough resemblance to Ranger uniforms. Potential placeholder.
 	name = "\improper Ranger uniform"
 	desc = "A Ranger uniform consisting of a grey turtleneck, tan pants, and NPS insignia."
+
+/obj/item/clothing/under/vampire/cutshorts
+	name = "ripped shorts"
+	desc = "Потрёпанные, почти убитые шорты. Похоже, раньше это были штаны."
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "tornshorts"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')

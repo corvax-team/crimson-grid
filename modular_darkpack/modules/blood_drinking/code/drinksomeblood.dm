@@ -30,6 +30,13 @@
 				remove_drinking_overlay(drunk_from)
 				return
 
+	var/intentional_feeding = FALSE
+	if(HAS_TRAIT(src, TRAIT_GOLCONDA))
+		if(!first_drink && (drunk_from.blood_volume < BLOOD_VOLUME_SAFE))
+			remove_drinking_overlay(drunk_from)
+			return
+		else
+			intentional_feeding = (first_drink && (drunk_from.blood_volume < BLOOD_VOLUME_SAFE))
 
 	if(HAS_TRAIT(src, TRAIT_BLOODY_SUCKER))
 		src.emote("moan")
@@ -47,7 +54,6 @@
 	if(drunk_from.bloodpool <= 0 && !check_can_drink_dry(drunk_from))
 		remove_drinking_overlay(drunk_from)
 		return
-
 
 	if(drunk_from.bloodpool <= 1 && drunk_from.maxbloodpool > 1)
 		to_chat(src, span_warning("Вы чувствуете: <b>КРОВИ</b> в жертве почти не осталось."))
@@ -139,7 +145,7 @@
 
 	if(grab_state >= GRAB_PASSIVE)
 		stop_sound_channel(CHANNEL_BLOOD)
-		drinksomeblood(drunk_from)
+		drinksomeblood(drunk_from, intentional_feeding)
 
 // CORVAX EDIT START
 /mob/living/carbon/human/proc/has_conscious_witness()

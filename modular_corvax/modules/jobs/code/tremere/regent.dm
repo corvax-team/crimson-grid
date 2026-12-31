@@ -11,8 +11,11 @@
 		if(possible == H || !possible.mind)
 			continue
 
+		if(HAS_TRAIT(possible, TRAIT_BETRAYERS_MARK))
+			continue
+
 		var/possible_job = possible.job || possible.mind?.assigned_role
-		if(possible_job != JOB_CHANTRY_ARCHIVIST && possible_job != JOB_CHANTRY_GARGOYLE)
+		if(possible_job != JOB_CHANTRY_ARCHIVIST && possible_job != JOB_CHANTRY_GARGOYLE && !possible.is_clan(/datum/subsplat/vampire_clan/tremere))
 			continue
 
 		var/datum/status_effect/blood_bond/bond = possible.has_status_effect(/datum/status_effect/blood_bond)

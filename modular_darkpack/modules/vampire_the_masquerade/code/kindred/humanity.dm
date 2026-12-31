@@ -77,5 +77,7 @@
 				to_chat(owner, span_danger("Вы чувствуете, как Зверь грызёт края вашего сознания..."))
 			if (9)
 				to_chat(owner, span_warning("Совершенство утрачено: вы чувствуете, как Зверь [is_enlightenment ? "забирает власть над тёмным уголком" : "вновь просыпается в тёмном уголке"] вашей души."))
+	if(HAS_TRAIT(owner, TRAIT_GOLCONDA) && !owner.can_set_golconda())
+		owner.set_golconda(FALSE, owner.client.prefs)
 
-	SEND_SIGNAL(owner, COMSIG_LIVING_CHANGED_HUMANITY, humanity_change)
+	SEND_SIGNAL(owner, COMSIG_LIVING_CHANGED_HUMANITY, humanity_change, new_humanity)

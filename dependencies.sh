@@ -28,6 +28,9 @@ export DREAMLUAU_REPO="tgstation/dreamluau"
 #dreamluau git tag
 export DREAMLUAU_VERSION=0.1.2
 
+# CORVAX EDIT ADD - dreamluau 0.1.2 does not compile on Rust 1.101
+export DREAMLUAU_RUST_VERSION=1.98.1
+
 #hypnagogic repo
 export CUTTER_REPO=spacestation13/hypnagogic
 

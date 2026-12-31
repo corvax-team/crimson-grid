@@ -38,6 +38,7 @@
 	data["max_immortal_age"] = null // CORVAX EDIT ADD
 	data["clan_name"] = null
 	data["splat_name"] = null
+	data["golconda"] = null
 	data["generation"] = null
 	data["admin_generation_floor"] = target_prefs?.admin_generation_floor // CORVAX EDIT ADD
 	data["player_min_generation"] = target_prefs ? get_player_min_generation(target_prefs) : null // CORVAX EDIT ADD
@@ -113,6 +114,8 @@
 							var/disc_str = "[disc_type]"
 							data["clan_disciplines"] += disc_str
 							clan_discs += disc_str
+
+			data["golconda"] = target_prefs.read_preference(/datum/preference/toggle/golconda)
 
 			data["discipline_validation"] = validate_discipline_sheet(target_prefs.discipline_levels, clan_discs, target_prefs.has_whitelist(WHITELIST_TRUSTED))
 			// CORVAX EDIT START
@@ -208,12 +211,10 @@
 			if(!disc_path || isnull(new_level))
 				return FALSE
 			new_level = round(new_level)
-			if(new_level < 0 || new_level > 5)
+			// CORVAX EDIT CHANGE START
+			if(!store_discipline_level(disc_path, new_level))
 				return FALSE
-			if(new_level == 0)
-				target_prefs.discipline_levels -= disc_path
-			else
-				target_prefs.discipline_levels[disc_path] = new_level
+			// CORVAX EDIT CHANGE END
 			var/client/target_client = GLOB.directory[target_ckey]
 			if(target_client?.mob && ishuman(target_client.mob))
 				var/mob/living/carbon/human/target_mob = target_client.mob
@@ -226,6 +227,17 @@
 			target_prefs.save_character()
 			message_admins("[key_name_admin(ui.user)] set [html_encode(disc_path)] to level [new_level] for [ADMIN_LOOKUPFLW(target_ckey)]'s character [character_name]).")
 			log_admin("[key_name_admin(ui.user)] set [disc_path] to level [new_level] for [ADMIN_LOOKUPFLW(target_ckey)]'s character [character_name]).")
+			return TRUE
+
+		if("toggle_golconda")
+			var/new_value = !target_prefs.read_preference(/datum/preference/toggle/golconda)
+			var/client/target_client = GLOB.directory[target_ckey]
+			var/mob/living/living_target = target_client.mob
+			if(istype(living_target))
+				if(!living_target.can_set_golconda())
+					to_chat(ui.user, span_notice("Нельзя выдать Голконду персонажу [living_target]: не хватает Человечности или Совести."))
+					return TRUE
+				living_target.set_golconda(new_value, target_prefs)
 			return TRUE
 
 		if("set_generation")
@@ -346,6 +358,24 @@
 			// SSoverwatch.record_action(null, "[key_name_admin(ui.user)] [granted_revoked] whitelist '[whitelist_id]' for [ADMIN_LOOKUPFLW(target_ckey)].")
 			return TRUE
 
+
+// CORVAX EDIT ADD START
+/datum/admin_preference_editor/proc/store_discipline_level(disc_path, new_level)
+	var/list/disc_data = build_discipline_cache()[disc_path]
+	if(!disc_data || new_level < 0 || new_level > disc_data["max_level"])
+		return FALSE
+	// The player can only put dots into listed disciplines, so a clan discipline stays listed at 0.
+	if(new_level == 0 && !is_clan_discipline(disc_path))
+		target_prefs.discipline_levels -= disc_path
+	else
+		target_prefs.discipline_levels[disc_path] = new_level
+	return TRUE
+
+/datum/admin_preference_editor/proc/is_clan_discipline(disc_path)
+	var/clan_value = target_prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
+	var/datum/subsplat/vampire_clan/clan_datum = clan_value ? get_vampire_clan(clan_value) : null
+	return clan_datum && (text2path(disc_path) in clan_datum.clan_disciplines)
+// CORVAX EDIT ADD END
 
 /datum/admin_preference_editor/proc/load_target(search_ckey)
 	if(loaded_offline && target_prefs)

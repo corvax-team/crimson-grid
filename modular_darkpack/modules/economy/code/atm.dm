@@ -8,6 +8,8 @@
 	max_integrity = 250
 	damage_deflection = 50 // CRIMSON EDIT CHANGE - ORIGINAL: damage_deflection = 20
 
+	armor_type = /datum/armor/atm_armor	// CRIMSON EDIT ADDITION - ATM ARMOR
+
 	light_color = COLOR_GREEN
 	light_range = 2
 
@@ -24,6 +26,18 @@
 	/// Wrong PIN entries after which the card is pushed back out
 	var/max_pin_attempts = 3
 	// CORVAX EDIT ADD END
+
+// CRIMSON EDIT ADDITION START - ATM ARMOR
+/datum/armor/atm_armor
+		melee = 50
+		bullet = 80
+		laser = 50
+		energy = 50
+		bomb = 25
+		fire = 50
+		acid = 50
+		wound = 50
+// CRIMSON EDIT ADDITION END
 
 /obj/machinery/atm/Initialize(mapload)
 	. = ..()
@@ -186,11 +200,14 @@
 		logged_account.sms_withdrawal(amount_drawn, src) // CORVAX EDIT ADD - BANK_SMS
 	//CRIMSON GRID EDIT END - PC
 
-/obj/machinery/atm/proc/dump_cash()
-	while(total_stored_cash > 0)
-		var/drop_amount = min(total_stored_cash, 1000)
+/obj/machinery/atm/proc/dump_cash()	// CORVAX EDITED
+	var/drop_total = round(total_stored_cash * 0.1)
+	total_stored_cash = 0
+
+	while(drop_total > 0)
+		var/drop_amount = min(drop_total, 1000)
 		new /obj/item/stack/dollar(loc, drop_amount)
-		total_stored_cash -= drop_amount
+		drop_total -= drop_amount
 
 /obj/item/circuitboard/machine/atm
 	name = "\improper ATM Machine"

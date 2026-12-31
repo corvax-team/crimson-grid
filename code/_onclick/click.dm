@@ -164,8 +164,9 @@
 	// In a storage item with a disassociated storage parent
 	var/obj/item/item_atom = A
 	if(istype(item_atom))
-		if((item_atom.item_flags & IN_STORAGE) && (item_atom.loc.flags_1 & HAS_DISASSOCIATED_STORAGE_1))
+		if(!W && (item_atom.item_flags & IN_STORAGE) && (item_atom.loc.flags_1 & HAS_DISASSOCIATED_STORAGE_1)) // CORVAX EDIT CHANGE - STORAGE_DOUBLE_CLICK. ORIGINAL: if((item_atom.item_flags & IN_STORAGE) && (item_atom.loc.flags_1 & HAS_DISASSOCIATED_STORAGE_1))
 			UnarmedAttack(item_atom, TRUE, modifiers)
+			return // CORVAX EDIT ADD - STORAGE_DOUBLE_CLICK
 
 	//Standard reach turf to turf or reaching inside storage
 	if(A.IsReachableBy(src, W?.reach))

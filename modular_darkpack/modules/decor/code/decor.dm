@@ -397,6 +397,19 @@
 	. = ..()
 	icon_state = "under[rand(1, 2)]"
 
+//CRIMSON GRID EDIT
+/obj/effect/decal/pallet/crowbar_act(mob/living/user, obj/item/tool)
+	user.visible_message(span_notice("[user] разбирает ломом [declent_ru(ACCUSATIVE)]."), \
+						span_notice("Вы разбираете ломом [declent_ru(ACCUSATIVE)]."), \
+						span_hear("Вы слышите треск дерева."))
+	playsound(src.loc, 'sound/items/weapons/slashmiss.ogg', 75, TRUE)
+
+	new /obj/item/stack/sheet/mineral/wood(drop_location(), 1)
+
+	qdel(src)
+	return ITEM_INTERACT_SUCCESS
+//CRIMSON GRID EDIT END
+
 /obj/cargotrain
 	name = "cargocrate"
 	desc = "В таких перевозят уйму всего."
@@ -683,6 +696,19 @@
 	pixel_z = -16
 	icon = 'modular_darkpack/modules/decor/icons/rugs64x64.dmi'
 	icon_state = "kover"
+
+//CRIMSON GRID EDIT
+/obj/effect/decal/carpet/wirecutter_act(mob/living/user, obj/item/tool)
+	user.visible_message(span_notice("[user] разрезает [declent_ru(ACCUSATIVE)]."), \
+						span_notice("Вы разрезаете [declent_ru(ACCUSATIVE)]."), \
+						span_hear("Вы слышите, как что-то режут."))
+	playsound(src.loc, 'sound/items/tools/wirecutter.ogg', 75, TRUE)
+
+	new /obj/item/stack/tile/carpet(drop_location(), 4)
+
+	qdel(src)
+	return ITEM_INTERACT_SUCCESS
+//CRIMSON GRID EDIT END
 
 /obj/structure/bury_pit
 	name = "bury pit"

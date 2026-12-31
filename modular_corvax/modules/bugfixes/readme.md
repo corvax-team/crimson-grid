@@ -1,6 +1,6 @@
 ## Bugfixes
 
-Module ID: ATM_PIN, ROULETTE_CARDS, VITAE_FEEDING_LOCK, SAFE_IMAGE_URLS, ZULO_NONLETHALS, JITTER_Z_CHANGE, STATUE_FORM_ALPHA, GARGOYLE_WINGS_MASQUERADE, FORM_GEAR, ABILITY_RANGE_RECHECK, WALL_GRAFFITI, FLIGHT_ON_DEATH
+Module ID: ATM_PIN, ROULETTE_CARDS, VITAE_FEEDING_LOCK, SAFE_IMAGE_URLS, ZULO_NONLETHALS, JITTER_Z_CHANGE, STATUE_FORM_ALPHA, GARGOYLE_WINGS_MASQUERADE, FORM_GEAR, ABILITY_RANGE_RECHECK, WALL_GRAFFITI, FLIGHT_ON_DEATH, STORAGE_DOUBLE_CLICK, CAR_SEAT_ICON
 
 ### Description:
 
@@ -34,13 +34,16 @@ Assorted fixes to upstream behaviour.
   - Putrefaction rolled 1 die because its roll subtype path was wrong. It rolls the full pool now, and its damage per success is halved to 12.5.
   - Headshots were hidden for non-donators; the gate is removed.
   - Ghoul vitae message runtimed on mindless mobs.
+  - STORAGE_DOUBLE_CLICK: one click on an item in a storage with a separate `real_location` (car trunks) was handled twice. A bag went into the hand and was opened at once, which closed the trunk. With an item in the hand the clicked item fell to the ground first; now the held item is used on it inside the storage.
+  - CAR_SEAT_ICON: the driver and passenger icons of the car entry menu differed only by a dark grey steering wheel that was hard to see. Both icons have a black outline now.
   - WALL_GRAFFITI: mapped wall graffiti (`/obj/effect/decal/graffiti`) lies on the floor below a wall and is shifted onto it with `pixel_z`. It drew on the floor plane, under the wall, so the wall hid it; it is on the game plane now.
 
 ### TG Proc/File Changes:
 
 - `config/darkpack_config.txt`, `code/modules/client/preferences.dm`, `modular_vcg/modules/donator/code/prefs_and_client.dm`: shared character slot limit
 - `code/modules/transport/transport_module.dm`: verify platform contents before vertical travel
-- `modular_darkpack/modules/cars/code/car.dm`: move rider display cleanup to `Exited`
+- `modular_darkpack/modules/cars/code/car.dm`: move rider display cleanup to `Exited`; `mouse_drop_receive` (CAR_SEAT_ICON)
+- `code/_onclick/click.dm`: `/mob/proc/ClickOn` (STORAGE_DOUBLE_CLICK)
 
 - `code/game/machinery/roulette_machine.dm`: `var/my_card`, `ui_data`, `ui_act`, `item_interaction`, `dispense_prize` (ROULETTE_CARDS)
 - `code/game/machinery/slotmachine.dm`: `item_interaction`, `has_funds_to_pay` (ROULETTE_CARDS)

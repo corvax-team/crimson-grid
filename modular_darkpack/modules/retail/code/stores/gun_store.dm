@@ -30,6 +30,7 @@
 		new /datum/data/vending_product("Кобура", /obj/item/storage/belt/holster/detective/darkpack, 100), // CRIMSON EDIT ADD - Shop Inventories Additions
 		new /datum/data/vending_product("Кобура для пистолета", /obj/item/storage/belt/holster, 100),
 		new /datum/data/vending_product("Разгрузочный пояс охраны", /obj/item/storage/belt/security/webbing, 100),
+		new /datum/data/vending_product("Списанный шлем", /obj/item/clothing/head/vampire/cervelliere, 50), // Crimson Grid Addition - Madman's Getup
 		// CRIMSON GRID ADDITION BEGIN - Armory Ammunition Additions
 		new /datum/data/vending_product("Патроны 9 мм +P", /obj/item/ammo_box/darkpack/c9mm/plus, 800),
 		new /datum/data/vending_product("Патроны 9 мм бронебойные", /obj/item/ammo_box/darkpack/c9mm/ap, 1000),

@@ -178,3 +178,11 @@ CORVAX EDIT END */
 	fire = 45
 	acid = 10
 	wound = 50
+
+/obj/item/clothing/suit/vampire/nippatch
+	name = "nip-patch"
+	desc = "Накладка, прикрывающая один сосок. Такое наденет только ПСИХ."
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "nipatch"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
