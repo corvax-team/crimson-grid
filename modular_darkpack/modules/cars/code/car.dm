@@ -482,7 +482,7 @@
 			for(var/mob/living/carbon/human/npc/police/P in oviewers(DEFAULT_SIGHT_DISTANCE, src))
 				P.Aggro(user)
 
-		if(prob(10) && locked)
+		if(prob(10) && locked && !reinforced_lock) // CORVAX EDIT CHANGE - RED_NEWS_VAN. ORIGINAL: if(prob(10) && locked)
 			playsound(src, 'modular_darkpack/modules/cars/sounds/open.ogg', 50, TRUE)
 			locked = FALSE
 

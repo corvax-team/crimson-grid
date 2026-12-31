@@ -75338,6 +75338,12 @@
 /obj/machinery/sprinkler,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/sanfran/fh_grocery)
+"onk" = (
+/obj/darkpack_car/track/red_news{
+	dir = 2
+	},
+/turf/open/floor/plating/sidewalk,
+/area/vtm/outside/unionsquare)
 "onu" = (
 /obj/structure/chair/plastic/darkpack{
 	dir = 4
@@ -77637,6 +77643,12 @@
 	},
 /obj/structure/flora/bush/sparsegrass/style_random{
 	icon_state = "lavendergrass_3"
+	},
+/turf/open/misc/grass,
+/area/vtm/outside/pacificheights/forest)
+"oKN" = (
+/obj/darkpack_car/track/red_news/surveillance{
+	dir = 4
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/pacificheights/forest)
@@ -214899,7 +214911,7 @@ oHH
 oHH
 atu
 atu
-atu
+oKN
 dlp
 eHF
 vSA
@@ -231961,7 +231973,7 @@ iog
 dur
 iog
 iog
-iog
+onk
 iog
 iog
 iog

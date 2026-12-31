@@ -205,6 +205,7 @@
 		spans -= blacklisted_spans
 		hearer.Hear(virt, language, message, frequency, data["frequency_name"], data["frequency_color"], spans, message_mods, message_range = INFINITY, source = source) // DARKPACK EDIT CHANGE - ORIGINAL: hearer.Hear(virt, language, message, frequency, data["frequency_name"], data["frequency_color"], spans, message_mods, message_range = INFINITY)
 	virt.runechat_anchors = null // runechat is already made
+	SEND_SIGNAL(source, COMSIG_RADIO_LINE_DELIVERED, src, message, radios) // CORVAX EDIT ADD - RED_NEWS_VAN
 
 	// This following recording is intended for research and feedback in the use of department radio channels
 	if(length(receive))
