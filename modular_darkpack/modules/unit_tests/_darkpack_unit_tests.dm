@@ -37,6 +37,7 @@
 #include "npc_detour.dm"
 #include "npc_landmark_turfs.dm"
 #include "npc_unseen_arrival.dm"
+#include "numina.dm"
 #include "presence_effect_lifetime.dm"
 #include "presence_entrancement_alert.dm"
 #include "ru_names_shared.dm"
