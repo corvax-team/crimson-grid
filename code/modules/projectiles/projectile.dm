@@ -830,6 +830,12 @@
 	fired = TRUE
 	play_fov_effect(starting, 6, "gunfire", dir = NORTH, angle = angle)
 	SEND_SIGNAL(src, COMSIG_PROJECTILE_FIRE)
+	// CORVAX EDIT ADD START - MULTIZ_SHOOTING
+	if (z_destination)
+		cross_z_levels()
+		if (QDELETED(src))
+			return
+	// CORVAX EDIT ADD END
 	if (hitscan && !deletion_queued)
 		record_hitscan_start()
 		process_hitscan()
@@ -1019,6 +1025,10 @@
 			// Move to the next tile
 			step_towards(src, new_turf)
 			SEND_SIGNAL(src, COMSIG_PROJECTILE_MOVE_PROCESS_STEP)
+			// CORVAX EDIT ADD START - MULTIZ_SHOOTING
+			if (z_destination && loc == new_turf && cross_z_levels())
+				new_turf = loc // Same tile one level away, still a finished step
+			// CORVAX EDIT ADD END
 			// We hit something and got deleted, stop the loop
 			if (QDELETED(src))
 				return movements_done
@@ -1281,6 +1291,7 @@
 	pixel_x = source.pixel_x - source.base_pixel_x
 	pixel_y = source.pixel_y - source.base_pixel_y
 	original = target
+	set_z_destination(source_loc, target_loc) // CORVAX EDIT ADD - MULTIZ_SHOOTING
 
 	// Trim off excess pixel_x/y by converting them into turf offset
 	if (abs(pixel_x) > ICON_SIZE_X / 2)
@@ -1403,6 +1414,7 @@
 
 	// redirect the projectile
 	original = locate(new_x, new_y, z)
+	z_destination = null // CORVAX EDIT ADD - MULTIZ_SHOOTING
 	starting = current_tile
 	set_firer(hit_atom)
 	yo = new_y - current_tile.y
