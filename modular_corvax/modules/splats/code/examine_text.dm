@@ -20,7 +20,7 @@
 		observer_gen = living_observer.get_generation()
 
 	var/target_gen = examined.get_generation()
-	var/clan_id = target_kindred.clan?.id
+	var/clan_id = target_kindred.clan?.get_base_clan()?.id
 	var/message = "<span class='danger'>Ваше чувство крови обостряется. Кровь [examined.ru_p_them()] — это витэ сородича.\n"
 
 	var/error_chance = 0

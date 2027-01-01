@@ -16,7 +16,7 @@
 	tgui_icon = FA_ICON_BOOK_BIBLE
 
 	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL, SPLAT_KINDRED)
-	allowed_clans = list(VAMPIRE_CLAN_LASOMBRA, VAMPIRE_CLAN_CAPPADOCIAN, VAMPIRE_CLAN_BANU_HAQIM_VIZIER) //Each have pretty big religious influences, so!
+	allowed_clans = list(VAMPIRE_CLAN_LASOMBRA, VAMPIRE_CLAN_LASOMBRA_ANTITRIBU, VAMPIRE_CLAN_CAPPADOCIAN, VAMPIRE_CLAN_BANU_HAQIM_VIZIER) //Each have pretty big religious influences, so! // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: no VAMPIRE_CLAN_LASOMBRA_ANTITRIBU
 	maximal_generation = 11
 	maximum_immortal_age = 100
 	description = "Будьте пастырем для паствы Сан-Франциско, ведите её к спасению, благочестию и праведности."

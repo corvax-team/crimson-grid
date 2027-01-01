@@ -54,4 +54,4 @@
 
 /datum/config_entry/flag/max_gen_limits //If you can be limited from a job for having too high a generation
 
-// CORVAX EDIT REMOVE - JOB_SLOTS: check_kindred_prefs() and check_garou_prefs() moved to /datum/preferences/proc/get_kindred_job_unavailability() and get_garou_job_unavailability() in modular_corvax/modules/jobs/code/job_character_slots.dm
+// CORVAX EDIT REMOVE - JOB_SLOTS: check_kindred_prefs() and check_garou_prefs() moved to /datum/preferences/proc/add_kindred_job_failures() and add_garou_job_failures() in modular_corvax/modules/jobs/code/job_character_slots.dm

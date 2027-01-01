@@ -27,7 +27,10 @@ type Job = {
   used_slots: number;
   prioritized: BooleanLike;
   description: string;
-  restrictions?: string[]; // CORVAX EDIT ADD
+  // CORVAX EDIT ADD START
+  restrictions?: Record<string, string>;
+  violations?: string[];
+  // CORVAX EDIT ADD END
   jobIcon: string;
 };
 
@@ -81,6 +84,7 @@ function JobEntry(props: JobEntryProps) {
         <JobTooltip
           description={job.description}
           restrictions={job.restrictions}
+          violations={job.violations}
           prioritized={!!job.prioritized}
           unavailableReason={job.unavailable_reason}
         />

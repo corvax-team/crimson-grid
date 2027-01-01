@@ -3,14 +3,24 @@ import { Box } from 'tgui-core/components';
 
 type JobTooltipProps = {
   description: string;
-  restrictions?: string[];
+  /** Restriction key => text. */
+  restrictions?: Record<string, string>;
+  /** Keys of the restrictions that keep the character out of the job. */
+  violations?: string[];
   prioritized?: boolean;
   unavailableReason?: string | null;
 };
 
 /// Shared job tooltip for the character setup and latejoin menus.
 export function JobTooltip(props: JobTooltipProps) {
-  const { description, restrictions, prioritized, unavailableReason } = props;
+  const {
+    description,
+    restrictions,
+    violations,
+    prioritized,
+    unavailableReason,
+  } = props;
+  const restrictionLines = Object.entries(restrictions ?? {});
 
   return (
     <Box>
@@ -19,15 +29,22 @@ export function JobTooltip(props: JobTooltipProps) {
           На эту роль срочно нужны люди!
         </Box>
       )}
-      <Box mb={restrictions && restrictions.length > 0 ? 0.5 : 0}>
-        {description}
-      </Box>
-      {!!restrictions?.length && (
+      <Box mb={restrictionLines.length > 0 ? 0.5 : 0}>{description}</Box>
+      {restrictionLines.length > 0 && (
         <Box>
           <Box bold>Ограничения:</Box>
-          {restrictions.map((restriction, index) => (
-            <Box key={`${index}-${restriction}`}>• {restriction}</Box>
-          ))}
+          {restrictionLines.map(([key, restriction]) => {
+            const violated = violations?.includes(key);
+            return (
+              <Box
+                key={key}
+                bold={violated}
+                textColor={violated ? 'bad' : undefined}
+              >
+                • {restriction}
+              </Box>
+            );
+          })}
         </Box>
       )}
       {!!unavailableReason && (

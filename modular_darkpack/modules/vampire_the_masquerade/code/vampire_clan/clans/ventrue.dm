@@ -20,18 +20,16 @@
 	female_clothes = /obj/item/clothing/under/vampire/ventrue/female
 	subsplat_keys = /obj/item/vamp/keys/ventrue
 
-/* CORVAX EDIT REMOVE
 /datum/subsplat/vampire_clan/ventrue/antitribu
 	name = "Ventrue antitribu"
 	ru_name = "Вентру-антитрибу"
 	id = VAMPIRE_CLAN_VENTRUE_ANTITRIBU
 	desc = "Основная ветвь Вентру - это прежде всего \"великодушные\" лорды и леди Камарильи, которые предпочитают править человечеством через Маскарад и хитросплетённые сети гулей и подставных лиц, служа Патриархам и своим сирам. Вентру-антитрибу - Тёмные Рыцари и Крестоносцы Шабаша. Они поклялись сражаться с малодушной Камарильей, что правит мягкой силой во благо Третьего поколения Сородичей, предавшего, как известно, Каина, Тёмного Отца всех вампиров."
 	icon = "ventrue_antitribu"
-	roleplay_level = "Высокий"
+	roleplay_level = "Средний" // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: roleplay_level = "Высокий"
 	clan_disciplines = list(
 		/datum/discipline/dominate,
 		/datum/discipline/fortitude,
 		/datum/discipline/auspex
 	)
 	subsplat_keys = null
-*/

@@ -78,7 +78,7 @@ GAME_VERB_PROC_DESC(/mob/living/carbon/human, check_research_points, "Check Rese
 	switch(blood_splat)
 		if(SPLAT_KINDRED)
 			var/generation = blood_data["generation"]
-			var/clan = get_vampire_clan(blood_data["clan"])?.get_display_name() || blood_data["clan"]
+			var/clan = get_vampire_clan(blood_data["clan"])?.get_base_clan()?.get_display_name() || blood_data["clan"] // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: var/clan = get_vampire_clan(blood_data["clan"])?.get_display_name() || blood_data["clan"]
 			research_award = (GHOUL_GENERATION - generation) * 5
 			research_message = "Кровь раскрывает вам новое: [splat_name], клан \"[clan]\"! Вы получаете очки исследований: [research_award]."
 		if(SPLAT_GAROU)

@@ -73,10 +73,10 @@
 	if(!clan)
 		return TRUE
 
-	if(excluded_clans && (clan.id in excluded_clans))
+	if(excluded_clans && clan.is_in_clan_list(excluded_clans)) // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: if(excluded_clans && (clan.id in excluded_clans))
 		return FALSE
 
-	if(included_clans && !(clan.id in included_clans))
+	if(included_clans && !clan.is_in_clan_list(included_clans)) // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: if(included_clans && !(clan.id in included_clans))
 		return FALSE
 
 	return TRUE
