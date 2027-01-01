@@ -832,7 +832,7 @@
 	SEND_SIGNAL(src, COMSIG_PROJECTILE_FIRE)
 	// CORVAX EDIT ADD START - MULTIZ_SHOOTING
 	if (z_destination)
-		cross_z_levels()
+		cross_z_levels(from_muzzle = TRUE)
 		if (QDELETED(src))
 			return
 	// CORVAX EDIT ADD END

@@ -547,6 +547,7 @@
 	var/used_min_recoil = min_recoil
 	if(user.client)
 		used_min_recoil *= (user.client.prefs.read_preference(/datum/preference/numeric/min_recoil_multiplier) / 100)
+	recoil_amount += user.get_flight_recoil() // CORVAX EDIT ADD - GARGOYLE_FLIGHT
 	return clamp(recoil_amount, used_min_recoil, INFINITY)
 
 /**
