@@ -15,6 +15,14 @@
 	UnregisterSignal(organ_owner, COMSIG_MOB_FIRED_GUN)
 
 /**
+ * Checks if the owner flies on these wings.
+ *
+ * wings_open does not tell this, since the wing and flap emotes change it too.
+ */
+/obj/item/organ/wings/functional/gargoyle/proc/is_flying()
+	return owner && HAS_TRAIT_FROM(owner, TRAIT_MOVE_FLOATING, SPECIES_FLIGHT_TRAIT)
+
+/**
  * Makes guns less accurate while the owner is in flight.
  *
  * Arguments:
@@ -22,7 +30,7 @@
  */
 /obj/item/organ/wings/functional/gargoyle/proc/on_owner_fired_gun(mob/user, obj/item/gun/gun_fired, target, params, zone_override, list/bonus_spread_values)
 	SIGNAL_HANDLER
-	if(!wings_open)
+	if(!is_flying())
 		return
 	bonus_spread_values[MIN_BONUS_SPREAD_INDEX] += flight_spread_min
 	bonus_spread_values[MAX_BONUS_SPREAD_INDEX] += flight_spread_max
@@ -37,4 +45,4 @@
 
 /mob/living/carbon/human/get_flight_recoil()
 	var/obj/item/organ/wings/functional/gargoyle/wings = get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS)
-	return istype(wings) && wings.wings_open ? wings.flight_recoil : 0
+	return istype(wings) && wings.is_flying() ? wings.flight_recoil : 0
