@@ -41,3 +41,4 @@ Antitribu bloodlines from V20 p.458-466. Each one is a subtype of its clan and i
 ### Credits:
 
 - Icons drawn after the White Wolf antitribu symbols, ring from upstream's `ventrue_antitribu`.
+- `vitae_addiction.dmi`: frame from upstream's `screen_alert.dmi`.
