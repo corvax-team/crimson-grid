@@ -54,6 +54,17 @@
 	SScentral.start_linking(ckey)
 	return FALSE
 
+/client/proc/request_discord_link()
+	if(!COOLDOWN_FINISHED(src, discord_link_cooldown))
+		to_chat(src, span_warning("Окно привязки уже открывается, подождите несколько секунд"))
+		return
+	COOLDOWN_START(src, discord_link_cooldown, 10 SECONDS)
+	if(SScentral.is_linked(ckey))
+		to_chat(src, span_notice("Ваш аккаунт Discord уже привязан"))
+		return
+	to_chat(src, span_notice("Сейчас откроется окно входа в Discord"))
+	SScentral.start_linking(ckey)
+
 SUBSYSTEM_DEF(central)
 	name = "SS Central"
 	ss_flags = SS_NO_FIRE | SS_NO_INIT
