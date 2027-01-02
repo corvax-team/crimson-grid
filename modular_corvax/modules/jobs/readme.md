@@ -30,13 +30,13 @@ GAROU_JOBS: Garou may take some human jobs. `/datum/job/var/allowed_breeds` limi
 | Red Pole | Stargazers | any | any | 1 |
 | Blue Lanterns | Stargazers | any | any | 3 |
 
-Prince announcement: everyone hears that the Prince is in the city, at roundstart and on latejoin. It does not give the name, because Blood Curse and similar rituals hit any player by exact name. Latejoin makes only the announcement and does not call `promote_to_captain()`, which hands out the station spare ID code.
+Prince announcement: there is none, at roundstart or on latejoin. It gave everyone the Prince's name, and Blood Curse and similar rituals hit any player by exact name.
 
 ### TG Proc/File Changes:
 
 - `code/controllers/subsystem/job.dm`: `check_job_eligibility()` - the character age check removed (moved to `get_character_job_unavailability()`).
-- `code/modules/mob/dead/new_player/new_player.dm`: `create_character()` - the roundstart slot comes from `get_job_character_slot()`; `get_job_unavailable_error_message()` - breed message (GAROU_JOBS); `AttemptLateSpawn()` - Prince latejoin announcement.
-- `modular_darkpack/modules/jobs/code/camarilla/prince.dm`: `get_captaincy_announcement()` - no name in the text.
+- `code/modules/mob/dead/new_player/new_player.dm`: `create_character()` - the roundstart slot comes from `get_job_character_slot()`; `get_job_unavailable_error_message()` - breed message (GAROU_JOBS).
+- `modular_darkpack/modules/jobs/code/camarilla/prince.dm`: `get_captaincy_announcement()` returns `null`, so `minor_announce()` sends nothing.
 - `modular_darkpack/modules/jobs/code/police/police.dm`: `allowed_splats`, `splat_slots`, `allowed_tribes`, `allowed_breeds` (GAROU_JOBS).
 - `modular_vcg/modules/jobs/code/triads/deputy_mountain_master.dm`, `red_pole.dm`, `blue_lanterns.dm`: `allowed_splats`, `allowed_tribes`, `splat_slots` (GAROU_JOBS).
 - `modular_darkpack/modules/jobs/code/_job_assignment.dm`: `check_job_eligibility_darkpack()` delegates to `get_character_job_unavailability()`; `check_kindred_prefs()` and `check_garou_prefs()` removed; `take_splat_slot()` reads the splat of the joining character.
