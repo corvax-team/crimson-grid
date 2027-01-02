@@ -7386,6 +7386,8 @@
 #include "modular_corvax\modules\ert\code\pentex.dm"
 #include "modular_corvax\modules\ert\code\sad.dm"
 #include "modular_corvax\modules\ert\code\swat.dm"
+#include "modular_corvax\modules\flesh_furniture\code\flesh_furniture.dm"
+#include "modular_corvax\modules\flesh_furniture\code\recipes.dm"
 #include "modular_corvax\modules\harddel_fixes\code\bloodhunt.dm"
 #include "modular_corvax\modules\harddel_fixes\code\cars.dm"
 #include "modular_corvax\modules\harddel_fixes\code\client_images.dm"
