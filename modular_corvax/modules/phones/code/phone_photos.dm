@@ -194,14 +194,7 @@ GLOBAL_VAR_INIT(phone_photo_next_id, 1)
 			if(message.photo)
 				names |= message.photo.asset_name
 	if(endpost_open)
-		for(var/list/post as anything in SSphones.endpost_posts)
-			var/datum/phone_photo/post_photo = post["photo"]
-			if(post_photo)
-				names |= post_photo.asset_name
-			for(var/list/comment as anything in post["comments"])
-				var/datum/phone_photo/comment_photo = comment["photo"]
-				if(comment_photo)
-					names |= comment_photo.asset_name
+		names |= endpost_photo_assets()
 	return names
 
 /// Turns the cursor into a camera: the next left click on the map takes the photo
@@ -322,8 +315,7 @@ GLOBAL_VAR_INIT(phone_photo_next_id, 1)
 	var/datum/phone_message/received = conversation.add_message("Фотография", FALSE)
 	received.set_photo(photo)
 	photo.release()
-	SStgui.update_uis(src)
-	addtimer(CALLBACK(src, PROC_REF(after_text_received), sender_name, "Фотография"), rand(1 SECONDS, 2 SECONDS))
+	after_text_received(sender_name, "Фотография")
 
 #undef PHONE_GALLERY_MAX
 #undef PHONE_MMS_COOLDOWN

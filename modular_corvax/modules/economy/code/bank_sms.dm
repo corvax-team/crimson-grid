@@ -53,16 +53,8 @@
 	if(!phone)
 		log_econ("Bank SMS for [account_holder] not sent, no phone: [text]")
 		return
-	if(!phone.takes_messages_from(BANK_SMS_NUMBER))
+	if(!phone.receive_service_text(BANK_SMS_NUMBER, BANK_SMS_NAME, text))
 		return
-	var/datum/phone_conversation/conversation = phone.get_conversation(BANK_SMS_NUMBER)
-	if(!conversation)
-		conversation = new(BANK_SMS_NAME, BANK_SMS_NUMBER)
-		phone.conversations += conversation
-	conversation.service_name = BANK_SMS_NAME
-	conversation.add_message(text, FALSE)
-	SStgui.update_uis(phone)
-	addtimer(CALLBACK(phone, TYPE_PROC_REF(/obj/item/smartphone, after_text_received), BANK_SMS_NAME, text), 1 SECONDS)
 	log_econ("Bank SMS for [account_holder] sent to [phone.sim_card?.phone_number]: [text]")
 
 /// A card payment. item_name is optional: what was bought

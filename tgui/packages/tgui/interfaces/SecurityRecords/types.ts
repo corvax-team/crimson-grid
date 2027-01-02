@@ -10,6 +10,19 @@ export type SecurityRecordsData = {
   records: SecurityRecord[];
   min_age: number;
   max_age: number;
+  // CORVAX EDIT ADD START - PHONE_MEDIA
+  phone_lookup?: {
+    query: string;
+    /** The query is an EndPost name, not a number */
+    by_name: BooleanLike;
+    number: string | null;
+    /** Name of the person the number was issued to */
+    owner: string | null;
+    /** Said in place of an owner */
+    note: string | null;
+    crew_ref: string | null;
+  } | null;
+  // CORVAX EDIT ADD END
 };
 
 export type SecurityRecord = {
@@ -24,11 +37,11 @@ export type SecurityRecord = {
   rank: string;
   recorded_rank: string; // DARKPACK EDIT ADD - CLETS
   species: string;
-  trim: string;
-  job_icon: string;
+  // CORVAX EDIT REMOVAL - PHONE_MEDIA, not sent. ORIGINAL: trim: string; job_icon: string;
   wanted_status: string;
   voice: string;
   past_criminal_records: string; // DARKPACK EDIT - Flavor Text
+  phone: string | null; // CORVAX EDIT ADD - PHONE_MEDIA: numbers issued to this person
 };
 
 export type Crime = {

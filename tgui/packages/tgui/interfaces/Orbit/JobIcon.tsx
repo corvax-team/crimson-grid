@@ -36,7 +36,8 @@ export function JobIcon(props: Props) {
     : icon_state;
 
   let iconSettings: IconSettings;
-  if ('antag' in item && !realNameDisplay) {
+  // CORVAX EDIT CHANGE - the antagonist's icon is also shown with real names on when the job has none. ORIGINAL: if ('antag' in item && !realNameDisplay) {
+  if ('antag' in item && !(realNameDisplay && mind_icon)) {
     iconSettings = antagIcon;
   } else {
     iconSettings = normalIcon;

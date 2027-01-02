@@ -61,7 +61,7 @@
 	. = ..()
 	if(uses_default_clan_clothes == TRUE && uniform == initial(uniform))
 		var/datum/splat/vampire/kindred/kindred = get_kindred_splat(H)
-		if(kindred)
+		if(kindred?.clan) // CORVAX EDIT CHANGE - the dummy posing for the police photo is a vampire without a clan. ORIGINAL: if(kindred)
 			if(H.jumpsuit_style == PREF_SUIT)
 				if(!shoes)
 					shoes = /obj/item/clothing/shoes/vampire

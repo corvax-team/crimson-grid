@@ -11,6 +11,7 @@ import { PcCdBurner } from './PcCdBurner';
 import { PcCheckout } from './PcCheckout';
 import { PcCommodities } from './PcCommodities';
 import { PcEmail } from './PcEmail';
+import { PcEndpost } from './PcEndpost'; // CORVAX EDIT ADD - PHONE_MEDIA
 import { PcEtf } from './PcEtf';
 import { PcGeocities } from './PcGeocities';
 import { PcHacking } from './PcHacking';
@@ -36,6 +37,7 @@ import { PcSecurityCamera } from './PcSecurityCamera';
 import { PcSolitaire } from './PcSolitaire';
 import { PcStockMarket } from './PcStockMarket';
 import { PcSupply } from './PcSupply';
+import { PcWiretap } from './PcWiretap'; // CORVAX EDIT ADD - SURVEILLANCE_LOG
 
 //note this uses style = {} because I am not a chud.
 //this is unfortunately required since we are using windows and not new ui
@@ -72,6 +74,8 @@ const PROGRAM_COMPONENTS = {
   PcEtf,
   PcCommodities,
   PcLedger,
+  PcEndpost, // CORVAX EDIT ADD - PHONE_MEDIA
+  PcWiretap, // CORVAX EDIT ADD - SURVEILLANCE_LOG
 };
 
 const XP = {

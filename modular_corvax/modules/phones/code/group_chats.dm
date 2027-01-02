@@ -61,7 +61,7 @@ GLOBAL_VAR_INIT(phone_group_next_id, 1)
 		if(number == sender_number || member_phone.has_blocked(sender_number))
 			continue
 		var/notice = "[member_phone.get_number_contact_name(sender_number)]: [message_text]"
-		addtimer(CALLBACK(member_phone, TYPE_PROC_REF(/obj/item/smartphone, after_text_received), name, notice), rand(1 SECONDS, 2 SECONDS))
+		member_phone.after_text_received(name, notice)
 
 /// Records who joined or left. Each member reads it with the names their own phone knows
 /datum/phone_group_chat/proc/add_event(event, actor_number, event_number, push = TRUE)
@@ -144,13 +144,13 @@ GLOBAL_VAR_INIT(phone_group_next_id, 1)
 /// Whether somebody with a SIM card is still in the chat
 /datum/phone_group_chat/proc/has_reachable_member()
 	for(var/number in members)
-		if(phone_number_exists(number))
+		if(find_sim_card(number))
 			return TRUE
 	return FALSE
 
 /// Whether `number` may be put into one more group chat by `inviter_number`
 /proc/phone_group_invitable(number, inviter_number)
-	if(!phone_number_exists(number) || phone_group_count(number) >= PHONE_GROUP_MAX_PER_NUMBER)
+	if(!find_sim_card(number) || phone_group_count(number) >= PHONE_GROUP_MAX_PER_NUMBER)
 		return FALSE
 	var/obj/item/smartphone/invited_phone = SSphones.get_phone_from_number(number)
 	return !invited_phone || invited_phone.takes_messages_from(inviter_number)
@@ -293,8 +293,7 @@ GLOBAL_VAR_INIT(phone_group_next_id, 1)
 			group.add_event(PHONE_GROUP_EVENT_ADD, sim_card.phone_number, number)
 			log_phone("[key_name(user)] added [number] to group chat #[group.id] \"[group.name]\" [loc_name(user)]")
 			var/obj/item/smartphone/added_phone = SSphones.get_phone_from_number(number)
-			if(added_phone)
-				addtimer(CALLBACK(added_phone, TYPE_PROC_REF(/obj/item/smartphone, after_text_received), group.name, "Вас добавили в чат"), rand(1 SECONDS, 2 SECONDS))
+			added_phone?.after_text_received(group.name, "Вас добавили в чат")
 			return TRUE
 
 		if("group_leave")

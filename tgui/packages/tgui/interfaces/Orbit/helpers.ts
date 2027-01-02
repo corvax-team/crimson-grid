@@ -1,4 +1,4 @@
-import { DEPARTMENT2COLOR, HEALTH, THREAT, VIEWMODE } from './constants';
+import { HEALTH, THREAT, VIEWMODE } from './constants';
 import type { AntagGroup, Antagonist, Observable, ViewMode } from './types';
 
 /** Return a map of strings with each antag in its antag_category */
@@ -44,26 +44,7 @@ export function getDisplayName(full_name: string, nickname?: string): string {
   return `"${full_name.split(/ \[| \(/)[0]}"`;
 }
 
-/** Returns the department the player is in */
-export function getDepartmentByJob(job: string): string | undefined {
-  const withoutParenthesis = job.replace(/ \(.*\)/, '');
-
-  for (const department in DEPARTMENT2COLOR) {
-    if (DEPARTMENT2COLOR[department].trims.includes(withoutParenthesis)) {
-      return department;
-    }
-  }
-}
-
-/** Gets department color for a job */
-function getDepartmentColor(job: string | undefined): string {
-  if (!job) return 'grey';
-
-  const department = getDepartmentByJob(job);
-  if (!department) return 'grey';
-
-  return DEPARTMENT2COLOR[department].color;
-}
+// CORVAX EDIT REMOVAL - ORBIT_DEPARTMENTS. ORIGINAL: getDepartmentByJob(), getDepartmentColor()
 
 /** Returns the display color for certain health percentages */
 function getHealthColor(health: number): string {
@@ -97,7 +78,7 @@ export function getDisplayColor(
   mode: ViewMode,
   override?: string,
 ): string {
-  const { job, health, orbiters } = item;
+  const { health, orbiters } = item; // CORVAX EDIT CHANGE - ORBIT_DEPARTMENTS. ORIGINAL: const { job, health, orbiters } = item;
 
   // Things like blob camera, etc
   if (typeof health !== 'number') {
@@ -112,8 +93,7 @@ export function getDisplayColor(
   switch (mode) {
     case VIEWMODE.Orbiters:
       return getThreatColor(orbiters);
-    case VIEWMODE.Department:
-      return getDepartmentColor(job);
+    // CORVAX EDIT REMOVAL - ORBIT_DEPARTMENTS, see OrbitItem. ORIGINAL: case VIEWMODE.Department: return getDepartmentColor(job);
     default:
       return getHealthColor(health);
   }
@@ -139,12 +119,14 @@ export function isJobCkeyOrNameMatch(
 
 /** Sorts by department */
 export function sortByDepartment(poiA: Observable, poiB: Observable): number {
-  const departmentA = (poiA.job && getDepartmentByJob(poiA.job)) || 'unknown';
-  const departmentB = (poiB.job && getDepartmentByJob(poiB.job)) || 'unknown';
+  // CORVAX EDIT CHANGE START - ORBIT_DEPARTMENTS. ORIGINAL: getDepartmentByJob(poi.job) || 'unknown'
+  const departmentA = poiA.department || 'unknown';
+  const departmentB = poiB.department || 'unknown';
+  // CORVAX EDIT CHANGE END
 
   if (departmentA < departmentB) return -1;
   if (departmentA > departmentB) return 1;
-  return 0;
+  return sortByDisplayName(poiA, poiB); // CORVAX EDIT CHANGE - ORIGINAL: return 0;
 }
 
 /** Sorts based on real name */

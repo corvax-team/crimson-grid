@@ -39,6 +39,25 @@ Corvax additions to the darkpack smartphone (`modular_darkpack/modules/phones`).
 
 A post, a comment or a reply may carry one photo from the gallery; text may then be empty.
 
+#### EndPost smileys
+
+- Codes such as `:smile:` are drawn as pictures by the window (`EndpostSmileys.tsx`), 10 per post at most. Posts keep the text as typed.
+- To add one: put the GIF into `icons/smileys/`, add it to `/datum/asset/simple/endpost_smileys` and to `SMILEYS` in `EndpostSmileys.tsx`.
+- Kolobok Smiles by Aiwan have their own license (`icons/smileys/Copyright_en.txt`): the files may not be edited, and using them without the copyright line needs the author's permission.
+
+#### EndPost on computers
+
+- `code/endpost_computer.dm`, `PcEndpost.tsx`. Signing in takes a code texted to a phone. The phone is the account, so nothing is copied to the computer.
+- Computers with `endpost_admin` set also offer admin accounts, `admin_01` and so on: the FBI's, the debug one and `/obj/machinery/computer/pc/endron_lead` in the office of the head of Endron on the Oakland and San Francisco maps. They delete any post and see phone numbers. Their name glows red by the kind of account, not by the name. Players cannot register a name that begins with `admin_`.
+
+#### Calls
+
+Speech in a call goes through the city mainframe at once (`code/phone_calls.dm`). Without the mainframe it arrives 2 seconds late.
+
+#### Police phone search
+
+The police records console finds the owner of a phone number and the number behind an EndPost name (`code/phone_registry.dm`, `PhoneLookup.tsx`). A number belongs to whoever got the phone at the start of their shift; those bought in the round have no known owner.
+
 #### Data flow
 
 All of it goes to the window as static data and is pushed with `push_phone_state()` when it changes: the darkpack `ui_data()` does not call its parent, so nothing can be added there from this module. A phone runs one delivery at a time; changes made while it runs go out in one more pass. The server/window contract is listed in `tgui/packages/tgui/darkpack_interfaces/Telephone/index.tsx` (`Data`).
@@ -58,14 +77,17 @@ All of it goes to the window as static data and is pushed with `push_phone_state
 
 ### TG Proc/File Changes:
 
-- `modular_darkpack/modules/phones/code/_phone.dm`: `format_conversation()` sends `photo`; `ui_interact()` delivers photos before the window opens; `ui_act()` `send_message` validates and rate-limits; `send_text_message()` honours `takes_messages_from()` and titles the notification with the recipient's name for the sender; `endpost_registration()` checks the right to rename and uniqueness; `ui_data()` no longer runtimes without a SIM card (PHONE_MEDIA)
+- `modular_darkpack/modules/phones/code/_phone.dm`: `format_conversation()` sends `photo`; `ui_interact()` delivers photos before the window opens; `ui_act()` `send_message` validates and rate-limits; `send_text_message()` honours `takes_messages_from()` and titles the notification with the recipient's name for the sender; `endpost_registration()` checks the right to rename and uniqueness; `ui_data()` no longer runtimes without a SIM card or for ghosts; `ui_assets()` sends the smileys; texts notify at once (PHONE_MEDIA)
 - `modular_darkpack/modules/phones/code/phone_texting.dm`: `add_message()` trims the history (PHONE_MEDIA)
 - `modular_darkpack/modules/phones/code/phone_procs.dm`: `receive_notification()` cuts and encodes the title in the balloon; it carried group chat names, published names and EndPost usernames as raw HTML (PHONE_MEDIA)
 
 ### Modular Overrides:
 
+- `code/phone_calls.dm`: `/obj/machinery/telecomms/allinone/public/is_freq_listening()`; `/obj/item/radio/vampire`: `talk_into_impl()`, `can_receive()`, `backup_transmission()`.
 - `code/phone_photos.dm`, `code/group_chats.dm`, `code/_calls_only.dm`: `/obj/item/smartphone/ui_static_data()`, `ui_act()`, `ui_close()`, `Destroy()`; vars on `/obj/item/smartphone` and `/datum/phone_message`. These run because the darkpack definitions call `..()`.
 - `code/endpost_feed.dm`: posts and comments carry `photo`.
+- `code/endpost_computer.dm`: `/obj/machinery/computer/pc/Initialize()`.
+- `code/phone_registry.dm`: `/obj/machinery/computer/records/security/ui_data()` and `ui_act()`; `/obj/item/smartphone/on_contacts_initialized()`.
 
 ### Defines:
 
@@ -74,8 +96,11 @@ All of it goes to the window as static data and is pushed with `push_phone_state
 
 ### Included files that are not contained in this module:
 
-- `tgui/packages/tgui/darkpack_interfaces/Telephone/`: `ScreenCamera.tsx`, `ScreenGallery.tsx`, the photo picker, and edits marked `CRIMSON EDIT ADDITION - phone media` in `index.tsx`, `ScreenHome.tsx`, `ScreenMessages.tsx`, `ScreenEndpostFeed.tsx`, `ScreenPhone.tsx`.
+- `tgui/packages/tgui/darkpack_interfaces/Telephone/`: `EndpostSmileys.tsx`, `ScreenCamera.tsx`, `ScreenGallery.tsx`, the photo picker, and edits marked `CRIMSON EDIT ADDITION - phone media` in `index.tsx`, `ScreenHome.tsx`, `ScreenMessages.tsx`, `ScreenEndpostFeed.tsx`, `ScreenPhone.tsx`.
+- `tgui/packages/tgui/darkpack_interfaces/WindowsXP/`: `PcEndpost.tsx`, and marked lines in `index.jsx`.
+- `tgui/packages/tgui/interfaces/SecurityRecords/`: `PhoneLookup.tsx`, and marked lines in `RecordTabs.tsx`, `RecordView.tsx` and `types.ts`.
 
 ### Credits:
 
 - Corvax team
+- Smileys: Copyright © Aiwan. Kolobok Smiles, http://www.kolobok.us

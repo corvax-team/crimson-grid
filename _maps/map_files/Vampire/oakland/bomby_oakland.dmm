@@ -51006,7 +51006,7 @@
 	pixel_x = 7
 	},
 /obj/machinery/light/small/directional/north,
-/obj/machinery/computer/pc,
+/obj/machinery/computer/pc/fbi,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police/fed)
 "kUy" = (
@@ -59023,7 +59023,7 @@
 /area/vtm/interior/giovanni)
 "mIo" = (
 /obj/structure/table/wood,
-/obj/machinery/computer/pc{
+/obj/machinery/computer/pc/endron_lead{
 	dir = 8
 	},
 /turf/open/floor/wood/smooth/old,
@@ -75215,7 +75215,9 @@
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/house/oakland/bw_6)
 "qhv" = (
+/obj/structure/table/wood,
 /obj/fusebox,
+/obj/machinery/pc_printer/fbi,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police/fed)
 "qhx" = (
