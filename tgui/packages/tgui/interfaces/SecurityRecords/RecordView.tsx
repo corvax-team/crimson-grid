@@ -69,7 +69,7 @@ const RecordInfo = (props) => {
     gender,
     name,
     note,
-    recorded_rank, // DARKPACK EDIT START - Security console and records
+    phone, // CORVAX EDIT CHANGE - PHONE_MEDIA. ORIGINAL: recorded_rank, // DARKPACK EDIT START - Security console and records
     species,
     wanted_status,
     voice,
@@ -156,13 +156,15 @@ const RecordInfo = (props) => {
               <EditableText field="name" target_ref={crew_ref} text={name} />
             </LabeledList.Item>
             {/* DARKPACK EDIT START - Security console and records */}
-            <LabeledList.Item label="Должность">
-              <EditableText
-                field="recorded_rank"
-                target_ref={crew_ref}
-                text={recorded_rank}
-              />
+            {/* CORVAX EDIT CHANGE START - PHONE_MEDIA. ORIGINAL: <LabeledList.Item label="Должность"> with <EditableText field="recorded_rank" target_ref={crew_ref} text={recorded_rank} /> */}
+            <LabeledList.Item label="Телефон">
+              {phone || (
+                <Box as="span" color="grey">
+                  Нет данных
+                </Box>
+              )}
             </LabeledList.Item>
+            {/* CORVAX EDIT CHANGE END */}
             {/* DARKPACK EDIT END */}
             <LabeledList.Item label="Возраст">
               <RestrictedInput

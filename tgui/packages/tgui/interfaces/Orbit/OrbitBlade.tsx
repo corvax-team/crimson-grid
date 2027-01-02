@@ -13,7 +13,7 @@ import { useBackend } from '../../backend';
 import { DEPARTMENTS_RU, JOBS_RU } from '../../corvax/ru_jobs'; // CORVAX EDIT ADD
 import { OrbitContext } from '.';
 import { HEALTH, VIEWMODE, VIEWMODE_RU } from './constants';
-import { getDepartmentByJob, getDisplayName } from './helpers';
+import { getDisplayName } from './helpers';
 import { JobIcon } from './JobIcon';
 import type { OrbitData } from './types';
 
@@ -107,12 +107,7 @@ function OrbitInfo(props) {
   const { orbiting } = data;
   if (!orbiting) return;
 
-  const { name, full_name, health, job } = orbiting;
-
-  let department;
-  if ('job' in orbiting && job) {
-    department = getDepartmentByJob(job);
-  }
+  const { name, full_name, health, job, department } = orbiting; // CORVAX EDIT CHANGE - ORBIT_DEPARTMENTS. ORIGINAL: const { name, full_name, health, job } = orbiting;
 
   let showAFK;
   if ('client' in orbiting && !orbiting.client) {

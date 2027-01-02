@@ -89216,7 +89216,9 @@
 /turf/open/floor/city/toilet,
 /area/vtm/interior/house/sanfran/gh_11)
 "qIS" = (
+/obj/structure/table/wood,
 /obj/fusebox,
+/obj/machinery/pc_printer/fbi,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police/fed)
 "qIT" = (
@@ -111513,7 +111515,7 @@
 	pixel_x = 7
 	},
 /obj/machinery/light/small/directional/north,
-/obj/machinery/computer/pc,
+/obj/machinery/computer/pc/fbi,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police/fed)
 "uVg" = (
@@ -124012,7 +124014,7 @@
 /area/vtm/interior/sewer/nosferatu_warren)
 "xjY" = (
 /obj/structure/table/wood,
-/obj/machinery/computer/pc,
+/obj/machinery/computer/pc/endron_lead,
 /obj/effect/mapping_helpers/pc/network_id/endron,
 /turf/open/floor/carpet/green,
 /area/vtm/interior/endron_facility/restricted)

@@ -1,15 +1,34 @@
 // THIS IS A CRIMSON UI FILE
 // Replaces the darkpack ScreenEndpost: comments, replies, likes, deleting what you wrote, phone numbers that open the dial pad
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Box, Button, Icon, Stack } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
-import { type Data, NavigableApps } from '.';
+import { type Data, NavigableApps, type PhonePhoto } from '.';
+import { Smiley, SmileyPicker, splitSmileys } from './EndpostSmileys';
 // CRIMSON EDIT ADDITION - phone media
 import { PhotoPicker, PhotoPreview } from './PhotoPicker';
 
 const MAX_LENGTH = 140;
+
+/** Name of an EndPost admin account: a red gradient with a glow. Nothing in it moves, so it costs no redraws */
+export const AdminName = (props: { name: string }) => (
+  <Box
+    as="span"
+    bold
+    style={{
+      color: 'transparent',
+      backgroundImage: 'linear-gradient(90deg, #b71c1c, #ff5252)',
+      backgroundClip: 'text',
+      WebkitBackgroundClip: 'text',
+      // A text shadow would show through the transparent letters
+      filter: 'drop-shadow(0 0 3px rgba(255, 60, 60, 0.6))',
+    }}
+  >
+    {props.name}
+  </Box>
+);
 
 export type EndpostComment = {
   id: number;
@@ -20,6 +39,10 @@ export type EndpostComment = {
   time: string;
   mine: BooleanLike;
   photo: string | null; // CRIMSON EDIT ADDITION - phone media
+  /** Written from an EndPost admin account */
+  admin: BooleanLike;
+  /** Phone number it was written from. Sent only to admin accounts */
+  number: string | null;
 };
 
 export type EndpostPost = {
@@ -32,11 +55,14 @@ export type EndpostPost = {
   likes: number;
   liked: BooleanLike;
   photo: string | null; // CRIMSON EDIT ADDITION - phone media
+  admin: BooleanLike;
+  number: string | null;
   comments: EndpostComment[];
 };
 
 type SetApp = React.Dispatch<React.SetStateAction<NavigableApps | null>>;
 type Dial = (number: string) => void;
+type Act = (action: string, params?: Record<string, unknown>) => void;
 
 // Written in a row or in groups split by spaces and dashes: a mobile number, ten digits 3-3-4, maybe with the country code 1 in front;
 // or a landline, ten digits starting with 1, grouped 1-3-3-3
@@ -76,15 +102,80 @@ const TextWithNumbers = (props: { text: string; dial: Dial }) => {
   return <>{parts}</>;
 };
 
-const TextBox = (props: {
-  value: string;
-  setValue: (value: string) => void;
-  placeholder: string;
-}) => {
-  const { value, setValue, placeholder } = props;
+/** A post or comment with its smileys drawn and its phone numbers made into links */
+const BodyText = (props: { text: string; dial?: Dial }) =>
+  splitSmileys(props.text).map((part, index) => {
+    if (typeof part !== 'string') {
+      return <Smiley key={index} name={part.smiley} code={part.code} />;
+    }
+    return props.dial ? (
+      <TextWithNumbers key={index} text={part} dial={props.dial} />
+    ) : (
+      <span key={index}>{part}</span>
+    );
+  });
+
+/** Name of whoever wrote a post or comment, with what only admin accounts are told */
+const Author = (props: { entry: EndpostPost | EndpostComment }) => {
+  const { author, admin, number } = props.entry;
+  return (
+    <>
+      {admin ? <AdminName name={author} /> : author}
+      {!!number && (
+        <Box as="span" ml={1} color="#999" style={{ fontWeight: 'normal' }}>
+          {number}
+        </Box>
+      )}
+    </>
+  );
+};
+
+/** Which text box has its smileys open. Shared by the whole feed, so only one has them at a time */
+export type SmileyBox = {
+  smileyBox: string | null;
+  setSmileyBox: (id: string | null) => void;
+};
+
+export const TextBox = (
+  props: SmileyBox & {
+    value: string;
+    setValue: (value: string) => void;
+    placeholder: string;
+    /** Shown between the field and the buttons */
+    preview?: React.ReactNode;
+    /** Without it there is no photo button */
+    onPickPhoto?: () => void;
+    /** Buttons that send or cancel */
+    children: React.ReactNode;
+  },
+) => {
+  const { value, setValue, placeholder, preview, onPickPhoto, children } =
+    props;
+  const { smileyBox, setSmileyBox } = props;
+  const id = useId();
+  const pickingSmiley = smileyBox === id;
+  const input = useRef<HTMLTextAreaElement>(null);
+
+  /** Puts a smiley where the cursor is. One that does not fit whole is not added */
+  const insertSmiley = (code: string) => {
+    const from = input.current?.selectionStart ?? value.length;
+    const to = input.current?.selectionEnd ?? value.length;
+    const next = value.slice(0, from) + code + value.slice(to);
+    if (next.length > MAX_LENGTH) {
+      return;
+    }
+    setValue(next);
+    // Setting the value throws the cursor to the end, so it is put back after the redraw
+    requestAnimationFrame(() => {
+      input.current?.focus();
+      input.current?.setSelectionRange(from + code.length, from + code.length);
+    });
+  };
+
   return (
     <>
       <textarea
+        ref={input}
         placeholder={placeholder}
         value={value}
         onChange={(e) => setValue(e.target.value.slice(0, MAX_LENGTH))}
@@ -100,29 +191,54 @@ const TextBox = (props: {
           resize: 'vertical',
         }}
       />
-      <Box fontSize="0.75em" color="#999" textAlign="right">
-        {value.length}/{MAX_LENGTH}
-      </Box>
+      {preview}
+      <Stack align="center">
+        <Stack.Item grow style={{ display: 'flex', gap: '4px' }}>
+          {!!onPickPhoto && (
+            <Button
+              icon="image"
+              tooltip="Прикрепить фото"
+              onClick={onPickPhoto}
+            />
+          )}
+          <Button
+            icon="face-smile"
+            tooltip="Смайлики"
+            selected={pickingSmiley}
+            onClick={() => setSmileyBox(pickingSmiley ? null : id)}
+          />
+          {children}
+        </Stack.Item>
+        <Stack.Item fontSize="0.75em" color="#999">
+          {value.length}/{MAX_LENGTH}
+        </Stack.Item>
+      </Stack>
+      {pickingSmiley && <SmileyPicker onPick={insertSmiley} />}
     </>
   );
 };
 
-const Post = (props: {
-  post: EndpostPost;
-  canModerate: boolean;
-  dial: Dial;
-}) => {
-  const { post, canModerate, dial } = props;
-  const { act, data } = useBackend<Data>();
-  const { endpost_username } = data;
+export const Post = (
+  props: SmileyBox & {
+    post: EndpostPost;
+    act: Act;
+    /** Name of whoever is reading; without one they cannot answer */
+    username: string | null;
+    canModerate: boolean;
+    /** Opens the dial pad. Without it phone numbers are plain text */
+    dial?: Dial;
+    /** Photos that can be attached. Without them there is no photo button */
+    photos?: PhonePhoto[];
+  },
+) => {
+  const { post, act, username, canModerate, dial, photos } = props;
+  const { smileyBox, setSmileyBox } = props;
   const [open, setOpen] = useState(false);
   const [reply, setReply] = useState('');
   // CRIMSON EDIT ADDITION START - phone media
   const [replyPhoto, setReplyPhoto] = useState<number | null>(null);
   const [pickingPhoto, setPickingPhoto] = useState(false);
-  const replyPreview = data.phone_photos.find(
-    (photo) => photo.id === replyPhoto,
-  );
+  const replyPreview = photos?.find((photo) => photo.id === replyPhoto);
   // CRIMSON EDIT ADDITION END - phone media
   /** Id of the comment being answered, null when writing a plain comment */
   const [replyTo, setReplyTo] = useState<number | null>(null);
@@ -150,7 +266,7 @@ const Post = (props: {
     <Box p={1.5} style={{ borderBottom: '1px solid #e0e0e0' }}>
       <Stack align="center" mb={0.5}>
         <Stack.Item grow bold color="#4a90e2">
-          {post.author}
+          <Author entry={post} />
         </Stack.Item>
         <Stack.Item fontSize="0.8em" color="#999" textAlign="right">
           {post.date}
@@ -169,7 +285,7 @@ const Post = (props: {
         )}
       </Stack>
       <Box style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-        <TextWithNumbers text={post.body} dial={dial} />
+        <BodyText text={post.body} dial={dial} />
       </Box>
       {/* CRIMSON EDIT ADDITION START - phone media */}
       {post.photo && (
@@ -208,12 +324,12 @@ const Post = (props: {
             <Box key={comment.id} mb={0.5}>
               <Stack align="center">
                 <Stack.Item grow bold fontSize="0.85em" color="#4a90e2">
-                  {comment.author}
+                  <Author entry={comment} />
                 </Stack.Item>
                 <Stack.Item fontSize="0.75em" color="#999">
                   {comment.time}
                 </Stack.Item>
-                {!!endpost_username && (
+                {!!username && (
                   <Stack.Item>
                     <Button
                       icon="reply"
@@ -250,7 +366,7 @@ const Post = (props: {
                     @{comment.reply_to}
                   </Box>
                 )}
-                <TextWithNumbers text={comment.body} dial={dial} />
+                <BodyText text={comment.body} dial={dial} />
               </Box>
               {/* CRIMSON EDIT ADDITION START - phone media */}
               {comment.photo && (
@@ -267,7 +383,7 @@ const Post = (props: {
               {/* CRIMSON EDIT ADDITION END - phone media */}
             </Box>
           ))}
-          {endpost_username ? (
+          {username ? (
             <>
               {!!answered && (
                 <Box fontSize="0.85em" mb={0.5}>
@@ -286,28 +402,27 @@ const Post = (props: {
               <TextBox
                 value={reply}
                 setValue={setReply}
+                smileyBox={smileyBox}
+                setSmileyBox={setSmileyBox}
                 placeholder="Ответить..."
-              />
-              {/* CRIMSON EDIT ADDITION START - phone media */}
-              {replyPreview && (
-                <PhotoPreview
-                  url={replyPreview.url}
-                  onRemove={() => setReplyPhoto(null)}
-                />
-              )}
-              <Button
-                icon="image"
-                tooltip="Прикрепить фото"
-                onClick={() => setPickingPhoto(true)}
-              />
-              <Button
-                color="blue"
-                disabled={!reply.trim() && replyPhoto === null}
-                onClick={sendReply}
+                preview={
+                  replyPreview && (
+                    <PhotoPreview
+                      url={replyPreview.url}
+                      onRemove={() => setReplyPhoto(null)}
+                    />
+                  )
+                }
+                onPickPhoto={photos && (() => setPickingPhoto(true))}
               >
-                Ответить
-              </Button>
-              {/* CRIMSON EDIT ADDITION END - phone media */}
+                <Button
+                  color="blue"
+                  disabled={!reply.trim() && replyPhoto === null}
+                  onClick={sendReply}
+                >
+                  Ответить
+                </Button>
+              </TextBox>
             </>
           ) : (
             <Box fontSize="0.85em" color="#999">
@@ -317,9 +432,9 @@ const Post = (props: {
         </Box>
       )}
       {/* CRIMSON EDIT ADDITION START - phone media */}
-      {pickingPhoto && (
+      {pickingPhoto && !!photos && (
         <PhotoPicker
-          photos={data.phone_photos}
+          photos={photos}
           onClose={() => setPickingPhoto(false)}
           onPick={(photo) => {
             setReplyPhoto(photo.id);
@@ -346,6 +461,7 @@ export const ScreenEndpostFeed = (props: {
     posts,
   } = data;
   const [composing, setComposing] = useState(false);
+  const [smileyBox, setSmileyBox] = useState<string | null>(null);
   const [body, setBody] = useState('');
   // CRIMSON EDIT ADDITION START - phone media
   const [postPhoto, setPostPhoto] = useState<number | null>(null);
@@ -433,50 +549,39 @@ export const ScreenEndpostFeed = (props: {
           style={{ borderBottom: '1px solid #ddd' }}
         >
           {endpost_username ? (
-            <>
-              <TextBox
-                value={body}
-                setValue={setBody}
-                placeholder="Что у вас нового?"
-              />
-              {/* CRIMSON EDIT ADDITION START - phone media */}
-              {postPreview && (
-                <PhotoPreview
-                  url={postPreview.url}
-                  onRemove={() => setPostPhoto(null)}
-                />
-              )}
-              <Stack>
-                <Stack.Item>
-                  <Button
-                    icon="image"
-                    tooltip="Прикрепить фото"
-                    onClick={() => setPickingPhoto(true)}
+            <TextBox
+              value={body}
+              setValue={setBody}
+              smileyBox={smileyBox}
+              setSmileyBox={setSmileyBox}
+              placeholder="Что у вас нового?"
+              preview={
+                postPreview && (
+                  <PhotoPreview
+                    url={postPreview.url}
+                    onRemove={() => setPostPhoto(null)}
                   />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    color="blue"
-                    disabled={!body.trim() && postPhoto === null}
-                    onClick={submit}
-                  >
-                    Опубликовать
-                  </Button>
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    color="gray"
-                    onClick={() => {
-                      setComposing(false);
-                      setPostPhoto(null);
-                    }}
-                  >
-                    Отмена
-                  </Button>
-                </Stack.Item>
-              </Stack>
-              {/* CRIMSON EDIT ADDITION END - phone media */}
-            </>
+                )
+              }
+              onPickPhoto={() => setPickingPhoto(true)}
+            >
+              <Button
+                color="blue"
+                disabled={!body.trim() && postPhoto === null}
+                onClick={submit}
+              >
+                Опубликовать
+              </Button>
+              <Button
+                color="gray"
+                onClick={() => {
+                  setComposing(false);
+                  setPostPhoto(null);
+                }}
+              >
+                Отмена
+              </Button>
+            </TextBox>
           ) : (
             <Box color="#d32f2f">
               Чтобы писать посты, нужно зарегистрироваться.
@@ -508,7 +613,12 @@ export const ScreenEndpostFeed = (props: {
               <Post
                 key={post.id}
                 post={post}
+                act={act}
+                username={endpost_username}
+                photos={data.phone_photos}
                 canModerate={!!is_admin}
+                smileyBox={smileyBox}
+                setSmileyBox={setSmileyBox}
                 dial={dial}
               />
             ))

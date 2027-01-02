@@ -216,6 +216,7 @@
 /obj/item/smartphone/ui_assets(mob/user)
 	return list(
 		get_asset_datum(/datum/asset/simple/phone_assets),
+		get_asset_datum(/datum/asset/simple/endpost_smileys), // CORVAX EDIT ADD - PHONE_MEDIA
 	)
 
 /obj/item/smartphone/ui_data(mob/living/user)
@@ -318,7 +319,8 @@
 
 	// CORVAX EDIT REMOVAL - the feed goes out as static data, only when it changes (modular_corvax/modules/phones/code/endpost_feed.dm). ORIGINAL: data["posts"] = SSphones.endpost_posts
 	data["endpost_username"] = endpost_username
-	data["show_endpost_registration"] = !endpost_username || user.st_get_stat(STAT_TECHNOLOGY) >= 3 //only let big brains change their usernames
+	var/mob/living/living_user = isliving(user) ? user : null // CORVAX EDIT ADD - PHONE_MEDIA: ghosts keep the window open and have no stats
+	data["show_endpost_registration"] = !endpost_username || living_user?.st_get_stat(STAT_TECHNOLOGY) >= 3 /* CORVAX EDIT CHANGE - PHONE_MEDIA. ORIGINAL: user.st_get_stat(STAT_TECHNOLOGY) >= 3 */ //only let big brains change their usernames
 	data["is_admin"] = is_admin(user)
 
 	return data
@@ -676,13 +678,14 @@
 			recv_conversation = new(recv_contact_name, sim_card.phone_number)
 			receiving_phone.conversations += recv_conversation
 		recv_conversation.add_message(message_text, FALSE)
-		addtimer(CALLBACK(receiving_phone, PROC_REF(after_text_received), recv_contact_name, message_text), rand(1 SECONDS, 2 SECONDS)) //simulate random delay before sending an audible/visible alert // CORVAX EDIT CHANGE - PHONE_MEDIA. ORIGINAL: addtimer(CALLBACK(receiving_phone, PROC_REF(after_text_received), contact_name, message_text), ...)
+		receiving_phone.after_text_received(recv_contact_name, message_text) // CORVAX EDIT CHANGE - PHONE_MEDIA. ORIGINAL: addtimer(CALLBACK(receiving_phone, PROC_REF(after_text_received), contact_name, message_text), ...)
 		log_phone("[key_name(user)] sent a text to [contact_number]: [message_text] [loc_name(user)]", list("sender" = contact_name, "receiver" = recv_contact_name, "message" = message_text)) // CORVAX EDIT CHANGE
 	return TRUE
 
 //stuff to do after a text is received
 /obj/item/smartphone/proc/after_text_received(contact_name, message_text)
 	// This should support having your notifications set to hidden to not show details without opening the app.
+	SStgui.update_uis(src) // CORVAX EDIT ADD - PHONE_MEDIA
 	receive_notification("Message+", contact_name, message_text)
 
 /obj/item/smartphone/proc/format_conversation(contact_number)
@@ -717,20 +720,14 @@
 		return FALSE
 	// CORVAX EDIT ADD END
 	var/new_username = tgui_input_text(user, "Придумайте имя пользователя:", "Регистрация в EndPost", max_length = 14) //max size of 14 chars or it starts bumping elements around
-	// CORVAX EDIT ADD START - PHONE_MEDIA
-	new_username = trim(new_username)
+	// CORVAX EDIT CHANGE START - PHONE_MEDIA, shared with computers. ORIGINAL: log_phone(...) / endpost_username = new_username / return TRUE
 	if(!new_username || QDELETED(src))
 		return FALSE
-	if(!endpost_username_allowed(new_username))
-		to_chat(user, span_warning("В имени можно использовать только русские и латинские буквы, цифры, пробел, дефис, подчёркивание и точку."))
-		return FALSE
-	if(endpost_username_taken(new_username))
-		balloon_alert(user, "имя занято!")
-		return FALSE
-	// CORVAX EDIT ADD END
-	log_phone("[key_name(user)] [endpost_username ? "updated" : "registered"] their username as [new_username] [loc_name(user)]") // CORVAX EDIT CHANGE
-	endpost_username = new_username
-	return TRUE
+	var/problem = set_endpost_username(user, new_username, src)
+	if(problem)
+		to_chat(user, span_warning(problem))
+	return !problem
+	// CORVAX EDIT CHANGE END
 
 /proc/phone_date_ru(ic_time = TRUE, with_year = TRUE)
 	var/weekday = capitalize(ru_weekday_name(server_timestamp("DDD", ic_time = ic_time)))
