@@ -605,11 +605,13 @@
 
 	// DARKPACK EDIT ADD START - VAMPIRE - (Torpor)
 	if (HAS_TRAIT(living_owner, TRAIT_TORPOR))
+		/* CORVAX EDIT REMOVE
 		// Can't say your final words if you're already "dead"
 		var/confirm_death = tgui_alert(usr, "Сдаться и принять Окончательную смерть?", "Сдаться", list("Да", "Нет"))
 		if (confirm_death != "Да")
 			return
 		INVOKE_GAME_VERB(living_owner, usr, /mob/living, succumb)
+		*/
 		return
 	// DARKPACK EDIT ADD END
 	//Succumbing with a message
