@@ -7427,6 +7427,7 @@
 #include "modular_corvax\modules\medical_examination\code\tend_wounds.dm"
 #include "modular_corvax\modules\npc_combat\code\npc_self_defense.dm"
 #include "modular_corvax\modules\npc_performance\code\npc_performance.dm"
+#include "modular_corvax\modules\paraplegic\code\paraplegic.dm"
 #include "modular_corvax\modules\phones\code\_calls_only.dm"
 #include "modular_corvax\modules\phones\code\endpost_computer.dm"
 #include "modular_corvax\modules\phones\code\endpost_feed.dm"
