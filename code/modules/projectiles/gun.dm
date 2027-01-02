@@ -525,7 +525,7 @@
 		shoot_with_empty_chamber(user)
 		firing_burst = FALSE
 		return FALSE
-	shoot_live_shot(user, get_dist(user, target) <= 1, target, message)
+	shoot_live_shot(user, in_range(user, target), target, message) // CORVAX EDIT CHANGE - MULTIZ_SHOOTING. ORIGINAL: shoot_live_shot(user, get_dist(user, target) <= 1, target, message)
 	if (iteration >= burst_size)
 		firing_burst = FALSE
 
@@ -547,6 +547,7 @@
 	var/used_min_recoil = min_recoil
 	if(user.client)
 		used_min_recoil *= (user.client.prefs.read_preference(/datum/preference/numeric/min_recoil_multiplier) / 100)
+	recoil_amount += user.get_flight_recoil() // CORVAX EDIT ADD - GARGOYLE_FLIGHT
 	return clamp(recoil_amount, used_min_recoil, INFINITY)
 
 /**
@@ -614,7 +615,7 @@
 			shoot_with_empty_chamber(user)
 			return user.combat_mode ? ITEM_INTERACT_SKIP_TO_ATTACK : NONE
 
-		shoot_live_shot(user, get_dist(user, target) <= 1, target, message)
+		shoot_live_shot(user, in_range(user, target), target, message) // CORVAX EDIT CHANGE - MULTIZ_SHOOTING. ORIGINAL: shoot_live_shot(user, get_dist(user, target) <= 1, target, message)
 		// If gun gets destroyed as a result of firing
 		if (!QDELETED(src))
 			process_chamber()
