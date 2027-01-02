@@ -21,8 +21,18 @@
  * * breacher - Who gave themselves away in the line. Named in the record only when a breach was recorded
  * * breach_only - Log nothing without a breach, for sources that repeat themselves
  * * notice - Told to the breacher when a breach is recorded: what gave them away and how to undo it
+ * * phone - The phone that overheard the line. Null for cameras
+ * * speaker - Who said it into the phone. Their name is kept apart from the message
  */
-/datum/controller/subsystem/masquerade/proc/log_surveillance(message, atom/movable/breacher, breach_only = FALSE, notice)
+/datum/controller/subsystem/masquerade/proc/log_surveillance(message, atom/movable/breacher, breach_only = FALSE, notice, obj/item/smartphone/phone, atom/movable/speaker)
+	var/static/last_phrase
+	var/static/datum/surveillance_line/last_line
+	var/phrase = "[world.time] [REF(speaker)] [message]"
+	// Both phones of a call hear a phrase said next to them. One line is enough, and it belongs to the speaker's own phone
+	if(phone && phrase == last_phrase && last_line.tapped_call == phone.get_tapped_call())
+		if(get(phone, /mob) == speaker)
+			last_line.set_phone(phone)
+		return FALSE
 	var/obj/machinery/logging_machine/witness = length(GLOB.logging_machines) ? GLOB.logging_machines[1] : null
 	var/datum/weakref/breacher_ref
 	if(witness && isliving(breacher) && witness.record_breach(breacher))
@@ -31,6 +41,10 @@
 			to_chat(breacher, span_danger(notice))
 	else if(breach_only)
 		return FALSE
+	var/datum/surveillance_line/line = new(message, breacher_ref, phone, speaker)
+	if(phone)
+		last_phrase = phrase
+		last_line = line
 	for(var/obj/machinery/logging_machine/logging_machine as anything in GLOB.logging_machines)
-		logging_machine.saved_logs += list(list(message, (logging_machine == witness) ? breacher_ref : null))
+		logging_machine.add_line(line)
 	return !isnull(breacher_ref)

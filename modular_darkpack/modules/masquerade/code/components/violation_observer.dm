@@ -36,7 +36,7 @@
 			var/mob/living/living_breach_witness = moving_atom
 			if(living_breach_witness.has_status_effect(/datum/status_effect/kissed) || living_breach_witness.has_status_effect(/datum/status_effect/delirium))
 				continue
-		SEND_SIGNAL(moving_atom, COMSIG_SEEN_MASQUERADE_VIOLATION, src)
+		SEND_SIGNAL(moving_atom, COMSIG_SEEN_MASQUERADE_VIOLATION, src, violation_reason) // CORVAX EDIT CHANGE - MASQUERADE_BREACHES. ORIGINAL: SEND_SIGNAL(moving_atom, COMSIG_SEEN_MASQUERADE_VIOLATION, src)
 	// CORVAX EDIT ADD START - Player Masquerade Witness
 	if(isliving(src) && !ismundane(src))
 		for(var/mob/living/carbon/human/witness in viewers(7, src))

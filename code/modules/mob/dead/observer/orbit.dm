@@ -78,6 +78,7 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 
 		serialized["ref"] = REF(mob_poi)
 		serialized["full_name"] = name
+		serialized += get_department_data(mob_poi) // CORVAX EDIT ADD - ORBIT_DEPARTMENTS
 		if(number_of_orbiters)
 			serialized["orbiters"] = number_of_orbiters
 
@@ -198,6 +199,7 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 	var/mob/mob_poi = poi
 	serialized["full_name"] = mob_poi.name
 	serialized["ref"] = REF(poi)
+	serialized += get_department_data(mob_poi) // CORVAX EDIT ADD - ORBIT_DEPARTMENTS
 
 	if(mob_poi.mind)
 		serialized["client"] = !!mob_poi.client
@@ -238,6 +240,18 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 		serialized["mind_icon"] = trim::sechud_icon
 		serialized["mind_icon_state"] = trim::sechud_icon_state
 	return serialized
+
+// CORVAX EDIT ADD START - ORBIT_DEPARTMENTS
+/// Name and color of the department this mob's job is listed under in character setup. Empty for mobs without such a job
+/datum/orbit_menu/proc/get_department_data(mob/player) as /list
+	var/datum/job/job = player.mind?.assigned_role
+	var/datum/job_department/department = job?.department_for_prefs
+	if(!department && length(job?.departments_list))
+		department = job.departments_list[1]
+	if(!department)
+		return list()
+	return list("department" = department::department_name, "department_color" = department::ui_color)
+// CORVAX EDIT ADD END
 
 /// Gets a list: Misc data and whether it's critical. Handles all snowflakey type cases
 /datum/orbit_menu/proc/get_misc_data(atom/movable/atom_poi) as /list
