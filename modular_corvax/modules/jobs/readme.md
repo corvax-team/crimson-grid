@@ -32,10 +32,13 @@ GAROU_JOBS: Garou may take some human jobs. `/datum/job/var/allowed_breeds` limi
 | Red Pole | Stargazers | any | any | 1 |
 | Blue Lanterns | Stargazers | any | any | 3 |
 
+Prince announcement: there is none, at roundstart or on latejoin. It gave everyone the Prince's name, and Blood Curse and similar rituals hit any player by exact name.
+
 ### TG Proc/File Changes:
 
 - `code/controllers/subsystem/job.dm`: `check_job_eligibility()` - the character age check removed (moved to `get_character_job_unavailability()`).
 - `code/modules/mob/dead/new_player/new_player.dm`: `create_character()` - the roundstart slot comes from `get_job_character_slot()`; `get_job_unavailable_error_message()` - breed message (GAROU_JOBS).
+- `modular_darkpack/modules/jobs/code/camarilla/prince.dm`: `get_captaincy_announcement()` returns `null`, so `minor_announce()` sends nothing.
 - `code/modules/mob/dead/new_player/latejoin_menu.dm`: `ui_data()` - `violations`.
 - `modular_darkpack/modules/jobs/code/police/police.dm`: `allowed_splats`, `splat_slots`, `allowed_tribes`, `allowed_breeds` (GAROU_JOBS).
 - `modular_vcg/modules/jobs/code/triads/deputy_mountain_master.dm`, `red_pole.dm`, `blue_lanterns.dm`: `allowed_splats`, `allowed_tribes`, `splat_slots` (GAROU_JOBS).
