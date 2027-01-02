@@ -2,8 +2,9 @@ import { type StorageDiagnostic, storage } from 'common/storage';
 import DOMPurify from 'dompurify';
 import { useAtom, useAtomValue } from 'jotai';
 import { useEffect } from 'react';
+import { store } from '../events/store';
 import { settingsLoadedAtom } from '../settings/atoms';
-import { chatLoadedAtom, versionAtom } from './atom';
+import { chatLoadedAtom, currentPageAtom, versionAtom } from './atom';
 import { MESSAGE_SAVE_INTERVAL } from './constants';
 import { saveChatToStorage } from './helpers';
 import { startChatStateMigration } from './migration';
@@ -29,6 +30,12 @@ export function useChatPersistence() {
       async function fetchChat(): Promise<void> {
         console.log('Initializing chat');
         await loadChatFromStorage();
+
+        // CORVAX EDIT ADD START - messages queue forever without a page (tgstation #98497)
+        if (!chatRenderer.page) {
+          chatRenderer.changePage(store.get(currentPageAtom));
+        }
+        // CORVAX EDIT ADD END
 
         setLoaded(true);
         chatRenderer.onStateLoaded();
