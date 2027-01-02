@@ -343,6 +343,10 @@
 	#undef IS_ACTING_CAPTAIN
 	#undef IS_FULL_CAPTAIN
 	*/
+	// CORVAX EDIT ADD START - Prince latejoin announcement, without the spare ID handout
+	if(is_prince_job(job))
+		minor_announce(job.get_captaincy_announcement(character), sound_override = 'sound/announcer/announcement/announce.ogg')
+	// CORVAX EDIT ADD END
 
 	SSticker.minds += character.mind
 	character.client.init_verbs() // init verbs for the late join

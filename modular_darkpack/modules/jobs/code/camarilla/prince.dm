@@ -28,7 +28,7 @@
 	allowed_clans = list(VAMPIRE_CLAN_GANGREL, VAMPIRE_CLAN_BRUJAH, VAMPIRE_CLAN_TREMERE, VAMPIRE_CLAN_VENTRUE, VAMPIRE_CLAN_NOSFERATU, VAMPIRE_CLAN_TOREADOR, VAMPIRE_CLAN_MALKAVIAN, VAMPIRE_CLAN_DOMINATE_MALKAVIAN) // CORVAX EDIT v20
 
 /datum/job/vampire/prince/get_captaincy_announcement(mob/living/captain)
-	return "Князь [captain.real_name] в городе!"
+	return "Князь в городе!" // CORVAX EDIT CHANGE - hide the name from name-based curses. ORIGINAL: return "Князь [captain.real_name] в городе!"
 
 //CG Edit Start: Lets characters remember relevant keypad codes
 
