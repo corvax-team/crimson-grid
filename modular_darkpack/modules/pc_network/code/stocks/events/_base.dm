@@ -8,10 +8,14 @@
 	var/list/effects = list()
 
 /datum/stock_event/New(headline, body, whisper, list/effects)
-	src.headline = headline
-	src.body = body
-	src.whisper = whisper
-	src.effects = effects
+	if(headline) // CORVAX EDIT CHANGE - News affects Night Exchange
+		src.headline = headline
+	if(body) // CORVAX EDIT CHANGE - News affects Night Exchange
+		src.body = body
+	if(whisper) // CORVAX EDIT CHANGE - News affects Night Exchange
+		src.whisper = whisper
+	if(effects) // CORVAX EDIT CHANGE - News affects Night Exchange
+		src.effects = effects
 
 /datum/stock_event/proc/is_big()
 	for(var/sector in effects)

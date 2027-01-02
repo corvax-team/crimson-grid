@@ -56,6 +56,7 @@
 	if(current_state == PHONE_AVAILABLE)
 		dialed_number = null
 		incoming_phone_number = null
+		forget_tapped_call() // CORVAX EDIT ADD - SURVEILLANCE_LOG
 	if(current_state == PHONE_CALLING)
 		START_PROCESSING(SSprocessing, src)
 

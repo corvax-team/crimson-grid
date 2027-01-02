@@ -13,59 +13,7 @@ export const ANTAG2COLOR = {
   'Invasive Overgrowth': 'green',
 } as const;
 
-type Department = {
-  color: string;
-  trims: string[];
-};
-
-export const DEPARTMENT2COLOR: Record<string, Department> = {
-  cargo: {
-    color: 'brown',
-    trims: ['Bitrunner', 'Cargo Technician', 'Shaft Miner', 'Quartermaster'],
-  },
-  command: {
-    color: 'blue',
-    trims: ['Captain', 'Head of Personnel'],
-  },
-  engineering: {
-    color: 'orange',
-    trims: ['Atmospheric Technician', 'Chief Engineer', 'Station Engineer'],
-  },
-  medical: {
-    color: 'teal',
-    trims: [
-      'Chemist',
-      'Chief Medical Officer',
-      'Coroner',
-      'Medical Doctor',
-      'Paramedic',
-    ],
-  },
-  science: {
-    color: 'pink',
-    trims: ['Geneticist', 'Research Director', 'Roboticist', 'Scientist'],
-  },
-  security: {
-    color: 'red',
-    trims: ['Detective', 'Head of Security', 'Security Officer', 'Warden'],
-  },
-  service: {
-    color: 'green',
-    trims: [
-      'Bartender',
-      'Botanist',
-      'Chaplain',
-      'Chef',
-      'Clown',
-      'Cook',
-      'Curator',
-      'Janitor',
-      'Lawyer',
-      'Mime',
-      'Psychologist',
-    ],
-  },
-};
+// CORVAX EDIT REMOVAL - ORBIT_DEPARTMENTS: the server sends departments and their colors. ORIGINAL: type Department, DEPARTMENT2COLOR
 
 export const THREAT = {
   Low: 1,
