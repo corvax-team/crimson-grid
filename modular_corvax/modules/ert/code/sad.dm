@@ -3,8 +3,6 @@
 
 /datum/antagonist/ert/darkpack/sad/leader
 	name = "Лейтенант"
-	outfit = /datum/outfit/job/vampire/sad/lieutenant
-	role = "Лейтенант"
 	bonus_skills = list(
 		STAT_FIREARMS = 5,
 		STAT_BRAWL = 5,
@@ -17,8 +15,6 @@
 
 /datum/antagonist/ert/darkpack/sad/medic
 	name = "Полевой медик"
-	outfit = /datum/outfit/job/vampire/sad/medic
-	role = "Полевой медик"
 	bonus_skills = list(
 		STAT_FIREARMS = 5,
 		STAT_BRAWL = 4,
@@ -30,8 +26,6 @@
 
 /datum/antagonist/ert/darkpack/sad/breacher
 	name = "Штурмовик"
-	outfit = /datum/outfit/job/vampire/sad/breacher
-	role = "Штурмовик"
 	bonus_skills = list(
 		STAT_FIREARMS = 5,
 		STAT_BRAWL = 5,
@@ -43,8 +37,6 @@
 
 /datum/antagonist/ert/darkpack/sad/operative
 	name = "Оперативник"
-	outfit = /datum/outfit/job/vampire/sad
-	role = "Оперативник"
 	bonus_skills = list(
 		STAT_FIREARMS = 5,
 		STAT_BRAWL = 5,

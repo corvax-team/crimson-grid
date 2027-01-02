@@ -18,7 +18,7 @@
 /datum/ert/darkpack/trans_am/elite
 	leader_role = /datum/antagonist/ert/darkpack/trans_am/leader_elite
 	roles = list(/datum/antagonist/ert/darkpack/trans_am/sec_elite)
-	rename_team = "Группа усиления TransAM"
+	rename_team = "ГБР TransAM"
 
 /datum/ert/darkpack/blackwatch
 	leader_role = /datum/antagonist/ert/darkpack/blackwatch/leader
@@ -39,6 +39,6 @@
 /datum/ert/darkpack/inquisition/elite
 	leader_role = /datum/antagonist/ert/darkpack/inquisition/leader_reinforcement
 	roles = list(/datum/antagonist/ert/darkpack/inquisition/flamethrower, /datum/antagonist/ert/darkpack/inquisition/swordsman, /datum/antagonist/ert/darkpack/inquisition/rifleman)
-	rename_team = "Отряд усиления Инквизиции"
+	rename_team = "Мечь Господня"
 	mission = "Найдите и истребите нечисть в этих местах."
 	polldesc = "отряд усиления Инквизиции"
