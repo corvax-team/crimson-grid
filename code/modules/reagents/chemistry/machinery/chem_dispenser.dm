@@ -75,7 +75,7 @@
 		/datum/reagent/uranium/radium,
 		/datum/reagent/silicon,
 		/datum/reagent/sodium,
-		/datum/reagent/stable_plasma,
+		//	/datum/reagent/stable_plasma,	// CORVAX EDIT
 		/datum/reagent/consumable/sugar,
 		/datum/reagent/sulfur,
 		/datum/reagent/toxin/acid,
@@ -823,7 +823,7 @@
 		/datum/reagent/silicon,
 		/datum/reagent/silver,
 		/datum/reagent/sodium,
-		/datum/reagent/stable_plasma,
+		//	/datum/reagent/stable_plasma,	// CORVAX EDIT
 		/datum/reagent/consumable/sugar,
 		/datum/reagent/sulfur,
 		/datum/reagent/toxin/acid,

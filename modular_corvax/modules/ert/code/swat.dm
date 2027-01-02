@@ -10,9 +10,6 @@
 	)
 
 /datum/antagonist/ert/darkpack/swat/leader
-	name = "Лейтенант SWAT"
-	outfit = /datum/outfit/job/vampire/swat_lieutenant
-	role = "Лейтенант SWAT"
 	bonus_skills = list(
 		STAT_FIREARMS = 5,
 		STAT_BRAWL = 5,
@@ -23,9 +20,6 @@
 	)
 
 /datum/antagonist/ert/darkpack/swat/medic
-	name = "Полевой медик SWAT"
-	outfit = /datum/outfit/job/vampire/swat_medic
-	role = "Полевой медик SWAT"
 	bonus_skills = list(
 		STAT_FIREARMS = 4,
 		STAT_BRAWL = 4,
