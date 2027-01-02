@@ -46752,7 +46752,7 @@
 	id = "ForestW_Transfer3"
 	},
 /obj/effect/landmark/navigate_destination,
-/turf/open/space/basic,
+/turf/open/floor/plating/asphalt,
 /area/vtm/interior/house/oakland/fr_2)
 "iwZ" = (
 /obj/effect/turf_decal/bordur{
@@ -62781,7 +62781,7 @@
 /obj/transfer_point_vamp{
 	id = "ForestW_Transfer2"
 	},
-/turf/open/space/basic,
+/turf/open/floor/plating/asphalt,
 /area/vtm/interior/house/sanfran/ph_4)
 "lCf" = (
 /obj/effect/decal/cleanable/blood/old{
@@ -71812,7 +71812,7 @@
 /obj/transfer_point_vamp{
 	id = "ForestW_Transfer5"
 	},
-/turf/open/space/basic,
+/turf/open/floor/plating/asphalt,
 /area/vtm/interior/house/sanfran/ph_4)
 "npf" = (
 /obj/effect/turf_decal/bordur,
@@ -81437,12 +81437,6 @@
 /obj/structure/railing,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sabbat_lair)
-"pkm" = (
-/obj/effect/turf_decal/asphaltline{
-	dir = 8
-	},
-/turf/closed/wall/vampwall/brick_old,
-/area/vtm)
 "pkn" = (
 /obj/item/flashlight/flare/candle/infinite{
 	pixel_x = 8;
@@ -94108,7 +94102,7 @@
 /obj/transfer_point_vamp{
 	id = "ForestW_Transfer1"
 	},
-/turf/open/space/basic,
+/turf/open/floor/plating/asphalt,
 /area/vtm/interior/house/sanfran/ph_4)
 "rFo" = (
 /obj/structure/flora/darkpack_flower/yerba,
@@ -99577,7 +99571,7 @@
 /obj/transfer_point_vamp{
 	id = "ForestW_Transfer4"
 	},
-/turf/open/space/basic,
+/turf/open/floor/plating/asphalt,
 /area/vtm/interior/house/sanfran/ph_4)
 "sEt" = (
 /obj/structure/closet/cabinet,
@@ -195473,7 +195467,7 @@ dvN
 qGw
 qGw
 qGw
-pkm
+qGw
 qGw
 qGw
 qGw
