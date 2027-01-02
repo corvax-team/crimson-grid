@@ -87,7 +87,8 @@ GLOBAL_LIST_INIT(heretic_path_datums, init_heretic_path_datums())
 		our_heretic.get_knowledge_data(knowledge_tier4, power_info, category = category),
 	)
 
-	var/datum/status_effect/heretic_passive/passive = new start.eldritch_passive()
+	var/passive_type = initial(start.eldritch_passive) // CORVAX EDIT ADD
+	var/datum/status_effect/heretic_passive/passive = new passive_type() // CORVAX EDIT CHANGE - ORIGINAL: new start.eldritch_passive()
 	data["passive"] = list(
 		"name" = initial(passive.name),
 		"recharge" = initial(passive.recharge_description),

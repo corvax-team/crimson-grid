@@ -150,6 +150,12 @@
 		return important_object
 	for(var/obj/unimportant_object as anything in non_dense_targets)
 		return unimportant_object
+	// CORVAX EDIT ADD START - MULTIZ_SHOOTING. Open space shows the level below, so aim there
+	if(target_turf.zPassOut(DOWN))
+		var/turf/below = tracker.get_shown_turf_below(target_turf)
+		if(below)
+			return get_target(below)
+	// CORVAX EDIT ADD END
 	return target_turf
 
 /**
@@ -268,6 +274,10 @@
 	var/uncapped_y = round(range_modifier * (icon_y - view_list[2]*ICON_SIZE_Y/2) * MOUSE_POINTER_OFFSET_MULT)
 	given_x = clamp(uncapped_x, -x_cap, x_cap)
 	given_y = clamp(uncapped_y, -y_cap, y_cap)
-	given_turf = locate(owner.x+round(given_x/ICON_SIZE_X, 1),owner.y+round(given_y/ICON_SIZE_Y, 1),owner.z)
+	// CORVAX EDIT CHANGE START - MULTIZ_SHOOTING. ORIGINAL: given_turf = locate(owner.x+round(given_x/ICON_SIZE_X, 1),owner.y+round(given_y/ICON_SIZE_Y, 1),owner.z)
+	// Looking up or down moves the screen to another level, and sometimes to the next tile
+	var/turf/view_center = get_turf(astype(owner, /mob/living)?.looking_holder || owner)
+	given_turf = locate(view_center?.x + round(given_x / ICON_SIZE_X, 1), view_center?.y + round(given_y / ICON_SIZE_Y, 1), view_center?.z)
+	// CORVAX EDIT CHANGE END
 
 #undef MOUSE_POINTER_OFFSET_MULT

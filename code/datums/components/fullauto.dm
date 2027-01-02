@@ -142,7 +142,7 @@
 		return
 	if(!isturf(source.mob.loc)) //No firing inside lockers and stuff.
 		return
-	if(get_dist(source.mob, _target) < 2) //Adjacent clicking.
+	if(get_dist(source.mob, _target) < 2 && !is_multiz_shot(source.mob, _target)) //Adjacent clicking. // CORVAX EDIT CHANGE - MULTIZ_SHOOTING. ORIGINAL: if(get_dist(source.mob, _target) < 2)
 		return
 
 	if(isnull(location) || istype(_target, /atom/movable/screen)) //Clicking on a screen object.
@@ -256,7 +256,13 @@
 		return TRUE
 	if(QDELETED(target) || get_turf(target) != target_loc) //Target moved or got destroyed since we last aimed.
 		target = target_loc //So we keep firing on the emptied tile until we move our mouse and find a new target.
-	if(get_dist(shooter, target) <= 0)
+	// CORVAX EDIT ADD START - MULTIZ_SHOOTING. The checks below only work on one level
+	if(is_multiz_shot(shooter, target))
+		if(!is_on_screen_any_z(clicker, target))
+			stop_autofiring()
+			return FALSE
+	// CORVAX EDIT ADD END
+	else if(get_dist(shooter, target) <= 0) // CORVAX EDIT CHANGE - MULTIZ_SHOOTING. ORIGINAL: if(get_dist(shooter, target) <= 0)
 		target = get_step(shooter, shooter.dir) //Shoot in the direction faced if the mouse is on the same tile as we are.
 		target_loc = target
 	else if(!CAN_THEY_SEE(target, shooter))

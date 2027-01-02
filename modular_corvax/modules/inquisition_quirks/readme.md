@@ -26,7 +26,7 @@ Wards do not stop astral projection or a mortal possessed by a vampire.
 
 - `code/game/objects/structures/ladders.dm`: `/obj/structure/ladder/travel()`
 - `code/modules/mob/dead/new_player/new_player.dm`: `get_job_unavailable_error_message()`
-- `modular_corvax/modules/jobs/code/job_character_slots.dm`: `get_character_job_unavailability()`
+- `modular_corvax/modules/jobs/code/job_character_slots.dm`: `get_character_job_failures()`
 - `modular_darkpack/modules/blood_drinking/code/drinksomeblood.dm`: `drinksomeblood()`
 - `modular_darkpack/modules/blood_drinking/code/kiss_status_effect/status_effect_kiss.dm`: `/datum/status_effect/kissed/on_remove()`
 - `modular_darkpack/modules/doors/code/components/door_ownership.dm`: `award_key_prompts()`

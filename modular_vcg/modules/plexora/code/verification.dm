@@ -57,6 +57,12 @@
 
 GAME_VERB_DESC(/client, verify_in_discord, "Verify Discord Account", "Привязать аккаунт Discord к аккаунту BYOND", "OOC")
 
+	// CORVAX EDIT ADD START
+	if(SScentral.can_run())
+		request_discord_link()
+		return
+	// CORVAX EDIT ADD END
+
 	if(!CONFIG_GET(flag/sql_enabled))
 		to_chat(src, span_warning("Для этого должна работать база данных сервера."))
 		return

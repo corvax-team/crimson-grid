@@ -152,7 +152,7 @@
 		var/signature_clan = discipline.signature_clan
 		if(!signature_clan)
 			continue
-		if(signature_clan != target_clan.id)
+		if(signature_clan != target_clan.get_base_clan().id) // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: if(signature_clan != target_clan.id)
 			to_chat(owner, span_warning("[target.declent_ru(NOMINATIVE)] владеет краденой Дисциплиной: [discipline.name]!"))
 
 //FEAR OF THE VOID BELOW

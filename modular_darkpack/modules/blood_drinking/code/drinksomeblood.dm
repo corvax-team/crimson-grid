@@ -104,6 +104,7 @@
 			adjust_agg_loss(45, TRUE)
 			to_chat(src, span_userdanger("Проклятие Тремер обжигает вашу кровь!"))
 			playsound(src, /datum/sound_effect/sear, 50, TRUE)
+		SEND_SIGNAL(src, COMSIG_KINDRED_DRANK_VITAE, drunk_from, first_drink) // CORVAX EDIT ADD - ANTITRIBU
 	// CORVAX EDIT END
 
 	//Ventrue can suck on normal people, but not homeless people and animals.

@@ -30,6 +30,7 @@ Assorted fixes to upstream behaviour.
   - Gifts and rituals have no such framework and re-check their own bound: Eye Drink (corpse next to the garou, eyes in it), Fatal Flaw (sight distance), Comforting Darkness, the gargoyle and zombie rituals (invoker at the rune, bodies still on it), Vaulderie goblet (still held next to the drinker).
   - Baal's Caress and Comforting Darkness also spend no more blood than the caster has left.
 - One-line fixes:
+  - Every vampire joining the round logged a runtime over clan clothes for a clanless dummy.
   - Conjured flames had `heat` 0 and could not light anything.
   - Putrefaction rolled 1 die because its roll subtype path was wrong. It rolls the full pool now, and its damage per success is halved to 12.5.
   - Headshots were hidden for non-donators; the gate is removed.
@@ -58,6 +59,7 @@ Assorted fixes to upstream behaviour.
 - `modular_darkpack/modules/vitae/code/ghouling.dm`: `send_ghoul_vitae_consumption_message` (VITAE_FEEDING_LOCK)
 - `modular_darkpack/modules/powers/code/discipline/vicissitude/zulo.dm`: `inherent_traits` (ZULO_NONLETHALS)
 - `modular_darkpack/modules/powers/code/discipline/thanatosis/thanatosis.dm`: `/datum/storyteller_roll/putrefaction`, `putrefaction/activate`
+- `modular_darkpack/modules/jobs/code/_jobs.dm`: `/datum/outfit/job/vampire/pre_equip`
 - `modular_vcg/modules/donator/code/prefs_and_client.dm`: removed the headshot donator gate
 - `tgui/packages/tgui/darkpack_interfaces/Atm/types.ts`, `tgui/packages/tgui/interfaces/VaultDoor.jsx`: removed fields the server no longer sends
 - `modular_darkpack/modules/merits_flaws/code/positive_quirks/stillness_of_death.dm`: `activate_statue` (STATUE_FORM_ALPHA)

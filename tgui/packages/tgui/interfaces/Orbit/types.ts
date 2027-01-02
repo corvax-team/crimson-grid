@@ -30,6 +30,12 @@ export type Observable = {
   // Optionals
 } & Partial<{
   client: BooleanLike;
+  // CORVAX EDIT ADD START - ORBIT_DEPARTMENTS
+  /** Department the job is listed under in character setup */
+  department: string;
+  /** Hex color, as in character setup */
+  department_color: string;
+  // CORVAX EDIT ADD END
   extra: string;
   health: number;
   icon: string;

@@ -162,6 +162,7 @@ export function createDropdownInput<T extends string | number = string>(
 export type FeatureChoicedServerData = {
   choices: string[];
   display_names?: Record<string, string>;
+  groups?: Record<string, string>; // CORVAX EDIT ADD - ANTITRIBU
   icons?: Record<string, string>;
 };
 

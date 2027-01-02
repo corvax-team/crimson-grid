@@ -1,10 +1,10 @@
-/obj/machinery/camera/on_observed_violation(atom/source, atom/movable/player_breacher)
-	if(!can_use())
-		return
-	. = ..()
+// CORVAX EDIT CHANGE - MASQUERADE_BREACHES: the camera is no witness itself, the surveillance machine is.
+// ORIGINAL: /obj/machinery/camera/on_observed_violation(atom/source, atom/movable/player_breacher), a breach of its own and SSmasquerade.log_phone_message()
+/obj/machinery/camera/on_observed_violation(atom/source, atom/movable/player_breacher, reason)
+	if(!can_use() || !isliving(player_breacher))
+		return FALSE
+	var/place = "[get_area_name(src)][c_tag ? " ([c_tag])" : ""]"
+	. = SSmasquerade.log_surveillance("Камера, [place]: [player_breacher.declent_ru(NOMINATIVE)] [reason || MASQUERADE_DEFAULT_VIOLATION_REASON].", player_breacher, breach_only = TRUE, \
+		notice = "Ваше нарушение попало на камеру. Свидетельство о нарушении хранится на аппарате прослушки.")
 	if(.)
-		//	CORVAX EDIT ORIGINAL: SSmasquerade.log_phone_message("[c_tag || name] recorded footage of [player_breacher] doing something inexplicable.", src)
-		var/mob/living/breacher = player_breacher
-		var/message = "[c_tag || name] заснял(а) на камеру, как [breacher.declent_ru(NOMINATIVE)] вытворяет что-то необъяснимое."
-		SSmasquerade.log_surveillance(message, breacher, \
-			notice = "Свидетельство о нарушении маскарада записалось на камеру. Похоже, оно теперь на устройстве прослушки.")
+		do_alert_animation()

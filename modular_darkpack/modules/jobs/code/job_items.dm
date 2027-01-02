@@ -14,6 +14,7 @@
 		listed_name = "[title_if_lastname_only] [last_name(listed_name)]"
 	else if(use_alt_title)
 		listed_name = "[alt_title] [last_name(listed_name)]"
+	ru_names_rename(ru_names_toml(initial(name), suffix = " - ([listed_name])", override_base = initial(name))) // CORVAX EDIT ADD
 	name = "\improper [initial(name)] - ([listed_name])"
 
 /obj/item/card/prince
