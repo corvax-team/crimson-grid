@@ -201,7 +201,7 @@
 	//CRIMSON GRID EDIT END - PC
 
 /obj/machinery/atm/proc/dump_cash()	// CORVAX EDITED
-	var/drop_total = round(total_stored_cash * 0.1)
+	var/drop_total = round(total_stored_cash * 0.01)
 	total_stored_cash = 0
 
 	while(drop_total > 0)
