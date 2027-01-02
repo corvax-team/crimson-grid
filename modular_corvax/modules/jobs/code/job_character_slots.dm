@@ -28,14 +28,24 @@
 	return isnull(value) ? preference_entry.create_informed_default_value(src) : value
 
 /**
- * The job restrictions that depend on the character rather than the player: age, splat, and the splat's own limits.
- * Player-level checks (bans, playtime, account age) stay in SSjob.check_job_eligibility.
+ * Check the job restrictions that depend on the character rather than the player: age, splat, and the splat's own limits.
  *
- * Returns JOB_AVAILABLE or a JOB_UNAVAILABLE_* code.
+ * Player-level checks (bans, playtime, account age) stay in SSjob.check_job_eligibility.
+ * Returns JOB_AVAILABLE or the first JOB_UNAVAILABLE_* code.
  */
 /datum/preferences/proc/get_character_job_unavailability(datum/job/job, slot)
+	var/list/failures = get_character_job_failures(job, slot)
+	return length(failures) ? failures[failures[1]] : JOB_AVAILABLE
+
+/**
+ * Get every job restriction the character fails.
+ *
+ * Returns a list of JOB_RESTRICTION_* key => JOB_UNAVAILABLE_* code, or null if the character fits.
+ */
+/datum/preferences/proc/get_character_job_failures(datum/job/job, slot)
+	var/list/failures
 	if(isnum(job.required_character_age) && job.required_character_age > read_slot_preference(slot, /datum/preference/numeric/age))
-		return JOB_UNAVAILABLE_AGE
+		LAZYSET(failures, JOB_RESTRICTION_CHARACTER_AGE, JOB_UNAVAILABLE_AGE)
 
 	var/splat_pref = read_slot_preference(slot, /datum/preference/choiced/splats)
 	var/splat_id = splat_pref
@@ -43,62 +53,80 @@
 		var/datum/splat/splat = GLOB.splat_prototypes[splat_pref]
 		splat_id = splat.id
 
+	// The limits of another splat say nothing about this character, so a wrong splat ends the check
 	if(job.allowed_splats && !(splat_id in job.allowed_splats))
-		return JOB_UNAVAILABLE_SPLAT
+		LAZYSET(failures, JOB_RESTRICTION_SPLAT, JOB_UNAVAILABLE_SPLAT)
+		return failures
 	if(job.splat_slots && (job.splat_slots[splat_id] == 0))
-		return JOB_UNAVAILABLE_SPLAT_SLOTS
+		LAZYSET(failures, JOB_RESTRICTION_SPLAT_SLOTS, JOB_UNAVAILABLE_SPLAT_SLOTS)
 	// CORVAX EDIT ADD START - INQUISITION_QUIRKS
 	if(!is_society_of_leopold_job(job) && slot_has_inquisition_quirk(slot))
-		return JOB_UNAVAILABLE_INQUISITION
+		LAZYSET(failures, JOB_RESTRICTION_INQUISITION, JOB_UNAVAILABLE_INQUISITION)
 	// CORVAX EDIT ADD END
 
 	switch(splat_id)
 		if(SPLAT_KINDRED)
-			return get_kindred_job_unavailability(job, slot)
+			return add_kindred_job_failures(job, slot, failures)
 		if(SPLAT_GAROU)
-			return get_garou_job_unavailability(job, slot)
-	return JOB_AVAILABLE
+			return add_garou_job_failures(job, slot, failures)
+	return failures
 
-/datum/preferences/proc/get_kindred_job_unavailability(datum/job/job, slot)
+/datum/preferences/proc/add_kindred_job_failures(datum/job/job, slot, list/failures)
 	var/immortal_age = read_slot_preference(slot, /datum/preference/numeric/immortal_age)
 	if(immortal_age < job.minimum_immortal_age)
-		return JOB_UNAVAILABLE_KINDRED_AGE_MIN
-	if(CONFIG_GET(flag/max_gen_limits) && !isnull(job.maximum_immortal_age) && immortal_age > job.maximum_immortal_age)
-		return JOB_UNAVAILABLE_KINDRED_AGE_MAX
+		LAZYSET(failures, JOB_RESTRICTION_IMMORTAL_AGE, JOB_UNAVAILABLE_KINDRED_AGE_MIN)
+	else if(CONFIG_GET(flag/max_gen_limits) && !isnull(job.maximum_immortal_age) && immortal_age > job.maximum_immortal_age)
+		LAZYSET(failures, JOB_RESTRICTION_IMMORTAL_AGE, JOB_UNAVAILABLE_KINDRED_AGE_MAX)
 
 	var/generation = read_slot_preference(slot, /datum/preference/numeric/generation)
 	if(generation > job.minimal_generation)
-		return JOB_UNAVAILABLE_KINDRED_GENERATION_MIN
-	if(CONFIG_GET(flag/max_gen_limits) && generation < job.maximal_generation)
-		return JOB_UNAVAILABLE_KINDRED_GENERATION_MAX
+		LAZYSET(failures, JOB_RESTRICTION_GENERATION, JOB_UNAVAILABLE_KINDRED_GENERATION_MIN)
+	else if(CONFIG_GET(flag/max_gen_limits) && generation < job.maximal_generation)
+		LAZYSET(failures, JOB_RESTRICTION_GENERATION, JOB_UNAVAILABLE_KINDRED_GENERATION_MAX)
 
 	var/datum/subsplat/vampire_clan/clan = get_vampire_clan(read_slot_preference(slot, /datum/preference/choiced/subsplat/vampire_clan))
 	if(job.allowed_clans && !(clan.id in job.allowed_clans))
-		return JOB_UNAVAILABLE_KINDRED_CLAN
-	if(job.disallowed_clans && (clan.id in job.disallowed_clans))
-		return JOB_UNAVAILABLE_KINDRED_CLAN
-	return JOB_AVAILABLE
+		LAZYSET(failures, JOB_RESTRICTION_CLAN, JOB_UNAVAILABLE_KINDRED_CLAN)
+	if(job.disallowed_clans && clan.is_in_clan_list(job.disallowed_clans))
+		LAZYSET(failures, JOB_RESTRICTION_BANNED_CLAN, JOB_UNAVAILABLE_KINDRED_CLAN)
+	return failures
 
 /// Garou breeds allowed to take this job; any breed when unset
 /datum/job/var/list/allowed_breeds
 
-/datum/preferences/proc/get_garou_job_unavailability(datum/job/job, slot)
+/datum/preferences/proc/add_garou_job_failures(datum/job/job, slot, list/failures)
 	var/datum/subsplat/werewolf/auspice/auspice = get_fera_auspice(read_slot_preference(slot, /datum/preference/choiced/subsplat/fera_auspice/garou))
 	if(job.allowed_auspice && !(auspice.name in job.allowed_auspice))
-		return JOB_UNAVAILABLE_FERA_AUSPICE
+		LAZYSET(failures, JOB_RESTRICTION_AUSPICE, JOB_UNAVAILABLE_FERA_AUSPICE)
 	if(job.disallowed_auspice && (auspice.name in job.disallowed_auspice))
-		return JOB_UNAVAILABLE_FERA_AUSPICE
+		LAZYSET(failures, JOB_RESTRICTION_BANNED_AUSPICE, JOB_UNAVAILABLE_FERA_AUSPICE)
 
 	var/datum/subsplat/werewolf/tribe/tribe = get_fera_tribe(read_slot_preference(slot, /datum/preference/choiced/subsplat/fera_tribe/garou))
 	if(job.allowed_tribes && !(tribe.name in job.allowed_tribes))
-		return JOB_UNAVAILABLE_FERA_TRIBE
+		LAZYSET(failures, JOB_RESTRICTION_TRIBE, JOB_UNAVAILABLE_FERA_TRIBE)
 	if(job.disallowed_tribes && (tribe.name in job.disallowed_tribes))
-		return JOB_UNAVAILABLE_FERA_TRIBE
+		LAZYSET(failures, JOB_RESTRICTION_BANNED_TRIBE, JOB_UNAVAILABLE_FERA_TRIBE)
 
 	var/datum/subsplat/werewolf/breed_form/breed = get_fera_breed_form(read_slot_preference(slot, /datum/preference/choiced/subsplat/fera_breed/garou))
 	if(job.allowed_breeds && !(breed.name in job.allowed_breeds))
-		return JOB_UNAVAILABLE_FERA_BREED
-	return JOB_AVAILABLE
+		LAZYSET(failures, JOB_RESTRICTION_BREED, JOB_UNAVAILABLE_FERA_BREED)
+	return failures
+
+/**
+ * Get the tooltip lines that keep the active character out of a job in the latejoin menu.
+ *
+ * Arguments:
+ * * job - The job the player cannot take.
+ * * unavailability - JOB_UNAVAILABLE_* code of that job. Playtime and account age are known only from it.
+ */
+/datum/preferences/proc/get_violated_job_restrictions(datum/job/job, unavailability)
+	var/list/violations = assoc_to_keys(get_character_job_failures(job, default_slot))
+	switch(unavailability)
+		if(JOB_UNAVAILABLE_PLAYTIME)
+			violations += JOB_RESTRICTION_PLAYTIME
+		if(JOB_UNAVAILABLE_ACCOUNTAGE)
+			violations += JOB_RESTRICTION_ACCOUNT_AGE
+	return violations
 
 /// An assignment is refused unless the character in that slot may take the job.
 /datum/preference_middleware/jobs/set_job_to_profile(list/params, mob/user)
@@ -120,19 +148,24 @@
 
 	// Job title => why the character who would join cannot take it.
 	var/list/job_unavailable = list()
+	// Job title => JOB_RESTRICTION_* keys that character fails, painted red in the job tooltip.
+	var/list/job_violations = list()
 	// Job title => slots whose characters cannot take it, greyed out in the slot dropdown.
 	var/list/job_unavailable_slots = list()
 	for(var/datum/job/job as anything in SSjob.joinable_occupations)
+		var/join_slot = preferences.get_roundstart_job_character_slot(job.title)
 		var/list/unavailable_slots = list()
 		for(var/slot in character_slots)
-			if(preferences.get_character_job_unavailability(job, slot) != JOB_AVAILABLE)
-				unavailable_slots += slot
+			var/list/failures = preferences.get_character_job_failures(job, slot)
+			if(!length(failures))
+				continue
+			unavailable_slots += slot
+			if(slot == join_slot)
+				job_unavailable[job.title] = get_job_unavailable_error_message(failures[failures[1]], job.title)
+				job_violations[job.title] = assoc_to_keys(failures)
 		if(length(unavailable_slots))
 			job_unavailable_slots[job.title] = unavailable_slots
 
-		var/join_slot = preferences.get_roundstart_job_character_slot(job.title)
-		if(join_slot in unavailable_slots)
-			job_unavailable[job.title] = get_job_unavailable_error_message(preferences.get_character_job_unavailability(job, join_slot), job.title)
-
 	.["job_unavailable"] = job_unavailable
+	.["job_violations"] = job_violations
 	.["job_unavailable_slots"] = job_unavailable_slots

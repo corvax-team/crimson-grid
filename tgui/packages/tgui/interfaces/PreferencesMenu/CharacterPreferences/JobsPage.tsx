@@ -234,6 +234,16 @@ function JobRow(props: JobRowProps) {
   const experienceNeeded = job_required_experience?.[name];
   const daysLeft = job_days_left ? job_days_left[name] : 0;
 
+  // CORVAX EDIT ADD START - JOB_SLOTS: restrictions painted red in the tooltip
+  const violations = [...(data.job_violations?.[name] ?? [])];
+  if (experienceNeeded) {
+    violations.push('playtime');
+  }
+  if (daysLeft > 0) {
+    violations.push('account_age');
+  }
+  // CORVAX EDIT ADD END
+
   // DARKPACK EDIT ADD START -  ALTERNATIVE_JOB_TITLES
   const alt_title_selected = data.job_alt_titles[name]
     ? data.job_alt_titles[name]
@@ -345,6 +355,7 @@ function JobRow(props: JobRowProps) {
                   <JobTooltip
                     description={job.description}
                     restrictions={job.restrictions}
+                    violations={violations}
                   />
                 }
                 position="bottom-start"

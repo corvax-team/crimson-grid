@@ -127,7 +127,7 @@ export type Job = {
   department: string;
   // DARKPACK EDIT ADD - ALTERNATIVE_JOB_TITLES
   alt_titles?: string[];
-  restrictions?: string[]; // CORVAX EDIT ADD - unified tooltips
+  restrictions?: Record<string, string>; // CORVAX EDIT ADD - unified tooltips
 };
 
 export type Quirk = {
@@ -298,6 +298,8 @@ export type PreferencesMenuData = {
   // CORVAX EDIT ADD START - JOB_SLOTS
   /** Job title => why the character who would join cannot take it. */
   job_unavailable: Record<string, string>;
+  /** Job title => keys of the restrictions that character fails. */
+  job_violations: Record<string, string[]>;
   /** Job title => saved slots whose characters cannot take it. */
   job_unavailable_slots: Record<string, number[]>;
   // CORVAX EDIT ADD END

@@ -23,7 +23,7 @@
 
 	var/alist/defaults = get_default_player_whitelists()
 	for(var/key, bool in defaults)
-		if(!(key in player_whitelists))
+		if(isnull(player_whitelists[key])) // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: if(!(key in player_whitelists))
 			to_chat(parent, span_boldnotice("В ваши вайтлисты добавлен новый ключ: [key] ([bool ? "выдан" : "не выдан"])."))
 			player_whitelists[key] = bool
 

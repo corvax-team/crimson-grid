@@ -513,7 +513,7 @@ Methuselah.”
 						if (target.is_clan(/datum/subsplat/vampire_clan/caitiff))
 							message = "Никакую родословную нельзя выделить из [target.declent_ru(GENITIVE)]... Отсутствие клана там, где это всегда важно."
 						else if (target_kindred)
-							message = "Кровь гуще воды в этом мире; родословная [target.get_clan()] словно сделала [target.declent_ru(ACCUSATIVE)] своим."
+							message = "Кровь гуще воды в этом мире; родословная клана \"[target.get_clan()?.get_display_name()]\" словно сделала [target.declent_ru(ACCUSATIVE)] своим." // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: [target.get_clan()] without the Russian name
 					if (OPTION_TRIBE) // NOTE - Potentially expand to a unique message for all tribes
 						if (target.get_our_tribe(/datum/subsplat/werewolf/tribe/garou/blackspiraldancers))
 							message = "[target.declent_ru(NOMINATIVE)] заглянул в спиральную бездну; вернувшись изменённым, искажённым... Но жаждет большего. Безумие, в котором они потеряли себя, может даже затмить наше!"

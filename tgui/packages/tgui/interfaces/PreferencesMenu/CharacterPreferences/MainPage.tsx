@@ -17,6 +17,7 @@ import {
 import { exhaustiveCheck } from 'tgui-core/exhaustive'; // DARKPACK EDIT ADD
 import { classes } from 'tgui-core/react';
 import { createSearch } from 'tgui-core/string';
+import { useChoiceGroups } from '../../../corvax/ChoiceGroups'; // CORVAX EDIT ADD - ANTITRIBU
 import { CharacterPreview } from '../../common/CharacterPreview';
 import { ConfirmModal } from '../components/ConfirmModal'; // DARKPACK EDIT ADD
 import { PageButton } from '../components/PageButton'; // DARKPACK EDIT ADD
@@ -113,6 +114,13 @@ type ChoicedSelectionProps = {
 function ChoicedSelection(props: ChoicedSelectionProps) {
   const { catalog, supplementalFeature, supplementalValue, isLocked } = props; // DARKPACK EDIT CHANGE - ORIGINAL: const { catalog, supplementalFeature, supplementalValue } = props;
   const [searchText, setSearchText] = useState('');
+  // CORVAX EDIT ADD START - ANTITRIBU
+  const { tabs, isInOpenGroup } = useChoiceGroups(
+    catalog.groups,
+    props.selected,
+    searchText,
+  );
+  // CORVAX EDIT ADD END
 
   if (!catalog.icons) {
     return <Box color="red">В предоставленном каталоге не было иконок!</Box>;
@@ -150,6 +158,7 @@ function ChoicedSelection(props: ChoicedSelectionProps) {
               placeholder="Поиск..."
               onChange={setSearchText}
             />
+            {tabs /* CORVAX EDIT ADD - ANTITRIBU */}
           </Section>
         </Stack.Item>
         <Stack.Item grow>
@@ -159,8 +168,10 @@ function ChoicedSelection(props: ChoicedSelectionProps) {
                 searchText,
                 catalog.icons,
                 catalog.display_names,
-              ).map(
-                ([name, image], index) => {
+              )
+                // CORVAX EDIT ADD - ANTITRIBU
+                .filter(([name]) => isInOpenGroup(name))
+                .map(([name, image], index) => {
                   const locked = isLocked?.(name) ?? false; // DARKPACK EDIT ADD
                   const label = catalog.display_names?.[name] || name;
                   return (
@@ -189,8 +200,7 @@ function ChoicedSelection(props: ChoicedSelectionProps) {
                           'centered-image',
                         ])}
                         style={{
-                          transform:
-                            'translateX(-50%) translateY(-50%) scale(0.8)',
+                          transform: `translateX(-50%) translateY(-50%) scale(${catalog.groups ? 1.3 : 0.8})`, // CORVAX EDIT CHANGE - ANTITRIBU. ORIGINAL: 'translateX(-50%) translateY(-50%) scale(0.8)'
                           opacity: locked ? 0.4 : 1, // DARKPACK EDIT ADD
                         }}
                       />
@@ -212,8 +222,7 @@ function ChoicedSelection(props: ChoicedSelectionProps) {
                       {/* DARKPACK EDIT END */}
                     </Button>
                   );
-                },
-              )}
+                })}
             </Stack>
           </Section>
         </Stack.Item>

@@ -1,3 +1,4 @@
+/// Restrictions of this job for its tooltip: JOB_RESTRICTION_* key => text.
 /datum/job/proc/get_job_restriction_lines()
 	var/list/lines = list()
 
@@ -6,7 +7,7 @@
 		var/list/splat_names = list()
 		for(var/splat_id in allowed_splats)
 			splat_names += get_job_restriction_splat_name(splat_id)
-		lines += "Вид: [english_list(splat_names)]"
+		lines[JOB_RESTRICTION_SPLAT] = "Вид: [english_list(splat_names)]"
 
 	// Splat slots
 	if(length(splat_slots))
@@ -17,93 +18,93 @@
 				continue
 			slot_names += "[get_job_restriction_splat_name(splat_id)] — [slots]"
 		if(length(slot_names))
-			lines += "Слоты видов: [english_list(slot_names)]"
+			lines[JOB_RESTRICTION_SPLAT_SLOTS] = "Слоты видов: [english_list(slot_names)]"
 
 	// Clans
 	var/list/allowed_clan_names = list()
 	for(var/clan_id in allowed_clans)
 		allowed_clan_names += get_job_restriction_clan_name(clan_id)
 	if(length(allowed_clan_names))
-		lines += "Клан: [english_list(allowed_clan_names)]"
+		lines[JOB_RESTRICTION_CLAN] = "Клан: [english_list(allowed_clan_names)]"
 
 	var/list/disallowed_clan_names = list()
 	for(var/clan_id in disallowed_clans)
 		disallowed_clan_names += get_job_restriction_clan_name(clan_id)
 	if(length(disallowed_clan_names))
-		lines += "Запрещённые кланы: [english_list(disallowed_clan_names)]"
+		lines[JOB_RESTRICTION_BANNED_CLAN] = "Запрещённые кланы: [english_list(disallowed_clan_names)]"
 
 	// Generation
 	var/max_generation_active = CONFIG_GET(flag/max_gen_limits)
 	var/min_generation_set = isnum(minimal_generation) && minimal_generation < HIGHEST_GENERATION_LIMIT
 	var/max_generation_set = max_generation_active && isnum(maximal_generation) && maximal_generation > LOWEST_GENERATION_LIMIT
 	if(min_generation_set && max_generation_set)
-		lines += "Поколение: [maximal_generation]–[minimal_generation]"
+		lines[JOB_RESTRICTION_GENERATION] = "Поколение: [maximal_generation]–[minimal_generation]"
 	else if(min_generation_set)
-		lines += "Поколение: не выше [minimal_generation]"
+		lines[JOB_RESTRICTION_GENERATION] = "Поколение: не выше [minimal_generation]"
 	else if(max_generation_set)
-		lines += "Поколение: не ниже [maximal_generation]"
+		lines[JOB_RESTRICTION_GENERATION] = "Поколение: не ниже [maximal_generation]"
 
 	// Immortal age
 	var/min_age = minimum_immortal_age
 	var/max_age = max_generation_active ? maximum_immortal_age : null
 	if((isnum(min_age) && min_age > 0) || !isnull(max_age))
 		if(isnum(min_age) && min_age > 0 && !isnull(max_age))
-			lines += "Возраст бессмертия: [min_age]–[max_age] лет"
+			lines[JOB_RESTRICTION_IMMORTAL_AGE] = "Возраст бессмертия: [min_age]–[max_age] лет"
 		else if(isnum(min_age) && min_age > 0)
-			lines += "Возраст бессмертия: от [min_age] лет"
+			lines[JOB_RESTRICTION_IMMORTAL_AGE] = "Возраст бессмертия: от [min_age] лет"
 		else
-			lines += "Возраст бессмертия: до [max_age] лет"
+			lines[JOB_RESTRICTION_IMMORTAL_AGE] = "Возраст бессмертия: до [max_age] лет"
 
 	// Character age
 	if(isnum(required_character_age) && required_character_age > 0)
-		lines += "Возраст персонажа: от [required_character_age] лет"
+		lines[JOB_RESTRICTION_CHARACTER_AGE] = "Возраст персонажа: от [required_character_age] лет"
 
 	// Playtime. Show only while the config actually enforces these limits.
 	if(CONFIG_GET(flag/use_exp_tracking) && has_playtime_requirement())
 		var/requirement = get_exp_req_amount()
 		if(requirement > 0)
-			lines += "Наиграно: [CEILING(requirement / 60, 1)] ч."
+			lines[JOB_RESTRICTION_PLAYTIME] = "Наиграно: [CEILING(requirement / 60, 1)] ч."
 
 	// Account age
 	if(CONFIG_GET(flag/use_age_restriction_for_jobs) && isnum(minimal_player_age) && minimal_player_age > 0)
-		lines += "Возраст аккаунта: от [minimal_player_age] дн."
+		lines[JOB_RESTRICTION_ACCOUNT_AGE] = "Возраст аккаунта: от [minimal_player_age] дн."
 
 	// Garou
 	if(isnum(minimal_renown_rank) && minimal_renown_rank > 0)
-		lines += "Ранг репутации: [minimal_renown_rank]"
+		lines[JOB_RESTRICTION_RENOWN] = "Ранг репутации: [minimal_renown_rank]"
 
 	var/list/tribe_names = list()
 	for(var/tribe in allowed_tribes)
 		tribe_names += get_job_restriction_tribe_name(tribe)
 	if(length(tribe_names))
 		if(length(tribe_names) <= 8)
-			lines += "Племя: [english_list(tribe_names)]"
+			lines[JOB_RESTRICTION_TRIBE] = "Племя: [english_list(tribe_names)]"
 		else
-			lines += "Племя: любое из [length(tribe_names)] племён"
+			lines[JOB_RESTRICTION_TRIBE] = "Племя: любое из [length(tribe_names)] племён"
 
 	var/list/disallowed_tribe_names = list()
 	for(var/tribe in disallowed_tribes)
 		disallowed_tribe_names += get_job_restriction_tribe_name(tribe)
 	if(length(disallowed_tribe_names))
-		lines += "Запрещённые племена: [english_list(disallowed_tribe_names)]"
+		lines[JOB_RESTRICTION_BANNED_TRIBE] = "Запрещённые племена: [english_list(disallowed_tribe_names)]"
 
 	var/list/auspice_names = list()
 	for(var/auspice in allowed_auspice)
 		auspice_names += get_job_restriction_auspice_name(auspice)
 	if(length(auspice_names))
-		lines += "Покровительство: [english_list(auspice_names)]"
+		lines[JOB_RESTRICTION_AUSPICE] = "Покровительство: [english_list(auspice_names)]"
 
 	var/list/disallowed_auspice_names = list()
 	for(var/auspice in disallowed_auspice)
 		disallowed_auspice_names += get_job_restriction_auspice_name(auspice)
 	if(length(disallowed_auspice_names))
-		lines += "Запрещённые покровительства: [english_list(disallowed_auspice_names)]"
+		lines[JOB_RESTRICTION_BANNED_AUSPICE] = "Запрещённые покровительства: [english_list(disallowed_auspice_names)]"
 
 	var/list/breed_names = list()
 	for(var/breed in allowed_breeds)
 		breed_names += get_job_restriction_breed_name(breed)
 	if(length(breed_names))
-		lines += "Порода: [english_list(breed_names)]"
+		lines[JOB_RESTRICTION_BREED] = "Порода: [english_list(breed_names)]"
 
 	return lines
 
