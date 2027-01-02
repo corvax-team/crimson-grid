@@ -46,7 +46,7 @@
 		AddComponent(/datum/component/slippery, 100, can_slip_callback = CALLBACK(src, PROC_REF(try_slip)))
 	if(HAS_TRAIT(loc, TRAIT_ELEVATED_TURF))
 		layer = WATER_LEVEL_LAYER
-	create_reagents(1000, REAGENT_HOLDER_INSTANT_REACT)
+	create_reagents(1000, NO_REACT)	// CORVAX EDIT
 	playsound(src, 'sound/effects/bubbles/bubbles2.ogg', 80, TRUE, -3)
 	AddElement(/datum/element/atmos_sensitive, mapload)
 	SSfoam.start_processing(src)

@@ -22,7 +22,7 @@
 
 /obj/effect/particle_effect/fluid/smoke/Initialize(mapload, datum/fluid_group/group, ...)
 	. = ..()
-	create_reagents(1000, REAGENT_HOLDER_INSTANT_REACT)
+	create_reagents(1000, NO_REACT)	// CORVAX EDIT
 	setDir(pick(GLOB.cardinals))
 	AddElement(/datum/element/connect_loc, loc_connections)
 	SSsmoke.start_processing(src)
